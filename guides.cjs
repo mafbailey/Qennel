@@ -2,10 +2,10 @@ const fs=require('node:fs'), assert=require('node:assert/strict'), vm=require('n
 for(const path of ['docs/index.html','docs/knl/index.html']){
  const html=fs.readFileSync(path,'utf8')
  const nav=html.split('<header>')[1].split('</header>')[0]
- assert.deepEqual([...nav.matchAll(/title="([^"]+)"/g)].map(m=>m[1]).slice(-2),['search','index'])
+ assert.deepEqual([...nav.matchAll(/title="([^"]+)"/g)].map(m=>m[1]),['github','index'])
  const index=nav.match(/href="#([^"]+)" aria-label="index"/)[1]
  assert(html.includes('id="'+index+'"'))
- assert(html.includes('search.js'))
+ assert(html.includes('search.js') && html.includes('hidden id="find"'))
 }
 const app=fs.readFileSync('Qennel.html','utf8'), commands=[], buttons={}
 const $=id=>buttons[id]??={setAttribute(k,v){this[k]=v}}
