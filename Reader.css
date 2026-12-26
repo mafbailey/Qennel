@@ -1,0 +1,27 @@
+/* Scoped to the Field Guide web view. Keep the original artwork and its labels. */
+:root{color-scheme:light dark;--paper:#e0e1e2;--ink:#252627;--grey:#4d5053;--line:#b5b6b7;--accent:#1747ac}
+html{scroll-padding-top:66px}
+body,header,dialog{background:var(--paper);color:var(--ink)}
+body{font:400 16px/1.42 qennel,te,-apple-system,sans-serif;letter-spacing:.01em;font-synthesis:none}
+body .bar{height:48px;font-size:15px;gap:22px}
+.bar .brand{font-weight:400;gap:8px}
+.bar .brand svg{width:27px;height:21px}
+.bar button svg,.bar>a:not(.brand) svg{width:17px;height:17px}
+header,footer,.row,.index a{border-color:var(--line)}
+body .hero{padding:clamp(32px,4vw,64px) 0}
+body .hero h1,body h2{font-size:clamp(32px,3.3vw,48px);letter-spacing:-.052em;line-height:1.08}
+body h2{font-size:clamp(29px,2.65vw,40px)}
+body h3,body .row h2,body .title h3{font-size:clamp(23px,2vw,31px);letter-spacing:-.04em;line-height:1.14}
+body .hero p{font-size:18px;line-height:1.35}
+body .reading{font-size:16px;line-height:1.45}
+.bar,body .index a span,body .menuitem a span,body input,body button{font-family:qennel,te,-apple-system,sans-serif;letter-spacing:.01em}
+body .index a{font-size:16px}
+body p,body li{color:var(--ink)}
+body small,#here,body .guide,body .index a span,body .menuitem a span,body .explore figcaption{color:var(--grey)}
+body a:hover,.bar button:hover{color:var(--accent)}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#202224;--ink:#f3f4f4;--line:#575b60;--grey:#bbc0c5;--accent:#90bcff}
+ body dialog,body dialog input,body .results a{background:var(--paper);color:var(--ink)}
+ body .results a:hover{background:#36393e}
+ body .hero figure,body .step figure:has(svg),body .diagram:has(svg){background:#e0e1e2;color:#252627}
+}

@@ -8,6 +8,12 @@ Choose **Qennel → settings → appearance** to follow macOS or select light or
 
 [Plugin field guide](https://nicolasfpauly.github.io/Qennel/knl/) · [Capture](#capture) · [Local MCP server](#local-mcp-server)
 
+## Field guide and plugin inspector
+
+Open **guide** to read the [Hundekraft Field Guide](https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/) inside Qennel. Press **⌘F** to search. Switching tabs keeps your place. The first visit needs an internet connection. Qennel caches the last successful download for offline reading. The reader has no access to Qennel’s MIDI or firmware controls.
+
+In **plugins**, click a plugin name to see its description and any available screenshot.
+
 ## Build and run
 
 Install Apple's Command Line Tools and Python 3, then run these commands from the repository root.

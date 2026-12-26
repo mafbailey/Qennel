@@ -144,6 +144,7 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
     var buildProcess:Process?
     var win:NSWindow!
     var view:WKWebView!
+    let fieldGuide=FieldGuide()
     let headerGap=HeaderDragArea(frame:.zero)
     // Launch Services can deliver documents before the web view exists.
     private var finderURLs = [URL]()
@@ -264,6 +265,10 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
     }
     func userContentController(_ controller:WKUserContentController,didReceive message:WKScriptMessage,replyHandler reply:@escaping (Any?,String?)->Void){
         guard message.frameInfo.isMainFrame else{return reply(nil,"access denied")}
+        if message.name=="reader",let command=message.body as? String {
+            fieldGuide.show(in:view,command:command)
+            return reply(nil,nil)
+        }
         if message.name=="headerGap" {
             guard let rect=message.body as? [Double],rect.count==3,
                   rect[0]>=0,rect[1]<=view.bounds.width,rect[2]>0,rect[2]<=80
@@ -438,6 +443,7 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
         cfg.userContentController.addScriptMessageHandler(self,contentWorld:.page,name:"midi")
         // Keep the native drag target between the actual controls at every breakpoint.
         cfg.userContentController.addScriptMessageHandler(self,contentWorld:.page,name:"headerGap")
+        cfg.userContentController.addScriptMessageHandler(self,contentWorld:.page,name:"reader")
         cfg.userContentController.addUserScript(WKUserScript(source:"""
         (() => {
           const header = document.querySelector('header')
