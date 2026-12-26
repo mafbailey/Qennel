@@ -79,3 +79,15 @@ footer{padding:1.2em 0 3em;border-top:1px solid var(--line);margin-top:6em}
  #save-rename .chapter h2{font-size:8vw}
  #save-rename .chapter a{white-space:nowrap}
 }
+
+#jackpot{row-gap:2em}
+#jackpot picture img{display:block;width:100%;height:auto;border-radius:2%/4%}
+#jackpot figcaption{margin-top:1em;line-height:1.55;color:var(--grey)}
+#jackpot .routes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:6%}
+#jackpot .routes section{border-top:1px solid var(--line)}
+#jackpot h4{font-size:1.42em;font-weight:400;letter-spacing:-.025em;margin:.7em 0}
+#jackpot dl,#jackpot dd{margin:0}
+#jackpot dt{margin-top:1.1em;letter-spacing:.025em;text-transform:uppercase;font-size:.86em}
+#jackpot dd{color:var(--grey);line-height:1.48;margin-top:.24em}
+#jackpot dd a{color:var(--blue)}
+@media(max-width:700px){#jackpot{row-gap:0}#jackpot .routes{grid-template-columns:100%;gap:1.6em;margin-top:2em}}
