@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'"><title>qennel</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; img-src data: https://oplug1.dev/media/shots/; script-src 'unsafe-inline'; style-src 'unsafe-inline'"><title>qennel</title>
 <style>
 /*fonts*/
 *{box-sizing:border-box}body{margin:0;background:#f3f4f3;color:#202224;font:16px inter,-apple-system,sans-serif;text-transform:lowercase;letter-spacing:-.015em;--blue:#164ac9;--paper:#e0e1e2;--line:#babdc0;--grey:#55595e;--side:248px;--pad:36px;--row:54px;--bar:55px;--cols:48px 1.65fr 1.05fr 1fr 1.06fr .9fr .9fr;height:100vh;display:flex;flex-direction:column;overflow:hidden}
@@ -161,12 +161,62 @@ button.name:hover{box-shadow:none}
 #patchPanel .guideLinks{display:flex;justify-content:space-between;gap:10px;margin:18px 0 4px}
 .guideLinks a{font-size:13px;font-weight:500;text-decoration:none;color:var(--blue)}
 .guideLinks a:hover{text-decoration:underline}
+#store{display:flex;flex:1;min-height:0;position:relative;text-transform:lowercase}
+#storeCount{margin:0 auto 12px 0;color:var(--grey)}
+#storeStatus:not(:empty){padding:0 var(--pad) 14px;color:var(--grey)}
+#storeSite,#storeInfo a{color:var(--blue);text-decoration:none}
+#storeSite{margin:auto 12px 0;padding-top:20px}
+#storeSite:hover,#storeInfo a:hover,#store .storeTitle:hover{text-decoration:underline;text-underline-offset:3px}
+#store .storeRow{display:grid;grid-template-columns:minmax(145px,1.6fr) 1fr .8fr 1fr 85px;gap:10px;align-items:center;border-bottom:1px solid var(--line);min-height:var(--row);padding:0 8px;min-width:550px}
+#store .storeHead{position:sticky;top:0;z-index:1;color:var(--grey);font-size:12px;background:var(--paper);min-height:28px}
+#store .storeRow>span,#store .storeTitle span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#store .storeTitle{display:flex;align-items:center;gap:14px;padding:0;justify-content:flex-start;min-width:0;font-weight:400;text-transform:lowercase}
+#store .storeTitle span:first-child{width:20px;flex:none;display:flex;justify-content:center}
+#store .storeTitle svg,#storeCats svg{width:17px;height:17px}
+#store .storeRow.chosen,#store .storeRow:not(.storeHead):hover{background:#8881}
+#store .chosen .storeTitle,#store .addMod{color:var(--blue)}
+#store .addMod{padding:0;justify-self:end;font-size:13px}
+#storeInfo{width:310px;flex:none;overflow:auto;padding:24px;border-left:1px solid var(--line);background:var(--paper);z-index:3}
+#storeInfo h2{margin:22px 0;font-size:29px;letter-spacing:-.05em;font-weight:400;overflow-wrap:anywhere}
+#storeInfo p{line-height:1.5;margin:15px 0 25px;overflow-wrap:anywhere}
+#storeInfo img{display:block;width:100%;height:auto;max-height:200px;object-fit:contain;border-radius:5px}
+#storeInfo .line{justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
+#storeInfo .line:first-child{border:0;padding:0}
+#storeInfo a{display:block;margin-top:22px}
+#storeInfo .fileAction{width:100%;margin:12px 0 0;text-transform:lowercase;white-space:normal;height:auto;min-height:36px;overflow-wrap:anywhere}
+@media(max-width:1220px){#storeInfo{position:absolute;inset:0 0 0 auto;box-shadow:-8px 0 20px #0001}}
+@media(max-width:910px){#storeSite{font-size:0;margin:auto}#storeSite:after{content:'↗';font-size:18px}#store .toolbar{flex-wrap:wrap;height:auto;padding-block:12px}}
 /*guide-ui*/
+#store .toolbar{flex-wrap:wrap;min-height:68px;height:auto;padding-block:18px}
+#viewModes{display:flex;gap:3px}
+#viewModes button{display:grid;place-items:center;width:30px;height:30px;color:var(--grey);background:none}
+#viewModes button[aria-pressed=true]{color:var(--ink);background:var(--focus)}
+#viewModes button:hover{color:var(--blue)}
+#viewModes svg{width:17px;height:17px;fill:currentColor}
+#storeScroll.cards{padding:0 var(--pad) 25px}
+#store .cards .storeHead{display:none}
+.cards #storeRows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,208px),1fr));gap:23px 19px}
+#store .modCard{min-width:0;border-top:1px solid var(--line);padding-top:11px}
+#store .cardOpen{display:block;text-align:left;width:100%;padding:0;height:auto;background:none;color:inherit}
+.modArt{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:2;overflow:hidden;background:var(--focus);color:var(--grey);border-radius:5px}
+.modArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#090909}
+.modArt svg{width:42px;height:42px}
+#store .modCard.chosen .modArt,#store .cardOpen:hover .modArt{outline:2px solid var(--blue);outline-offset:2px}
+.modName,.modFoot{display:flex;align-items:center;gap:8px;min-width:0}
+.modName{margin-top:11px;font-size:17px;line-height:1.3}
+.modName>span:first-child,.modFoot>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.modName .mono{color:var(--grey);font-size:11px}
+.modFoot{font-size:13px;color:var(--grey)}
+#store .modFoot .addMod{height:26px;background:none}
+#store .modCard.chosen .modName>span:first-child,#store .cardOpen:hover .modName>span:first-child{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#store article{container-type:inline-size}
+@container (max-width:760px){#store .toolbar{gap:6px}#store .search{width:145px}#store .search small{display:none}#store .toolbar select{padding-inline:5px}#store .toolbar h1{font-size:24px}}
+
 </style>
 <header><div class=brand><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</div><nav><button class=active data-tab=plugins>plugins</button><button data-tab=presets>presets</button><button data-tab=firmware>firmware</button><button data-tab=capture>capture</button><button data-tab=developer>developer</button><button data-tab=guide>guide</button></nav>
 <div class=connection><button id=demo hidden>demo</button><button id=connect class=plain></button><span id=mode></span><div class=dots><i></i><i></i><i></i><i></i></div></div></header>
-<section id=plugins><aside><a id=oplug href="https://oplug1.dev/" aria-label="open oplug in browser" title="open oplug in browser"><span>oplug</span>↗</a><small>library</small><div id=categories></div><div><hr><small>origin</small><div id=origins></div></div><div id=link><small id=usb>op-1 / usb midi</small><div></div></div></aside>
-<article><div class=toolbar><h1 id=heading>all plugins</h1><span id=count></span><label class=search><span id=magnify></span><input id=search type=search autocorrect="off" spellcheck="false" autocomplete=off autocapitalize=none placeholder="search plugins" aria-label="search plugins"><small>⌘ f</small></label><select id=filter aria-label="filter"><option>filter</option><option>loaded</option><option>disabled</option><option>failed</option><option>skipped</option><option>removable</option></select><button id=pick class=black>+ install knl</button><input id=file hidden type=file multiple accept=".knl"></div>
+<section id=plugins><aside><button id=oplug title="browse oplug"><span>oplug</span>→</button><small>library</small><div id=categories></div><div><hr><small>origin</small><div id=origins></div></div><div id=link><small id=usb>op-1 / usb midi</small><div></div></div></aside>
+<article><div class=toolbar><h1 id=heading>all plugins</h1><span id=count></span><label class=search><span id=magnify></span><input id=search type=search autocorrect="off" spellcheck="false" autocomplete=off autocapitalize=none placeholder="search plugins" aria-label="search plugins"><small>⌘ f</small></label><select id=filter aria-label="filter"><option>filter</option><option>loaded</option><option>disabled</option><option>failed</option><option>skipped</option><option>removable</option></select><button id=pick title="hundekraft usb midi · .knl + .opmod" class=black>+ install plugin</button><input id=file hidden type=file multiple accept=".knl,.opmod"></div>
 <div class=table id=pluginTable><div id=head class="row head"><input id=all type=checkbox aria-label="select visible plugins"></div><div id=rows></div></div>
 <div id=batch class=line hidden><strong id=summary></strong><button id=clear class=plain>clear selection</button><span class=grow></span><button id=toggleMany>disable</button><button id=remove>uninstall…</button></div>
 </article>
@@ -176,6 +226,21 @@ button.name:hover{box-shadow:none}
 <img id=itemArt hidden><p id=itemDescription hidden></p><div class=line id=itemStatus></div>
 <dl id=itemInfo></dl><div id=itemLinks class=line></div><div id=itemButtons></div>
 </section></section>
+<section id=store hidden>
+<aside><button id=backLibrary>← <span>library</span></button><hr><small>browse</small><div id=storeCats></div><a href="https://oplug1.dev/" id=storeSite>oplug1.dev ↗</a></aside>
+<article>
+<div class=toolbar><h1>oplug</h1><small id=storeCount></small><label class=search><span id=storeLens></span><input id=storeQuery type=search placeholder="search oplug" aria-label="search oplug" autocorrect=off spellcheck=false><small>⌘ f</small></label>
+<select id=storeFormat aria-label="firmware" title="firmware listed by oplug"><option value="">all firmware</option><option value="hundekraft">hk</option><option value="opus">opus</option><option value="op1r">op1r</option></select>
+<select id=storeSort aria-label="sort"><option value=date>latest</option><option value=name>name</option><option value=downloads>downloads</option></select>
+<div id=viewModes role=group aria-label="oplug view">
+<button class=plain id=cardMode aria-label="catalogue view" title="catalogue view"><svg viewBox="0 0 18 18"><path d="M1 1h7v7H1zm9 0h7v7h-7zM1 10h7v7H1zm9 0h7v7h-7z"/></svg></button>
+<button class=plain id=listMode aria-label="list view" title="list view"><svg viewBox="0 0 18 18"><path d="M1 2h3v2H1zm5 0h11v2H6zM1 8h3v2H1zm5 0h11v2H6zM1 14h3v2H1zm5 0h11v2H6z"/></svg></button>
+</div><button id=storeRefresh class=plain title="refresh catalogue" aria-label="refresh catalogue">↻</button></div>
+<div id=storeStatus role=status></div>
+<div class=table id=storeScroll><div class="storeRow storeHead"><span>name</span><span>author</span><span>version</span><span>format</span><span></span></div><div id=storeRows></div></div>
+</article>
+<section id=storeInfo hidden></section>
+</section>
 <section id=presets hidden>
 <aside><small>library</small><div id=patchSources></div><hr><small>engines</small><div id=patchEngines></div></aside>
 <article><div class=toolbar><h1 id=patchHeading>synth presets</h1><span id=patchCount></span>
@@ -216,7 +281,7 @@ button.name:hover{box-shadow:none}
 <button id=guideFind><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>search</button>
 <button id=guideIndex><svg viewBox="0 0 24 24"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg>index</button>
 </div><p id=readerState role=status>loading field guide…</p><button class=black id=retryGuide hidden>try again</button></section>
-<div id=drop class=line hidden><div class=grow id=review></div><button id=discard>clear</button><button id=send>install</button></div><div id=note hidden role=status></div><progress hidden id=progress max=100></progress><button id=verify hidden>verify</button>
+<div id=drop class=line hidden><div class=grow id=review></div><button id=opusDisk hidden>opus 2 disk…</button><button id=discard>clear</button><button id=send>install</button></div><div id=note hidden role=status></div><progress hidden id=progress max=100></progress><button id=verify hidden>verify</button>
 <dialog id=modal><h2 id=title></h2><p id=question></p><div id=restoreList hidden style="max-height:40vh;overflow:auto"></div><form method=dialog class=line><button value=no autofocus>cancel</button><button id=yes value=yes class=black>confirm</button></form></dialog>
 
 <script>
@@ -251,7 +316,25 @@ function crc32(bytes, zeroAt = -4) {
   }
   return (crc ^ 0xffffffff) >>> 0;
 }
+function describeMod(filename,bytes){
+ const stem=filename.slice(0,-6).toLowerCase()
+ requireThat(/^[a-z0-9_-]{1,33}$/.test(stem),'rename the mod using 1–33 letters, numbers, underscores or hyphens.')
+ requireThat(bytes.length>=96&&bytes.length<=8388608&&readWord(bytes)===0x444d504f&&readWord(bytes,4)===0x00600001,'invalid opus header.')
+ const digest=readWord(bytes,12),start=readWord(bytes,16),size=readWord(bytes,20)
+ requireThat(readWord(bytes,8)===bytes.length&&start>=96&&size&&start+size<=bytes.length,'invalid opus length.')
+ requireThat(crc32(bytes,12)===digest,'opus checksum mismatch.')
+ const lines=decoder.decode(bytes.subarray(start,start+size)).split(/\r?\n/).map(l=>l.trim().split(/\s+/))
+ function field(k){
+   const matches=lines.filter(a=>a[0]===k)
+   requireThat(matches.length===1&&matches[0][1],'invalid opus manifest · '+k)
+   return matches[0][1]
+ }
+ const core=field('core'),mod=field('id').toLowerCase()
+ requireThat(field('opmod')==='1'&&/^2\.\d+$/.test(core)&&/^[a-z0-9_.-]{1,96}$/.test(mod),'unsupported opus manifest.')
+ return {name:stem+'.opmod',path:'opus/'+stem+'.opmod',mod,core,digest,bytes,fileCrc:crc32(bytes)}
+}
 function describePlugin(filename, bytes) {
+  if(/\.opmod$/i.test(filename))return describeMod(filename,bytes)
   requireThat(/\.knl$/i.test(filename), 'choose a .knl file.');
   requireThat(bytes.length <= 1048576 && bytes.length % 4 === 0, 'incomplete knl or larger than 1 mib.');
   let offset = 0;
@@ -384,14 +467,18 @@ async function readInventory() {
   requireThat(core, 'missing firmware information.');
   const mem=head.match(/memory arena ([a-f0-9]+) ([a-f0-9]+)/i)
   const usage=mem&&parseInt(mem[2],16)?Math.min(100,Math.round(100*parseInt(mem[1],16)/parseInt(mem[2],16))):0
-  return {core,usage,rows: lines.filter(Boolean).map(line => line.split('\t'))};
+  return {core,usage,foreign:!!(hello[4]&128),rows: lines.filter(Boolean).map(line => line.split('\t'))};
 }
 let mock=false,offline=false
 const msg=(s,e=false)=>{if(browserUI){clearTimeout(hideNote);$('note').hidden=false;if(!e&&!busy)hideNote=setTimeout(()=>$('note').hidden=true,3000)}$('note').textContent=s;$('note').className=e?'err':''}
-const canRemove=r=>r[2]!=='builtin'&&/^(plugins|content)\/[\w-]+\.(knl|op1p)$/.test(r[3])&&r[1]!=='settings'
+const canRemove=r=>r[2]!=='builtin'&&(/^(plugins|content)\/[\w-]+\.(knl|op1p)$/.test(r[3])||/^(opus|content)\/[a-z0-9_-]{1,33}\.opmod$/.test(r[3]))&&r[1]!=='settings'
 // Preserve a unique installed KNL in its original directory.
 function planBatch(files,rows){
  return files.map(p=>{
+  if(p.mod){
+   const bundled='content/'+p.name
+   return !rows.some(r=>r[3]===p.path)&&rows.some(r=>r[3]===bundled)?{...p,path:bundled}:p
+  }
   if(p.overlay)return p
   const path='content/'+p.name+'.knl'
   const matches=rows.filter(r=>r[1]===p.name||r[3]===path||r[3]===p.path)
@@ -440,7 +527,7 @@ function kind(r){
  if(r[2]==='builtin'||n==='settings')return 8
  return 7
 }
-function source(r){return r[2]==='builtin'?2:r[3].startsWith('content/')?1:r[3].startsWith('plugins/')?0:-1}
+function source(r){return r[2]==='builtin'?2:r[3].startsWith('content/')?1:(r[3].startsWith('plugins/')||r[3].startsWith('opus/'))?0:-1}
 function stateOf(r){return inventory?.off?.includes(r[1])||r[8]==='off'?'disabled':r[8]||'unknown'}
 function icon(i){let v=node('span','');v.innerHTML=glyphs[i]||'';return v}
 function reader(command){return window.webkit?.messageHandlers?.reader?.postMessage(command)}
@@ -460,15 +547,150 @@ function guideStatus(failed,ready=false){
  $('readerState').textContent=failed?name+' unavailable. try again.':'loading '+name+'…'
  $('retryGuide').hidden=!failed
 }
+// Oplug metadata is untrusted. Only local glyphs and text nodes are rendered.
+function latestFiles(p){
+ return p.releases.find(r=>r.version===p.latest_version&&r.withdrawn===false)?.files||[]
+}
+function storeFiles(p,firmware){
+ return latestFiles(p).filter(f=>!firmware||f.firmwares?.includes(firmware))
+}
+function storeChoices(p,firmware=''){
+ return storeFiles(p,firmware).filter(f=>['knl','opmod'].includes(f.format)&&f.filename.toLowerCase().endsWith('.'+f.format))
+}
+function setupOplug(){
+ let cards='__OPLUG_VIEW__'!=='list'
+ function switchMode(value){
+   cards=value
+   $('storeScroll').scrollTop=0
+   draw()
+   bridge({oplugView:cards?'cards':'list'}).catch(()=>{})
+ }
+ $('cardMode').onclick=()=>switchMode(true)
+ $('listMode').onclick=()=>switchMode(false)
+ const groups={all:0,synth:1,drum:2,effect:3,sequencer:4,other:7}
+ let items=[],group='all',detail=null,fetching=false,adding='',last=0
+ const queued=f=>plugin?.some(p=>p.catalogHash===f.sha256)
+ const matches=(p,q,format)=>(!format||storeFiles(p,format).length>0)&&
+   [p.name,p.owner,p.summary,p.slug,...p.tags,...latestFiles(p).map(f=>f.filename)].join(' ').toLowerCase().includes(q)
+ function button(text,action,cls='plain'){
+   const b=node('button',text,cls);b.onclick=action;return b
+ }
+ function display(p){
+   detail=p
+   const box=$('storeInfo');box.replaceChildren();box.hidden=!p
+   if(!p)return
+   const head=node('div','','line')
+   const close=button('×',()=>{display(null);draw()});close.setAttribute('aria-label','close details')
+   head.append(node('span',p.type+' / '+p.owner,'mono'),close)
+   box.append(head,node('h2',p.name))
+   if(/^https:\/\/oplug1\.dev\/media\/shots\//.test(p.cover_url)){
+     const img=node('img','');img.alt=p.name;img.referrerPolicy='no-referrer';img.onerror=()=>img.hidden=true;img.src=p.cover_url;box.append(img)
+   }
+   box.append(node('p',p.summary))
+   for(const [k,v] of [['version',p.latest_version],['updated',p.updated.slice(0,10)],['downloads',p.downloads],['licence',p.license]]){
+     const line=node('div','','line');line.append(node('span',k),node('span',v||v===0?v:'—','mono'));box.append(line)
+   }
+   const files=storeChoices(p,$('storeFormat').value)
+   for(const f of files)box.append(addButton(f,true))
+   if(!files.length)box.append(node('p','no compatible knl or opmod in this release.'))
+   const link=node('a','view on oplug ↗')
+   if(/^https:\/\/oplug1\.dev\/[\w-]+\/[\w-]+\/$/.test(p.url)){link.href=p.url;box.append(link)}
+   box.scrollTop=0
+ }
+ function addButton(f,full=false){
+   const state=queued(f)?'queued':adding===f.sha256?'checking…':'+ queue'
+   const b=button(state+(full?' · '+f.filename+' · '+size(f.size):''),async()=>{
+     if(adding||busy||sent||window.fwLocked||queued(f)||$('modal').open)return
+     adding=f.sha256;draw()
+     try{
+       const payload=await bridge({oplug:f.download_url})
+       const ok=await queueFinderPlugin(f.filename,payload,false)
+       if(ok)plugin[plugin.length-1].catalogHash=f.sha256
+     }catch(e){msg(String(e.message||e),true)}
+     finally{adding='';draw()}
+   },full?'black fileAction':'plain addMod')
+   b.title=f.filename+' · '+size(f.size)
+   b.disabled=!!(queued(f)||adding||busy||sent||window.fwLocked)
+   return b
+ }
+ function draw(){
+   if($('store').hidden)return
+   const q=$('storeQuery').value.trim().toLowerCase(),format=$('storeFormat').value,sort=$('storeSort').value
+   const list=items.filter(p=>matches(p,q,format))
+   $('storeCats').replaceChildren()
+   for(const [id,i] of Object.entries(groups)){
+     const label=id==='other'?'other':categories[i]
+     const b=button('',()=>{group=id;detail=null;$('storeScroll').scrollTop=0;draw()},group===id?'active':'')
+     b.title=label;b.append(icon(icons[i]),node('span',label),node('span',String(id==='all'?list.length:list.filter(p=>p.type===id).length),'num'))
+     $('storeCats').append(b)
+   }
+   const shown=list.filter(p=>group==='all'||p.type===group).sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='downloads'?b.downloads-a.downloads:b.updated.localeCompare(a.updated))
+   $('storeCount').textContent=String(shown.length)
+   $('storeScroll').classList.toggle('cards',cards)
+   $('cardMode').setAttribute('aria-pressed',String(cards))
+   $('listMode').setAttribute('aria-pressed',String(!cards))
+   const rows=$('storeRows');rows.replaceChildren()
+   if(!shown.length&&!fetching&&items.length)rows.append(node('p','no matching plugins'))
+   for(const p of shown){
+     const row=node('div','',(cards?'modCard':'storeRow')+(p===detail?' chosen':''))
+     const show=()=>{detail=p;draw()}
+     const title=button('',show,cards?'plain cardOpen':'plain storeTitle')
+     title.title=p.name+' · '+p.summary
+     const formats=[...new Set(storeFiles(p,format).map(f=>f.format))].join(' / ')
+     const files=storeChoices(p,format)
+     const action=files.length===1?addButton(files[0]):button(files.length?'choose…':'details',show,'plain addMod')
+     const glyph=icon(icons[groups[p.type]||0])
+     if(cards){
+       const art=node('span','','modArt')
+       art.append(glyph)
+       if(/^https:\/\/oplug1\.dev\/media\/shots\//.test(p.cover_url)){
+         const img=node('img','')
+         img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer'
+         img.onerror=()=>img.remove();img.src=p.cover_url;art.append(img)
+       }
+       const label=node('span','','modName')
+       label.append(node('span',p.name),node('span',formats,'mono'))
+       title.append(art,label)
+       const foot=node('div','','modFoot')
+       foot.append(node('span',p.owner+' · '+p.latest_version),action)
+       row.append(title,foot)
+     }else{
+       title.append(glyph,node('span',p.name))
+       row.append(title,node('span',p.owner),node('span',p.latest_version,'mono'),node('span',formats,'mono'),action)
+     }
+     rows.append(row)
+   }
+   display(shown.includes(detail)?detail:null)
+ }
+ async function load(force=false){
+   draw()
+   if(fetching||(!force&&Date.now()-last<60000))return
+   fetching=true;$('storeRefresh').disabled=true;$('storeStatus').textContent='refreshing oplug…'
+   try{
+     const catalog=JSON.parse(await bridge({oplug:'catalog'}))
+     if(!catalog.ok||!Array.isArray(catalog.plugins))throw Error('invalid catalogue')
+     items=catalog.plugins;last=Date.now();detail=items.find(p=>p.url===detail?.url)
+     $('storeStatus').textContent=''
+   }catch(e){$('storeStatus').textContent=(items.length?'showing previous results · ':'oplug unavailable · ')+String(e.message||e)}
+   finally{fetching=false;$('storeRefresh').disabled=false;draw()}
+ }
+ $('storeLens').innerHTML=glyphs.search
+ $('oplug').onclick=()=>tab('store')
+ $('backLibrary').onclick=()=>tab('plugins')
+ $('storeRefresh').onclick=()=>load(true)
+ $('storeQuery').oninput=$('storeFormat').onchange=$('storeSort').onchange=()=>{$('storeScroll').scrollTop=0;draw()}
+ window.showOplug=load;window.drawOplug=draw
+}
 function tab(id,anchor=''){
  if(!browserUI)return
- if(id==='guide')chooseGuide(anchor?'field':selectedGuide,anchor)
+ if(id==='guide')chooseGuide(anchor.startsWith('knl-')?'knls':anchor?'field':selectedGuide,anchor)
  else if(!$('guide').hidden)reader('hide')
  if(id==='firmware')window.checkWorkshop?.()
  if(id!=='capture'&&liveOn)endLive()
  if(id==='presets')window.refreshSynths?.();else window.stopAudition?.()
  closeInfo()
- for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===id);$(b.dataset.tab).hidden=b.dataset.tab!==id}
+ for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===id||(id==='store'&&b.dataset.tab==='plugins'));$(b.dataset.tab).hidden=b.dataset.tab!==id}
+ $('store').hidden=id!=='store';if(id==='store')window.showOplug()
  if(id==='presets'&&inventory&&!offline&&!mock&&!busy&&!sent&&!plugin&&!window.fwLocked)run(refreshPresetIndex)
 }
 const cols=['name','category','version','origin','size','status']
@@ -640,6 +862,17 @@ function closeInfo(){
  $('inspect').hidden=true
  document.querySelector('.name[aria-expanded=true]')?.setAttribute('aria-expanded','false')
 }
+const knlSections=new Set('clipeditor library transfer ploc shanti qatsi jackpot keyvel expression-keyboard expression-drum capture browser fxpresets gestures scale trigguard'.split(' '))
+function knlSection(name,path){
+ for(const raw of [path?.split('/').pop(),name]){
+   let key=(raw||'').toLowerCase().replace(/\.knl$/,'').replace(/[ _]/g,'')
+   if(key==='expression')return 'expression-keyboard'
+   if(key==='tanpura-shanti'||key==='tanpura')return 'shanti'
+   if(key==='chordmaster')return 'qatsi'
+   if(knlSections.has(key))return key
+ }
+ return ''
+}
 function showItem(r){
  const [,name,,path,version,author,len,crc,,claims,reason]=r
  const id=name.toLowerCase(), panel=$('inspect')
@@ -673,10 +906,16 @@ function showItem(r){
  if(claims)field('claims',claims)
  if(crc)field('crc',crc)
  function link(label,url){const a=node('a',label+'  ↗');a.href=url;if(url.startsWith('https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/#'))a.onclick=e=>{e.preventDefault();tab('guide',url.split('#')[1])};links.append(a)}
- if(workshop)link('open guide','https://hundekraft.github.io/op1-workshop/beta/manual.html#'+ref)
+ const section=knlSection(name,path)
+ if(section){
+   const a=node('a','open guide')
+   a.href='https://nicolasfpauly.github.io/Qennel/knl/#'+section
+   a.onclick=e=>{e.preventDefault();tab('guide','knl-'+section)}
+   links.append(a)
+ }else if(workshop)link('open guide','https://hundekraft.github.io/op1-workshop/beta/manual.html#'+ref)
  if(local){
    const repo='https://github.com/nicolasfpauly/'+id
-   link('open guide',id==='qatsi'?'https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/#ref-qatsi':repo+'#readme')
+   if(!section)link('open guide',id==='qatsi'?'https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/#ref-qatsi':repo+'#readme')
    link('github',repo)
  }
  function choice(label,style,fn){
@@ -805,10 +1044,11 @@ if(browserUI){
  $('guideFind').onclick=()=>reader('find')
  $('guideIndex').onclick=()=>reader('index')
  $('retryGuide').onclick=()=>reader('retry')
+ setupOplug()
  $('magnify').innerHTML=glyphs.search
  for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tab(b.dataset.tab)
  cols.forEach((label,i)=>{const b=node('button',label);b.id='col'+i;b.onclick=()=>{dir=sort===i?-dir:1;sort=i;render()};$('head').append(b)})
- window.addEventListener('keydown',e=>{if(e.metaKey&&e.key==='f'&&!document.querySelector('dialog[open]')){e.preventDefault();if(!$('guide').hidden)return reader('find');if(!$('presets').hidden)return $('patchSearch').select();tab('plugins');$('search').select()}})
+ window.addEventListener('keydown',e=>{if(e.metaKey&&e.key==='f'&&!document.querySelector('dialog[open]')){e.preventDefault();if(!$('guide').hidden)return reader('find');if(!$('store').hidden)return $('storeQuery').select();if(!$('presets').hidden)return $('patchSearch').select();tab('plugins');$('search').select()}})
  $('logs').onclick=()=>run(async()=>{$('deviceLog').textContent=await deviceLog()})
  $('note').onclick=()=>$('note').hidden=true
 }
@@ -825,16 +1065,18 @@ function render(){
  connect.textContent=mock?'○  exit demo':inventory&&!offline?'●  op-1 original':'○  connect op-1';connect.title=mock?'exit demo':inventory?'refresh inventory':'connect op-1'
  connect.disabled=$('demo').disabled=$('pick').disabled=$('discard').disabled=locked
  $('discard').hidden=!plugin
+ $('opusDisk').hidden=mock||!!(inventory&&!offline)||!plugin?.every(p=>p.mod)
+ $('opusDisk').disabled=locked||!!selected.size
  $('demo').hidden=mock||!!(inventory&&!offline)
  verify.hidden=!sent;verify.disabled=busy
  const batch=planBatch(plugin||[],inventory?.rows||[]),total=batch.reduce((n,p)=>n+p.bytes.length,0)
  const replacements=batch.filter(p=>inventory?.rows.some(r=>r[3]===p.path)).length
  const label=replacements===batch.length&&batch.length?'replace':replacements?'apply':'install'
- review.textContent=plugin?batch.map(p=>p.name+' · API '+p.api).join('  /  ')+'  ·  '+size(total):'or drop files here'
+ review.textContent=plugin?batch.map(p=>p.name+(p.mod?' · opus '+p.core:' · API '+p.api)).join('  /  ')+'  ·  '+size(total):'or drop files here'
  send.disabled=locked||!inventory||!plugin||offline
  send.textContent=label+(batch.length>1?' ('+batch.length+')':'')
  $('core').textContent=inventory?'core crc / '+inventory.core:'coremidi / sysex'
- window.fwRefresh?.();drawTable(locked,batch);if(browserUI&&!$('presets').hidden)window.refreshSynths?.()
+ window.fwRefresh?.();drawTable(locked,batch);window.drawOplug?.();if(browserUI&&!$('presets').hidden)window.refreshSynths?.()
  $('logs').disabled=locked||mock||!inventory||offline
 }
 async function run(fn){
@@ -880,18 +1122,18 @@ $('demo').onclick=()=>{
 $('search').oninput=$('filter').onchange=render
 $('pick').onclick=()=>fileInput.click()
 $('discard').onclick=()=>{if(!busy&&!sent){plugin=null;render()}}
-async function queueFinderPlugin(filename,payload){
+async function queueFinderPlugin(filename,payload,focus=true){
  if(sent||busy||window.fwLocked||$('modal').open){
    msg(filename+' · operation in progress. open this file again when finished.',true)
    return false
  }
- tab('plugins')
+ if(focus)tab('plugins')
  try{
-   requireThat(payload,'cannot read this file. choose a .knl up to 1 mib.')
+   requireThat(payload,'cannot read this file. choose a .knl or .opmod file.')
    const item=describePlugin(filename,Uint8Array.from(atob(payload),c=>c.charCodeAt(0)))
    const queue=plugin||[]
    requireThat(!queue.some(p=>p.overlay),'finish or clear the firmware install first.')
-   requireThat(!queue.some(p=>p.path===item.path||p.name===item.name),item.name+' is already queued.')
+   requireThat(!queue.some(p=>p.path===item.path||p.name===item.name||(item.mod&&p.mod===item.mod)),item.name+' is already queued.')
    requireThat(queue.length<128,'queue full. maximum 128 plugins.')
    plugin=[...queue,item]
    render()
@@ -899,16 +1141,39 @@ async function queueFinderPlugin(filename,payload){
    return true
  }catch(e){msg(filename+' · '+e.message,true);return false}
 }
+$('opusDisk').onclick=()=>run(async()=>{
+ requireThat(!sent&&!mock&&(!inventory||offline)&&plugin?.every(p=>p.mod),'only for opus 2 in disk mode.')
+ const queue=plugin
+ await sendOpMod(queue.map(p=>new File([p.bytes],p.name)),null,queue)
+})
+async function sendOpMod(files,target,queue=null){
+ requireThat(!target&&plugin===queue&&!selected.size,'finish the knl queue and clear selections first.')
+ requireThat(!mock,'exit demo to send opus mods.')
+ requireThat(files.every(f=>/\.opmod$/i.test(f.name)),'send .opmod files separately from .knl plugins.')
+ requireThat(files.length<=16&&files.reduce((n,f)=>n+f.size,0)<=8*1024*1024,'select up to 16 opus mods totalling 8 mib.')
+ const opmods=[]
+ for(const f of files){
+   const bytes=new Uint8Array(await f.arrayBuffer())
+   let binary=''
+   for(let i=0;i<bytes.length;i+=16384)binary+=String.fromCharCode(...bytes.subarray(i,i+16384))
+   opmods.push({name:f.name,data:btoa(binary)})
+ }
+ msg('checking opus mods and usb disk…')
+ const status=await bridge({opmods})
+ msg(status)
+}
 function choose(files,target=null){
  if(!files.length||sent||busy||window.fwLocked)return
  return run(async()=>{
+   requireThat(!plugin?.some(p=>p.overlay),'finish or clear the firmware install first.')
    requireThat(files.length<=128,'select up to 128 files.')
-   const list=[],paths=new Set(),names=new Set()
+   const list=target?[]:[...(plugin||[])],paths=new Set(list.map(p=>p.path)),names=new Set(list.map(p=>p.name))
+   requireThat(list.length+files.length<=128,'maximum 128 files.')
    for(const f of files){
      try{
-       requireThat(f.size<=1048576,'file too large.')
+       requireThat(f.size<=(/\.opmod$/i.test(f.name)?8388608:1048576),'file too large.')
        const item=describePlugin(f.name,new Uint8Array(await f.arrayBuffer()))
-       requireThat(!paths.has(item.path)&&!names.has(item.name),'duplicate '+item.name+' in selection.')
+       requireThat(!paths.has(item.path)&&!names.has(item.name)&&!(item.mod&&list.some(p=>p.mod===item.mod)),'duplicate '+item.name+' in selection.')
        list.push(item);paths.add(item.path);names.add(item.name)
      }catch(e){throw Error(f.name+' · '+e.message)}
    }
@@ -933,16 +1198,25 @@ send.onclick=()=>{if(plugin&&inventory&&!offline&&!sent)action('put',null,'insta
 function action(type,r,label,targets=[r]){run(async()=>{
  const put=type==='put',del=type==='del',toggle=type==='toggle'
  requireThat(inventory&&!offline&&!sent,'connect your op-1.')
- requireThat(!put||plugin,'choose a .knl file.')
+ requireThat(!put||plugin,'choose a .knl or .opmod file.')
  const batch=put?planBatch(plugin,inventory.rows):[],first=batch[0],total=batch.reduce((n,p)=>n+p.bytes.length,0)
  const name=put?first.name:r[1],path=put?first.path:r[3],off=inventory.off?.includes(name)
  const requested=(put||del)?targets:[],unique=new Set(requested.map(x=>x[3]))
  requireThat(unique.size===requested.length&&requested.every(x=>inventory.rows.includes(x)&&canRemove(x)),'invalid selection.')
  // Kennel rejects DELETE and BEGIN for the same destination. A PUT replaces it directly.
  const paths=[...unique].filter(p=>!batch.some(item=>item.path===p)),many=paths.length>1
+ const mods=batch.filter(p=>p.mod)
+ if(mods.length||paths.some(p=>p.endsWith('.opmod'))){
+   requireThat(mock||inventory.foreign,'this firmware does not support opus mods over usb midi.')
+   requireThat(mods.every(p=>Number(p.core.split('.')[1])<=58),'hk 3.4 beta 27 supports opus core up to 2.58.')
+ }
  const replacing=put&&inventory.rows.some(x=>x[3]===path)
  const kept=[]
  for(const item of batch){
+   if(item.mod){
+     requireThat(!inventory.rows.some(x=>x[3]===item.path&&!canRemove(x)),'protected opus file.')
+     continue
+   }
    const shadow=item.overlay?inventory.rows.find(x=>x[1]===item.name&&x[3]==='content/transfer.knl'&&crcHex(x[7])==='8d70df1d'):shadowCopy(item,inventory.rows)
    if(item.overlay)requireThat(crcHex(inventory.core)===item.targetCore&&!paths.length,'different core or a removal is pending.')
    const conflict=inventory.rows.find(x=>x!==shadow&&(
@@ -959,7 +1233,7 @@ function action(type,r,label,targets=[r]){run(async()=>{
  if(toggle&&targets.length>1){
    if(!await confirmAction(label+' '+targets.length+' plugins?',affected.join('\n')+'\n\n'+warning))return
  }else if(put){
-   const lines=batch.map(p=>(inventory.rows.some(x=>x[3]===p.path)?'replace':'install')+' · '+p.path+'   API '+p.api+(inventory.off?.includes(p.name)?' (disabled)':''))
+   const lines=batch.map(p=>(inventory.rows.some(x=>x[3]===p.path)?'replace':'install')+' · '+p.path+(p.mod?'   opus '+p.core:'   API '+p.api)+(inventory.off?.includes(p.name)?' (disabled)':''))
    if(kept.length)lines.push('','inactive copies retained',...kept)
    if(paths.length)lines.push('','remove ('+paths.length+')',...paths)
    lines.push('','t1 confirms the batch and restarts once. t2 cancels.','keep a copy of replaced or deleted files.')
@@ -971,7 +1245,7 @@ function action(type,r,label,targets=[r]){run(async()=>{
  if(toggle){inventory.off=next;for(const r of targets)r[8]=next.includes(r[1])?'off':'loaded'}
  else{
  inventory.rows=inventory.rows.filter(x=>!paths.includes(x[3])&&!batch.some(p=>x[3]===p.path))
- for(const p of batch)inventory.rows.unshift(['knl',p.name,'file',p.path,'','',p.bytes.length,p.digest.toString(16),'loaded'])
+ for(const p of batch)inventory.rows.unshift([p.mod?'fx':'knl',p.name,p.mod?'foreign':'file',p.path,'','',p.bytes.length,p.digest.toString(16),'loaded'])
  selected.clear();if(put)plugin=null
  }
  msg('demo · '+(put?batch.length+' plugin(s)':many?paths.length+' plugins':name)+' · simulated change.');return

@@ -1,6 +1,6 @@
 # Qennel 2.4.0 · Developer Preview
 
-Manage plugins on the original Teenage Engineering OP-1 running compatible Hundekraft firmware. Qennel runs offline on Apple Silicon Macs with macOS 13 or later. The interface is in English.
+Manage plugins on the original Teenage Engineering OP-1 running compatible Hundekraft firmware. Qennel runs on Apple Silicon Macs with macOS 13 or later. Local plugin management works offline. The interface is in English.
 
 [Download Qennel 2.4.0 for Apple Silicon](https://github.com/nicolasfpauly/Qennel/releases/download/v2.4.0/Qennel-2.4.0-macOS-arm64.zip) · [Screenshots and quick start](https://nicolasfpauly.github.io/Qennel/)
 
@@ -8,9 +8,19 @@ Choose **Qennel → settings → appearance** to follow macOS or select light or
 
 [Plugin field guide](https://nicolasfpauly.github.io/Qennel/knl/) · [Capture](#capture) · [Local MCP server](#local-mcp-server)
 
+**Source build 63** includes the Oplug catalogue and Opus mod support. The v2.4.0 download above predates these features. Follow [Build and run](#build-and-run) to try them.
+
+## Oplug catalogue
+
+Open **plugins → oplug** to browse the live [Oplug catalogue](https://oplug1.dev/). Switch between thumbnail cards and a list. Qennel remembers your view. Search with **⌘F**, filter by category or target firmware, and sort by latest update, name or downloads. The firmware filter follows the author's listing. It does not guarantee compatibility with your installed firmware.
+
+Click a name or thumbnail for details. **+ queue** fetches the selected file into memory, checks the published size and SHA-256, then validates the plugin before adding it to the queue. For releases with several files, choose the format in the inspector. Qennel supports `.knl` and `.opmod` installation. OP-1r `.op1p` entries are browse-only.
+
+Browsing requires internet access. Oplug counts file requests as downloads. Only install plugins from authors you trust. Queuing a file does not send it to your OP-1.
+
 ## Field guide and plugin inspector
 
-In build 57, open **guide** to switch between **nfp’s knls** and the [Hundekraft Field Guide](https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/) inside Qennel. Press **⌘F** to search. Each guide keeps its own reading position while the app is open. The KNL guide is bundled with the app. The Field Guide needs an internet connection on the first visit. Qennel caches the last successful download for offline reading. The reader has no access to Qennel’s MIDI or firmware controls.
+Open **guide** to switch between **nfp’s knls** and the [Hundekraft Field Guide](https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/) inside Qennel. Press **⌘F** to search. Each guide keeps its own reading position while the app is open. The KNL guide is bundled with the app. The Field Guide needs an internet connection on the first visit. Qennel caches the last successful download for offline reading. The reader has no access to Qennel’s MIDI or firmware controls.
 
 In **plugins**, click a plugin name to see its description and any available screenshot.
 
@@ -35,6 +45,18 @@ Choose **demo** to explore a simulated inventory without sending MIDI. For a liv
 - Tick individual files or select all visible files. Selections persist across searches. Review every path in **uninstall** before confirming the batch. Built-ins are protected.
 - To uninstall and install in one operation, tick the files to remove and drop the new `.knl` into the window. The combined action shows the full plan and replaces a matching destination once. Remove the queued file to uninstall only. All changes are staged in one session.
 - Press **T1** on the device to apply file changes and restart, or **T2** to cancel. Keep copies of files you may want to reinstall.
+
+## Opus mods on Hundekraft
+
+Double-click an `.opmod` in Finder, drag it into Qennel or use **+ install plugin**. Review it alongside `.knl` files. Connect in normal USB MIDI mode, review destinations and confirm on the OP-1 with T1. T2 cancels. Qennel checks the Workshop foreign plugin capability and uses opus/ for user files, updating a bundled copy in content/ in place. HK 3.4 beta 27 accepts up to Opus core 2.58. Check the load status after restart for unsupported features or missing libraries.
+
+## Original Opus 2 firmware only
+
+With no HK session active, queue only mods and choose **opus 2 disk…** for up to 16 trusted `.opmod` files (8 MiB total). Use an original OP-1 running Opus 2 in USB **DISK** mode. This is separate from Hundekraft MIDI installation. Exit demo and clear any KNL queue first.
+
+Qennel checks the OPMD v1 header, length, CRC, manifest ID and requested core against the last Opus load report. A stale report cannot prove which firmware is currently running. Check the firmware before confirming the list of writes to `mods`. A matching ID keeps its existing filename. Replacements are backed up in `~/Library/Application Support/Qennel/Opus Backups/`. No firmware is flashed. Eject in Finder and restart after verification. If interrupted, check the files before retrying. Earlier writes may have completed. Experimental, pending hardware testing.
+
+**Open guide** in the plugin inspector jumps to the matching entry in nfp’s knls when available.
 
 ## Synth presets
 

@@ -168,8 +168,9 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
         let url = finderURLs.removeFirst()
         DispatchQueue.global(qos:.userInitiated).async {
             let payload: String?
-            if url.isFileURL && url.pathExtension.lowercased()=="knl",
-               let data=try? regular(url,1048576), data.count<=1048576 {
+            let limit=url.pathExtension.lowercased()=="opmod" ? 8*1048576 : 1048576
+            if url.isFileURL && ["knl","opmod"].contains(url.pathExtension.lowercased()),
+               let data=try? regular(url,limit), data.count<=limit {
                 payload=data.base64EncodedString()
             } else { payload=nil }
             DispatchQueue.main.async {
@@ -284,6 +285,20 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
         if let req=body as? Obj,req["op"] != nil{
             do{return reply(try dev(req),nil)}catch{return reply(nil,error.localizedDescription)}
         }
+        if !server,let req=body as? Obj,let mode=req["oplugView"] as? String,["cards","list"].contains(mode) {
+            UserDefaults.standard.set(mode,forKey:"oplugView")
+            return reply(true,nil)
+        }
+        if !server,let req=body as? Obj,let key=req["oplug"] as? String {
+            Task { @MainActor in
+                do {reply(try await OplugStore.shared.fetch(key),nil)}
+                catch {reply(nil,error.localizedDescription)}
+            }
+            return
+        }
+        if !server,let req=body as? Obj,let mods=req["opmods"] as? [[String:String]] {
+            return reviewOpus(mods,reply:reply)
+        }
         if !server, body as? String == "stopAudition" {
             presetPlayer.stop()
             return reply(true,nil)
@@ -390,13 +405,14 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
     func webView(_ webView:WKWebView,runOpenPanelWith parameters:WKOpenPanelParameters,initiatedByFrame frame:WKFrameInfo,completionHandler:@escaping ([URL]?)->Void){
         let p=NSOpenPanel()
         p.allowsMultipleSelection = parameters.allowsMultipleSelection
-        p.allowedContentTypes=[UTType(filenameExtension:"knl") ?? .data]
+        p.allowedContentTypes=["knl","opmod"].compactMap { UTType(filenameExtension:$0) }
         p.beginSheetModal(for:win){r in completionHandler(r == .OK ? p.urls:nil)}
     }
     func webView(_ webView:WKWebView,decidePolicyFor action:WKNavigationAction,decisionHandler:@escaping(WKNavigationActionPolicy)->Void){
         if action.navigationType == .linkActivated,let url=action.request.url {
             let repos=["clipeditor","expression","keyvel","transfer","library","qatsi"]
             if url.absoluteString=="https://oplug1.dev/" ||
+                url.absoluteString.range(of:"^https://oplug1[.]dev/[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+/$",options:.regularExpression) != nil ||
                 url.absoluteString.hasPrefix("https://hundekraft.github.io/op1-workshop/beta/manual.html#") ||
                 repos.contains(where:{url.absoluteString=="https://github.com/nicolasfpauly/"+$0 || url.absoluteString=="https://github.com/nicolasfpauly/"+$0+"#readme"}) ||
                 url.absoluteString=="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/#ref-qatsi" ||
@@ -495,6 +511,7 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
         let hardware=try! Data(contentsOf:resources.appendingPathComponent("op-1.svg"))
         let artwork=":root{--op1-art:url(data:image/svg+xml;base64,\(hardware.base64EncodedString()))}"
         view.loadHTMLString(html.replacingOccurrences(of:"/*fonts*/",with:css+faces)
+            .replacingOccurrences(of:"__OPLUG_VIEW__",with:UserDefaults.standard.string(forKey:"oplugView") == "list" ? "list" : "cards")
             .replacingOccurrences(of:"/*guide-ui*/",with:artwork+guide),baseURL:nil)
         if server {return}
         if ["waiting","copying","ejecting"].contains(lib.status["phase"] as? String ?? "") {try? lib.record("interrupted",lib.status["id"] as? String ?? "")}

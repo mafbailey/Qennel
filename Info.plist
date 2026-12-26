@@ -5,7 +5,7 @@
 <key>CFBundleExecutable</key><string>Qennel</string>
 <key>CFBundleIconFile</key><string>Qennel.icns</string>
 <key>CFBundleShortVersionString</key><string>2.4.0</string>
-<key>CFBundleVersion</key><string>57</string>
+<key>CFBundleVersion</key><string>63</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>NSHighResolutionCapable</key><true/>
@@ -16,8 +16,21 @@
  <key>CFBundleTypeRole</key><string>Viewer</string>
  <key>LSHandlerRank</key><string>Owner</string>
  <key>LSItemContentTypes</key><array><string>design.nfp.hundekraft.knl</string></array>
+</dict><dict>
+<key>CFBundleTypeName</key><string>Opus 2 plugin</string>
+<key>CFBundleTypeRole</key><string>Viewer</string>
+<key>LSHandlerRank</key><string>Default</string>
+<key>CFBundleTypeIconFile</key><string>OPMOD.icns</string>
+<key>LSItemContentTypes</key><array><string>design.nfp.opus.opmod</string></array>
 </dict></array>
 <key>UTExportedTypeDeclarations</key><array><dict>
+<key>UTTypeIdentifier</key><string>design.nfp.opus.opmod</string>
+<key>UTTypeIconFile</key><string>OPMOD</string>
+<key>UTTypeIcons</key><dict><key>UTTypeIconBadgeName</key><string>KNLBadge</string><key>UTTypeIconText</key><string>opmod</string></dict>
+<key>UTTypeDescription</key><string>Opus 2 plugin</string>
+<key>UTTypeConformsTo</key><array><string>public.data</string></array>
+<key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>opmod</string></array></dict>
+</dict><dict>
  <key>UTTypeIdentifier</key><string>design.nfp.hundekraft.knl</string>
  <key>UTTypeIconFile</key><string>KNL</string>
  <key>UTTypeIcons</key><dict><key>UTTypeIconBadgeName</key><string>KNLBadge</string><key>UTTypeIconText</key><string>knl</string></dict>

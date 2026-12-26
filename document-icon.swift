@@ -1,4 +1,5 @@
 import AppKit
+let opus=CommandLine.arguments.contains("--opmod")
 var data=Data()
 func word(_ x:Int)->Data{var n=UInt32(x).bigEndian;return Data(bytes:&n,count:4)}
 for (key,n) in [("icp4",16),("icp5",32),("icp6",64),("ic07",128),("ic08",256),("ic09",512),("ic10",1024),("ic11",32),("ic12",64),("ic13",256),("ic14",512)]{
@@ -32,7 +33,22 @@ c.setStrokeColor(red:37/255,green:38/255,blue:39/255,alpha:1)
 c.setLineWidth(max(18,950/CGFloat(n)))
 for x in [512-2*r,512]{c.strokeEllipse(in:CGRect(x:x,y:y-r,width:r*2,height:r*2))}
 c.move(to:CGPoint(x:512-r,y:y+r));c.addLine(to:CGPoint(x:512+r,y:y+r));c.strokePath()
-if !small {
+if !small && opus {
+ c.setStrokeColor(red:23/255,green:71/255,blue:172/255,alpha:1)
+ c.setLineWidth(max(17,720/CGFloat(n)))
+ for x:CGFloat in [243,349,600,706] {
+  c.strokeEllipse(in:CGRect(x:x,y:751,width:77,height:91))
+ }
+ c.move(to:CGPoint(x:349,y:744));c.addLine(to:CGPoint(x:349,y:898))
+ c.move(to:CGPoint(x:783,y:701));c.addLine(to:CGPoint(x:783,y:849))
+ c.move(to:CGPoint(x:455,y:744));c.addLine(to:CGPoint(x:455,y:849))
+ for x:CGFloat in [455,513] {
+  c.move(to:CGPoint(x:x,y:788))
+  c.addCurve(to:CGPoint(x:x+58,y:784),control1:CGPoint(x:x,y:741),control2:CGPoint(x:x+58,y:737))
+  c.addLine(to:CGPoint(x:x+58,y:849))
+ }
+ c.strokePath()
+} else if !small {
  // Lowercase knl, optically strengthened at Finder list sizes.
  c.setStrokeColor(red:23/255,green:71/255,blue:172/255,alpha:1)
  c.setLineWidth(max(21,1024/CGFloat(n)))
@@ -49,10 +65,10 @@ let png=NSBitmapImageRep(cgImage:c.makeImage()!).representation(using:.png,prope
 try png.write(to:URL(fileURLWithPath:"build/doc-\(key).png"))
 data+=Data(key.utf8)+word(png.count+8)+png
 }
-try (Data("icns".utf8)+word(data.count+8)+data).write(to:URL(fileURLWithPath:"KNL.icns"))
+try (Data("icns".utf8)+word(data.count+8)+data).write(to:URL(fileURLWithPath:opus ? "OPMOD.icns" : "KNL.icns"))
 
 // Badge for Finder's system-generated document template.
-do {
+if !opus {
  let c=CGContext(data:nil,width:512,height:512,bitsPerComponent:8,bytesPerRow:2048,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)!
  c.setStrokeColor(red:0.145,green:0.149,blue:0.153,alpha:1)
  c.setLineWidth(19)

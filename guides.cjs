@@ -10,9 +10,9 @@ for(const path of ['docs/index.html','docs/knl/index.html']){
 const app=fs.readFileSync('Qennel.html','utf8'), commands=[], buttons={}
 const $=id=>buttons[id]??={setAttribute(k,v){this[k]=v}}
 vm.runInNewContext(app.slice(app.indexOf('let selectedGuide='),app.indexOf('const cols=',app.indexOf('let selectedGuide=')))+`
-tab('guide');chooseGuide('knls');tab('plugins');tab('guide');tab('guide','ref-qatsi')
+tab('guide');chooseGuide('knls');tab('plugins');tab('guide');tab('guide','knl-shanti');tab('guide','ref-qatsi')
 `,{$,reader:c=>commands.push(c),browserUI:true,document:{querySelectorAll:()=>['guide','plugins'].map(tab=>({classList:{toggle(){}},dataset:{tab}}))},window:{},liveOn:false,closeInfo(){}})
-assert.deepEqual(commands,['field','knls','hide','knls','ref-qatsi'])
+assert.deepEqual(commands,['field','knls','hide','knls','knl-shanti','ref-qatsi'])
 assert.equal($('chooseField')['aria-pressed'],'true')
 console.log('Guide switching, deep links and menu order OK')
 const knls=fs.readFileSync('docs/knl/index.html','utf8')
@@ -26,3 +26,11 @@ for(const file of screens){
  for(const [,id] of svg.matchAll(/href="#([^"]+)"/g))assert(ids.has(id),file+' missing '+id)
 }
 console.log(screens.length+' vector previews checked')
+const section=vm.runInNewContext(app.slice(app.indexOf('const knlSections='),app.indexOf('function showItem('))+';knlSection')
+const entries=[...knls.matchAll(/<article id="([^"]+)"/g)].map(m=>m[1])
+for(const key of entries)assert.equal(section(key,''),key)
+assert.equal(section('Expression','plugins/expression.knl'),'expression-keyboard')
+assert.equal(section('shanti','plugins/tanpura-shanti.knl'),'shanti')
+assert.equal(section('other','plugins/other.knl'),'')
+assert.equal(section('Clip Editor',''),'clipeditor')
+console.log(entries.length,'inspector destinations verified')

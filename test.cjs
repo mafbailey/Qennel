@@ -20,6 +20,30 @@ busy=true;assert(!await queueFinderPlugin('third.knl',finderFixture('third')));b
 assert.equal(plugin.length,2)
 $('discard').onclick();assert.equal(plugin,null)
 console.log('Finder queue OK')
+const manifest=Buffer.from('opmod 1\nid nfp.circles\ncore 2.35\n')
+const mod=Buffer.concat([Buffer.alloc(96),manifest])
+mod.write('OPMD');mod.writeUInt32LE(0x600001,4);mod.writeUInt32LE(mod.length,8)
+mod.writeUInt32LE(96,16);mod.writeUInt32LE(manifest.length,20);mod.writeUInt32LE(crc32(mod),12)
+const payload=mod.toString('base64')
+assert(await queueFinderPlugin('circles.opmod',payload))
+assert(!await queueFinderPlugin('copy.opmod',payload))
+assert(!await queueFinderPlugin('../bad.opmod',payload))
+assert.equal(plugin[0].path,'opus/circles.opmod')
+assert.equal($('opusDisk').hidden,false)
+const bundle=['fx','nfp.circles','foreign','content/circles.opmod']
+assert(canRemove(bundle))
+assert.equal(planBatch(plugin,[bundle])[0].path,bundle[3])
+assert(await queueFinderPlugin('first.knl',finderFixture('first')))
+assert.equal($('opusDisk').hidden,true)
+mod[98]^=1
+assert(!await queueFinderPlugin('broken.opmod',mod.toString('base64')))
+inventory={rows:[],off:[],foreign:false}
+send.onclick()
+while(busy)await wait(1)
+assert.match($('note').textContent,/does not support opus/)
+inventory=null
+$('discard').onclick()
+console.log('HK mod queue, bundled update, CRC and capability guard OK')
 // CoreMIDI reconnect diagnostics, retrying only incomplete enumeration.
 let midiReplies=[{ok:false,retry:true,message:'Ports incomplets'},{ok:true,message:'OP-1 MIDI'}]
 window.webkit={messageHandlers:{midi:{postMessage:async body=>{assert.equal(body,'connect');return midiReplies.shift()}}}}

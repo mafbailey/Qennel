@@ -6,7 +6,7 @@ final class FieldGuide {
     private let guides = [GuidePage(knls:false), GuidePage(knls:true)]
     private var current = 0
     func show(in shell:WKWebView, command:String) {
-        let next = command == "knls" ? 1 : (command == "field" || command.hasPrefix("ref-") ? 0 : current)
+        let next = (command == "knls" || command.hasPrefix("knl-")) ? 1 : (command == "field" || command.hasPrefix("ref-") ? 0 : current)
         if next != current {
             guides[current].show(in:shell,command:"hide")
             current=next
@@ -43,6 +43,7 @@ private final class GuidePage: NSObject, WKNavigationDelegate {
             page?.isHidden = true
             return
         }
+        if knls, command.range(of:"^knl-[a-z0-9-]+$",options:.regularExpression) != nil {pending=String(command.dropFirst(4))}
         if command.hasPrefix("ref-"), command.range(of:"^ref-[a-z0-9-]+$", options:.regularExpression) != nil { pending=command }
         if command == "find" { find(); return }
         if command == "index" { pending=knls ? "plugins" : "index" }

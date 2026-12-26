@@ -10,10 +10,10 @@ python3 host/build.py
 mkdir -p "$app/Contents/Helpers"
 while read -r engine; do cp -X "build/synth/$engine" "$app/Contents/Helpers/"; done < build/engines.txt
 cp -X build/engines.txt "$app/Contents/Resources/"
-swiftc -import-objc-header Preview.h build/Preview.o Preview.swift -target arm64-apple-macosx13.0 -module-cache-path "$PWD/build/cache" main.swift Reader.swift Firmware.swift -o "$app/Contents/MacOS/Qennel"
+swiftc -import-objc-header Preview.h build/Preview.o Preview.swift -target arm64-apple-macosx13.0 -module-cache-path "$PWD/build/cache" main.swift Reader.swift Firmware.swift Opus.swift Oplug.swift -o "$app/Contents/MacOS/Qennel"
 cp -X Info.plist "$app/Contents/"
 python3 bundle-guide.py "$app/Contents/Resources/knls.html"
-cp -X Reader.css field-guide.css guide-ui.css op-1.svg profile.json presets.json pipeline.py headless.js Qennel.html Qennel.icns KNL.icns KNLBadge.png capture.knl "$app/Contents/Resources/"
+cp -X Reader.css field-guide.css guide-ui.css op-1.svg profile.json presets.json pipeline.py headless.js Qennel.html Qennel.icns KNL.icns OPMOD.icns KNLBadge.png capture.knl "$app/Contents/Resources/"
 cp -X dsp/LICENSE dsp/NOTICE "$app/Contents/Resources/"
 cp -RX fonts "$app/Contents/Resources/"
 codesign --force --sign - "$app"
