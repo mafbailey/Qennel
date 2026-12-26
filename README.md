@@ -2,7 +2,7 @@
 
 Manage plugins on the original Teenage Engineering OP-1 running compatible Hundekraft firmware. Qennel runs offline on Apple Silicon Macs with macOS 13 or later. The interface is in English.
 
-[Download the previous packaged release · Qennel 2.2.10 for Apple Silicon](https://github.com/nicolasfpauly/Qennel/releases/tag/v2.2.10) · [Screenshots and quick start](https://nicolasfpauly.github.io/Qennel/)
+[Download Qennel 2.4.0 for Apple Silicon](https://github.com/nicolasfpauly/Qennel/releases/download/v2.4.0/Qennel-2.4.0-macOS-arm64.zip) · [Screenshots and quick start](https://nicolasfpauly.github.io/Qennel/)
 
 Choose **Qennel → settings → appearance** to follow macOS or select light or dark. Use **demo** to browse plugins and audition presets without connecting an OP-1.
 

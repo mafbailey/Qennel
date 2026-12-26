@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>qennel · hundekraft for the original op-1</title>
 <meta name="description" content="Manage plugins, audition presets and capture the screen of an original OP-1 running Hundekraft. Download Qennel for Apple Silicon Macs.">
-<meta property="og:image" content="https://nicolasfpauly.github.io/Qennel/presets.jpg?v=2210">
+<meta property="og:image" content="https://nicolasfpauly.github.io/Qennel/capture.png">
 <link rel="stylesheet" href="field-guide.css">
 <style>
 *{box-sizing:border-box}
@@ -33,31 +33,22 @@ h2{font-size:clamp(46px,5vw,78px);line-height:1.04;letter-spacing:-.052em}
 .hardware{display:block;width:90%;height:auto;margin:3.5em auto 4em}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5em 6%}
 .grid article{border-top:1px solid var(--rule)}
-h3,.feature{font-size:1.26em;letter-spacing:-.022em}
-h3,.feature,.line{display:grid;grid-template-columns:2.25em 1fr;align-items:baseline}
-h3,.feature{padding:.7em 0 .52em}
+h3{font-size:1.26em;letter-spacing:-.022em}
+h3,.line{display:grid;grid-template-columns:2.25em 1fr;align-items:baseline}
+h3{padding:.7em 0 .52em}
 .line{font-size:.95em;padding:.16em 0;grid-template-columns:3em 1fr}
 .num{color:var(--muted)}
 section{margin-top:6.6em}
 .tools{display:flex;align-items:center;gap:1.25em}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin:2em 0 1.55em}
-.feature{border-top:1px solid var(--rule);text-align:left;color:var(--muted)}
-.feature[aria-pressed=true]{border-top-color:var(--ink);color:var(--ink)}
-.feature[aria-pressed=true] span:last-child{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
 .shot{position:relative;display:block;width:100%;cursor:zoom-in;border-radius:1.25%/2.15%;overflow:hidden}
 .shot img{width:100%;display:block;height:auto}
 .lights{position:absolute;top:.55%;left:.46%;width:6.9%;height:5.55%;background:transparent;display:flex;align-items:center;justify-content:center;gap:10%}
 .lights i{border-radius:50%;width:17%;aspect-ratio:1;background:#fa6058}.lights i:nth-child(2){background:#febc2f}.lights i:last-child{background:#2bc840}
-figcaption{display:flex;justify-content:space-between;gap:1em;padding:1em 0;font-size:.94em}
-figcaption span+span{color:var(--muted);white-space:nowrap}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3%;margin:2.4em 0 3em}
 .steps p{border-top:1px solid var(--rule);padding-top:.8em}
 .steps strong{font-weight:500;display:block;margin-bottom:.65em}
 aside{border-left:1px solid var(--ink);padding-left:1em;max-width:46em;color:#404244}
 footer{border-top:1px solid var(--rule);padding:1.3em 0 3em;margin-top:6em;flex-wrap:wrap}
-dialog{border:0;background:none;max-width:96vw;max-height:96vh;padding:0;overflow:auto}
-dialog::backdrop{background:#18191af2}dialog .shot{width:min(95vw,150vh);cursor:zoom-out}
-dialog>button:first-child{color:white;display:block;margin:0 0 12px auto}
 @media(max-width:960px){.steps{grid-template-columns:1fr 1fr;gap:2em 5%}.bar{gap:18px}.grid{column-gap:5%}}
 @media(max-width:680px){
  body{font-size:clamp(16px,4.35vw,18px)}.bar{height:57px;font-size:16px;gap:15px}.bar a{gap:6px}.bar svg{width:19px}.brand svg{width:29px}
@@ -65,14 +56,45 @@ dialog>button:first-child{color:white;display:block;margin:0 0 12px auto}
  .hardware{width:100%;margin:2.6em auto 3em}.row{align-items:baseline;flex-wrap:wrap;gap:.7em}
  .meta{font-size:.87em;text-align:left}.meta br{display:none}.meta br:after{content:' '}
  .grid{gap:1.8em 5%}h3{font-size:1.13em;grid-template-columns:1.5em 1fr}.line{font-size:.93em;grid-template-columns:2em 1fr}
- section{margin-top:4.5em}.tabs{gap:4%;margin:1.6em 0 1em;grid-template-columns:1fr 1fr 1.27fr}
- .feature{font-size:.98em;display:block}.feature span:first-child{margin-right:.28em}
- figcaption{display:block}figcaption span{display:block}figcaption span+span{margin-top:.5em}
- .steps{margin-top:1.8em}.steps strong{margin-bottom:.4em}footer{margin-top:4em}
- dialog .shot{width:990px}dialog>button:first-child{position:sticky;left:0;margin-left:0}
+ section{margin-top:4.5em}
+
+ .steps{margin-top:1.8em;grid-template-columns:1fr}.steps strong{margin-bottom:.4em}footer{margin-top:4em}
+
 }
-@media(max-width:370px){.bar a:not(.brand) svg{display:none}.feature .num{display:none}.grid{grid-template-columns:1fr}}
-@media(max-width:490px){.bar a:not(.brand) svg{display:none}.bar{gap:12px}}@media(max-width:355px){.bar a:last-child{display:none}}</style></head>
+@media(max-width:370px){.bar a:not(.brand) svg{display:none}.grid{grid-template-columns:1fr}}
+@media(max-width:490px){.bar a:not(.brand) svg{display:none}.bar{gap:12px}}@media(max-width:355px){.bar a:last-child{display:none}}
+.shot{box-shadow:0 0 0 1px #15181b20,0 3px 7px #181c2314,0 15px 32px -9px #11182038,0 36px 70px -30px #15182036;transition:box-shadow .2s}
+.shot:hover{box-shadow:0 0 0 1px #15181b35,0 5px 10px #181c2317,0 20px 42px -8px #11182041,0 36px 78px -28px #15182044}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.2em 5%;margin-top:2.5em}
+.wide{grid-column:1/-1}
+figure{display:flex;flex-direction:column}figure.wide{scroll-margin-top:clamp(78px,9vw,148px)}
+figcaption{margin-bottom:1.45em;flex:1;border-top:1px solid var(--rule)}
+figcaption h3{grid-template-columns:2.35em 1fr auto}
+figcaption p{font-size:.94em;max-width:38em;line-height:1.36;color:var(--muted)}
+.wide figcaption{display:grid;grid-template-columns:38% 1fr;gap:5%;align-items:baseline;padding-top:.2em}
+.wide p{padding-top:.8em}
+.enlarge{font-size:.65em;align-self:center;color:var(--muted)}
+.intro{font-size:1.23em;letter-spacing:-.02em;max-width:28em;margin:0 0 2.1em}
+dialog{padding:0;border:0;color:white;background:none;width:min(94vw,134vh);max-width:96vw;max-height:96dvh;overflow:visible}
+dialog::backdrop{background:#161719eb}
+dialog nav{display:flex;align-items:center;gap:1.1em;font-size:18px;margin-bottom:.9em}
+dialog nav span{margin-right:auto}
+dialog .shot{cursor:zoom-out;box-shadow:none}
+#large{overflow:auto}
+aside a,.steps a{text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:760px){
+.gallery{grid-template-columns:1fr;gap:2.8em;margin-top:1.8em}
+.wide figcaption{display:block;padding:0}figure.wide{scroll-margin-top:60px}
+.wide p{padding:0}
+figcaption h3{grid-template-columns:2.2em 1fr auto;font-size:1.22em}
+.tools{font-size:.82em;white-space:nowrap}.grid{grid-template-columns:1fr}
+dialog nav{font-size:15px;gap:.8em}
+dialog .shot{width:950px}
+dialog>button:first-child{position:static}
+#large{max-height:79dvh}
+.intro{font-size:1.14em}
+}
+</style></head>
 <body id="top">
 <header><div class="bar">
 <a class="brand" href="#top"><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</a>
@@ -82,67 +104,74 @@ dialog>button:first-child{color:white;display:block;margin:0 0 12px auto}
 </div></header>
 <main>
 <div class="title"><h1>qennel</h1><p>op-1 original<br>hundekraft 3.4</p></div>
-<div class="row"><h2><a class="download" href="https://github.com/nicolasfpauly/Qennel/releases/download/v2.2.10/Qennel-2.2.10-macOS-arm64.zip">download for mac<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v16M4 9l8 8 8-8M2 22h20"/></svg></a></h2>
-<p class="meta">v2.2.10 · 6.00 mb <br>apple silicon · macos 13+</p></div>
+<div class="row"><h2><a class="download" href="https://github.com/nicolasfpauly/Qennel/releases/download/v2.4.0/Qennel-2.4.0-macOS-arm64.zip">download for mac<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v16M4 9l8 8 8-8M2 22h20"/></svg></a></h2>
+<p class="meta">v2.4.0 · 6.05 mb <br>apple silicon · macos 13+</p></div>
 <img class="hardware" src="op-1.svg" width="8283" height="3083" alt="original op-1 from the hundekraft field guide">
-<div class="grid">
-<article><h3><span class="num">1.</span><a href="#screens">screens</a></h3>
+<p class="intro">manage plugins, audition synth presets and capture the screen of your original op-1 from your mac.</p>
+<div class="grid"><article><h3><span class="num">1.</span><a href="#screens">plugins and presets</a></h3>
 <a class="line" href="#plugins"><span class="num">1.1</span>plugin library</a>
 <a class="line" href="#presets"><span class="num">1.2</span>synth presets</a>
-<a class="line" href="#sequencers"><span class="num">1.3</span>sequencers</a></article>
-<article><h3><span class="num">2.</span><a href="#start">getting started</a></h3>
-<a class="line" href="#install"><span class="num">2.1</span>install qennel</a>
-<a class="line" href="#demo"><span class="num">2.2</span>demo mode</a>
-<a class="line" href="#usb"><span class="num">2.3</span>connect your op-1</a><a class="line" href="#sync"><span class="num">2.4</span>send presets</a></article>
-</div>
-<section id="screens">
-<div class="row"><h2>1. screens</h2><div class="tools"><button id="zoom">enlarge</button><a href="#top">back to top</a></div></div>
-<div class="tabs" role="group" aria-label="screens">
-<button class="feature" aria-pressed="true"><span class="num">1.1</span><span>plugins</span></button>
-<button class="feature" aria-pressed="false"><span class="num">1.2</span><span>presets</span></button>
-<button class="feature" aria-pressed="false"><span class="num">1.3</span><span>sequencers</span></button>
-</div>
-<figure><button class="shot" aria-label="enlarge screenshot"><img id="screen" width="2560" height="1640" src="plugins.jpg?v=2210" alt="clip editor in the plugin library"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button>
-<figcaption aria-live="polite"><span id="caption">check plugin versions, inspect a screen and open the corresponding guide.</span><span>demo mode</span></figcaption></figure>
-</section>
+<a class="line" href="#sequencers"><span class="num">1.3</span>sequencers</a>
+</article><article><h3><span class="num">2.</span><a href="#explore">capture and guide</a></h3>
+<a class="line" href="#capture"><span class="num">2.1</span>screen capture</a>
+<a class="line" href="#guide"><span class="num">2.2</span>field guide</a>
+<a class="line" href="#keyboard"><span class="num">2.3</span>keyboard area</a>
+</article><article><h3><span class="num">3.</span><a href="#tools">firmware and developer</a></h3>
+<a class="line" href="#firmware"><span class="num">3.1</span>firmware library</a>
+<a class="line" href="#developer"><span class="num">3.2</span>local mcp</a>
+</article><article><h3><span class="num">4.</span><a href="#start">getting started</a></h3><a class="line" href="#install"><span class="num">4.1</span>install qennel</a><a class="line" href="#demo"><span class="num">4.2</span>demo mode</a><a class="line" href="#usb"><span class="num">4.3</span>connect your op-1</a><a class="line" href="#sync"><span class="num">4.4</span>send presets</a></article></div><section id="screens"><div class="row"><h2>1. plugins and presets</h2><a class="tools" href="#top">back to top</a></div><div class="gallery">
+<figure id="plugins" class="wide"><figcaption><h3><span class="num">1.1</span><span>plugin library</span><button class="enlarge" aria-label="enlarge plugin library">enlarge ↗</button></h3><p>click a name to see what a plugin does, check its version and inspect its screen. double-click a .knl in finder to add it to the install queue.</p></figcaption>
+<button class="shot" aria-label="enlarge plugin library" data-title="plugin library"><img loading="lazy" width="2560" height="1640" src="plugins.png" alt="clip editor and its waveform in the plugin inspector"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
+<figure id="presets" class=""><figcaption><h3><span class="num">1.2</span><span>synth presets</span><button class="enlarge" aria-label="enlarge synth presets">enlarge ↗</button></h3><p>browse 500 workshop presets. press space to listen, then use ↑ and ↓ to try the next sound. filter by installed synths or generate a new preset.</p></figcaption>
+<button class="shot" aria-label="enlarge synth presets" data-title="synth presets"><img loading="lazy" width="2560" height="1640" src="presets.png" alt="warm pad selected in the wavetable preset browser"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
+<figure id="sequencers" class=""><figcaption><h3><span class="num">1.3</span><span>sequencers</span><button class="enlarge" aria-label="enlarge sequencers">enlarge ↗</button></h3><p>group the library by category to find qatsi. open its inspector to see how the chord, strum and progression controls work.</p></figcaption>
+<button class="shot" aria-label="enlarge sequencers" data-title="sequencers"><img loading="lazy" width="2560" height="1640" src="sequencers.png" alt="qatsi sequencer in the grouped plugin list"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
+</div></section>
+<section id="explore"><div class="row"><h2>2. capture and guide</h2><a class="tools" href="#top">back to top</a></div><div class="gallery">
+<figure id="capture" class="wide"><figcaption><h3><span class="num">2.1</span><span>screen capture</span><button class="enlarge" aria-label="enlarge screen capture">enlarge ↗</button></h3><p>save a still as a png, or try live preview and gif recording with capture.knl 0.2.0. this demo shows a sample frame from library.knl.</p></figcaption>
+<button class="shot" aria-label="enlarge screen capture" data-title="screen capture"><img loading="lazy" width="2560" height="1640" src="capture.png" alt="library sample frame shown inside the original op-1 in capture"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
+<figure id="guide" class=""><figcaption><h3><span class="num">2.2</span><span>field guide</span><button class="enlarge" aria-label="enlarge field guide">enlarge ↗</button></h3><p>open the hundekraft guide inside qennel. press ⌘f to search, or browse the chapters. the first visit needs an internet connection.</p></figcaption>
+<button class="shot" aria-label="enlarge field guide" data-title="field guide"><img loading="lazy" width="2560" height="1640" src="guide.png" alt="hundekraft 3.4 field guide index in qennel"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
+<figure id="keyboard" class=""><figcaption><h3><span class="num">2.3</span><span>keyboard area</span><button class="enlarge" aria-label="enlarge keyboard area">enlarge ↗</button></h3><p>follow the illustrated controls as you play. switch back to your plugins and return to the same page when you need the next step.</p></figcaption>
+<button class="shot" aria-label="enlarge keyboard area" data-title="keyboard area"><img loading="lazy" width="2560" height="1640" src="keyboard.png" alt="illustrated scale, chord and tuner controls in the field guide"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
+</div></section>
+<section id="tools"><div class="row"><h2>3. firmware and developer</h2><a class="tools" href="#top">back to top</a></div><div class="gallery">
+<figure id="firmware" class=""><figcaption><h3><span class="num">3.1</span><span>firmware library</span><button class="enlarge" aria-label="enlarge firmware library">enlarge ↗</button></h3><p>choose a builds folder and review the plugin migration plan before flashing. the optional rebuild profile targets hk 3.4 beta 25.</p></figcaption>
+<button class="shot" aria-label="enlarge firmware library" data-title="firmware library"><img loading="lazy" width="2560" height="1640" src="firmware.png" alt="official firmware, patches, build library and migration controls"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
+<figure id="developer" class=""><figcaption><h3><span class="num">3.2</span><span>local mcp</span><button class="enlarge" aria-label="enlarge local mcp">enlarge ↗</button></h3><p>choose connect mcp to link codex locally. try asking “which plugins are loaded on my op-1?” or “capture the current screen”. flashing requires your confirmation in qennel.</p></figcaption>
+<button class="shot" aria-label="enlarge local mcp" data-title="local mcp"><img loading="lazy" width="2560" height="1640" src="developer.png" alt="developer controls for mcp, usb diagnostics and device logs"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
+</div></section>
 <section id="start">
-<div class="row"><h2>2. getting started</h2><a class="tools" href="#top">back to top</a></div>
+<div class="row"><h2>4. getting started</h2><a class="tools" href="#top">back to top</a></div>
 <div class="steps">
-<p id="install"><strong>2.1 install qennel</strong>unzip the download and move qennel.app to applications on your mac. double-click a trusted .knl file in finder to add it to the queue. review it in qennel before installing.</p>
-<p id="demo"><strong>2.2 demo mode</strong>choose demo to explore the plugin library and audition 500 workshop presets without an instrument.</p>
-<p id="usb"><strong>2.3 connect your op-1</strong>connect the original op-1 running compatible hundekraft firmware over usb in normal mode. choose connect op-1.</p>
-<p id="sync"><strong>2.4 send presets</strong>choose refresh, then select missing to find presets for installed synths. review the list before sending.</p>
+<p id="install"><strong>4.1 install qennel</strong>unzip the download and move qennel.app to applications on your mac. double-click a trusted .knl file in finder to add it to the queue. review it in qennel before installing.</p>
+<p id="demo"><strong>4.2 demo mode</strong>choose demo to explore the plugin library and audition 500 workshop presets without an instrument.</p>
+<p id="usb"><strong>4.3 connect your op-1</strong>connect the original op-1 running compatible hundekraft firmware over usb in normal mode. choose connect op-1.</p>
+<p id="sync"><strong>4.4 send presets</strong>choose refresh, then select missing to find presets for installed synths. review the list before sending.</p>
 </div>
-<aside>developer preview · this build is locally signed and has not been notarised by apple. live preset transfers and firmware flashing still need hardware testing. back up your op-1 first.</aside>
+<aside>this build is locally signed and has not been notarised by apple. live preset transfers and firmware flashing still need hardware testing. back up your op-1 first. <a href="https://github.com/nicolasfpauly/Qennel/blob/v2.4.0/README.md#capture">capture and mcp setup ↗</a></aside>
 </section>
 </main>
-<footer><a href="https://github.com/nicolasfpauly/Qennel/releases/tag/v2.2.10">release notes ↗</a><span>qennel · nicolas franck pauly</span><a href="#top">back to top ↑</a></footer>
-<dialog aria-label="enlarged screenshot"><button>close ×</button></dialog>
+<footer><a href="https://github.com/nicolasfpauly/Qennel/releases/tag/v2.4.0">release notes ↗</a><span>qennel · nicolas franck pauly</span><a href="#top">back to top ↑</a></footer>
+<dialog aria-label="screenshots"><nav><span aria-live="polite"></span><button id="prev" aria-label="previous screenshot">←</button><button id="next" aria-label="next screenshot">→</button><button id="close">close ×</button></nav><div id="large"></div></dialog>
 <script>
-const modes=[
- ['plugins','plugins','clip editor in the plugin library','check plugin versions, inspect a screen and open the corresponding guide.'],
- ['presets','presets','warm pad in the wavetable preset library','use ↑ and ↓ to audition presets. press space to play or stop.'],
- ['sequencers','qatsi','the qatsi sequencer in the grouped plugin list','group plugins by category to find sequencers such as qatsi.']
-]
-const buttons=[...document.querySelectorAll('.feature')],screenImage=document.querySelector('#screen')
-function select(i){
- buttons.forEach((button,n)=>button.setAttribute('aria-pressed',String(i===n)))
- const [,file,alt,caption]=modes[i]
- screenImage.src=file+'.jpg?v=2210';screenImage.alt=alt
- document.querySelector('#caption').textContent=caption
+const shots=[...document.querySelectorAll('figure .shot')], d=document.querySelector('dialog'), large=document.querySelector('#large')
+let i=0
+function view(n){
+ i=(n+shots.length)%shots.length
+ const zoom=shots[i].cloneNode(true)
+ zoom.querySelector('img').loading='eager'
+ zoom.setAttribute('aria-label','close screenshot')
+ zoom.onclick=()=>d.close()
+ large.replaceChildren(zoom)
+ d.querySelector('nav span').textContent=(i+1)+' / '+shots.length+' · '+zoom.dataset.title
+ if(!d.open)d.showModal()
+ large.scrollTo(0,0)
 }
-buttons.forEach((button,i)=>button.onclick=()=>{select(i);history.replaceState(null,'','#'+modes[i][0])})
-function route(){
- const i=modes.findIndex(m=>'#'+m[0]===location.hash)
- if(i>=0){select(i);document.querySelector('#screens').scrollIntoView()}
-}
-document.querySelectorAll('.grid a').forEach(a=>a.onclick=()=>{if(location.hash===a.hash)route()})
-window.addEventListener('hashchange',route);route()
-const dialog=document.querySelector('dialog'),shot=document.querySelector('.shot')
-shot.onclick=document.querySelector('#zoom').onclick=()=>{
- const zoom=shot.cloneNode(true);zoom.querySelector('img').removeAttribute('id');zoom.setAttribute('aria-label','close screenshot')
- dialog.querySelector('.shot')?.remove();dialog.append(zoom);dialog.showModal();dialog.scrollLeft=0
-}
-dialog.onclick=()=>dialog.close()
-</script>
-</body></html>
+shots.forEach((b,n)=>b.onclick=b.parentElement.querySelector('.enlarge').onclick=()=>view(n))
+d.querySelector('#prev').onclick=()=>view(i-1)
+d.querySelector('#next').onclick=()=>view(i+1)
+d.querySelector('#close').onclick=()=>d.close()
+d.onclick=e=>{if(e.target===d)d.close()}
+d.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();view(i+(e.key==='ArrowLeft'?-1:1))}}
+</script></body></html>
