@@ -43,9 +43,26 @@ header .family{display:flex;align-items:center;gap:clamp(18px,2.3vw,32px);height
 @media(max-width:680px){header .family{gap:clamp(10px,3.4vw,16px)}.family .action span{display:none}.family .action svg{width:19px}.family .action{min-width:24px;justify-content:center}.family .space:empty{display:block}}
 @media(max-width:400px){header .family{width:94%;font-size:15px;gap:10px}.family .mark{width:25px}.family>a{gap:5px}}
 @media(max-width:360px){.family .mark{display:none}header .family{gap:8px;font-size:14px}}
+</style><script defer src="../search.js"></script><style>
+header .family>.action[title=search]{width:82px;justify-content:flex-start}
+header .family>.action[title=index]{width:70px;justify-content:flex-start}
+header .family button.action{display:flex;border:none;background:none;cursor:pointer;padding:0}
+@media(max-width:850px){header .family>.action[title=search]{width:76px}header .family>.action[title=index]{width:65px}}
+@media(max-width:680px){header .family>.action[title]{width:24px;justify-content:center}}@media(max-width:760px){header .family>a.extra{display:none}}
+
+@media(min-width:761px){footer .mobile-action{display:none}}
+footer{flex-wrap:wrap;gap:1em}
+#site-search{position:fixed;inset:10vh auto auto 50%;transform:translateX(-50%);margin:0;width:min(90vw,620px);background:var(--paper);color:var(--ink);padding:20px;border:1px solid var(--line,#b5b6b7);max-height:80vh;overflow:auto;font:inherit;font-size:18px}
+#site-search::backdrop{background:#18191a55}
+#site-search form{display:flex;gap:12px;margin-bottom:12px}
+#site-search :is(input,button){font:inherit;color:inherit;background:none;border:none;padding:6px 0}
+#site-search input{flex:1;min-width:0}
+#site-search button{cursor:pointer}
+#site-search div{max-height:57vh;overflow:auto}
+#site-search a{display:block;padding:.65em 0;border-top:1px solid var(--line,#b5b6b7)}
 </style></head>
 <body id="top">
-<header><nav class="family" aria-label="site navigation"><a href="https://nicolasfpauly.github.io/Qennel/"><svg class="mark" viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</a><a href="#top" aria-current="page">nfp’s knls</a><a href="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/">field guide</a><span class="space"></span><a class="action" href="#plugins" aria-label="index" title="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg><span>index</span></a><a class="action" href="#install" aria-label="install" title="install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v16M4 9l8 8 8-8M2 22h20"/></svg><span>install</span></a><a class="action" href="https://github.com/nicolasfpauly/hundekraft-mods" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg><span>github</span></a></nav></header>
+<header><nav class="family" aria-label="site navigation"><a href="https://nicolasfpauly.github.io/Qennel/"><svg class="mark" viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</a><a href="#top" aria-current="page">nfp’s knls</a><a href="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/">field guide</a><span class="space"></span><a class="action extra" href="#install" aria-label="install" title="install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v16M4 9l8 8 8-8M2 22h20"/></svg><span>install</span></a><a class="action extra" href="https://github.com/nicolasfpauly/hundekraft-mods" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg><span>github</span></a><button class="action" id="find" aria-label="search" title="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>search</span></button><a class="action" href="#plugins" aria-label="index" title="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg><span>index</span></a></nav></header>
 <main>
 <div class="title"><h1>nfp’s knls</h1><p>op-1 original<br><span>9 plugins and 5 ux mods for hundekraft</span></p></div>
 <img class="hero" width="8283" height="3083" src="../op-1.svg" alt="original op-1">
@@ -91,7 +108,7 @@ header .family{display:flex;align-items:center;gap:clamp(18px,2.3vw,32px);height
 <p class="note">for standard hk. use the <a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/main/dist/nfp/clipeditor.knl">nfp build 0.1.6</a> only with nfp 4.9.0.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/3b90b6c478b5485d3be4d074ebaa6ef3000200be/dist/clipeditor.knl">download clipeditor.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/3b90b6c478b5485d3be4d074ebaa6ef3000200be/modules/clipeditor">github ↗</a></div></div></article>
 <article id="library">
-<figure><img src="https://raw.githubusercontent.com/nicolasfpauly/hundekraft-mods/db44c88615ff394176810b7f4729b9487186ce1f/images/library-loop-solo.png" alt="library design preview with track 2 solo on the selected loop" style="image-rendering:pixelated" width="640" height="320">
+<figure><img src="library-loop-solo.png" alt="library design preview with track 2 solo on the selected loop" style="image-rendering:pixelated" width="640" height="320">
 </figure>
 <div class="copy">
 <div class="byline"><span>1.2</span><span>0.5.5</span><span>hk 3.4 β27</span></div>
@@ -176,7 +193,7 @@ header .family{display:flex;align-items:center;gap:clamp(18px,2.3vw,32px);height
 </ol>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/4e94eaa7ee14407518df7aa40363f89a5025b4ff/dist/keyvel.knl">download keyvel.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/modules/keyvel">github ↗</a></div></div></article>
 <article id="expression-keyboard">
-<figure id="expression"><img src="https://raw.githubusercontent.com/nicolasfpauly/expression/f285638e6629e8a8a3ac6d6ae5f382f9ed8c4fe9/images/pitch.png" alt="arrows set to pitch with a range of 12 semitones" width="640" height="320"></figure>
+<figure id="expression"><img src="pitch.png" alt="arrows set to pitch with a range of 12 semitones" width="640" height="320"></figure>
 <div class="copy">
 <div class="byline"><span>3.2</span><span>v6</span><span>hk 3.4 β25</span></div>
 <h3>expression.knl/keyboard</h3><p class="intro">bend notes with the arrow keys and choose how far the pitch travels.</p>
@@ -258,8 +275,8 @@ header .family{display:flex;align-items:center;gap:clamp(18px,2.3vw,32px);height
 <div><h4>nfp · after</h4><p>settings → keys → protected keys covers notes, all 58 switches or a custom selection. custom starts with the 24 notes, t3 and scissors.</p></div></div>
 <p>start with note guard at 50 ms and button guard at 30 ms. hold release joins brief gaps by delaying release. reduce the time if quick taps merge. note guard off disables both filters.</p>
 <p>stop the tape. in settings, hold <img class="control" src="controls/shift.svg" alt="shift" title="shift"> and click <img class="control push" src="controls/push-blue.svg" alt="blue encoder" title="blue encoder"> to open the map.</p>
-<div class="save-notes"><div><img style="width:100%;height:auto" src="https://raw.githubusercontent.com/nicolasfpauly/hundekraft-mods/35a8b9f37b26e361ba6bafdd688df0108857b319/images/trigguard-map.png" alt="custom map with t3 selected"><p>press a key to toggle it, or turn blue to select and green to set. dots mark protected keys in custom mode.</p></div>
-<div><img style="width:100%;height:auto" src="https://raw.githubusercontent.com/nicolasfpauly/hundekraft-mods/35a8b9f37b26e361ba6bafdd688df0108857b319/images/trigguard-test.png" alt="example of a 7 ms gap on scissors"><p>turn white clockwise to see the last four raw events, newest first. turn white back for the map or orange to exit.</p></div></div>
+<div class="save-notes"><div><img style="width:100%;height:auto" src="trigguard-map.png" alt="custom map with t3 selected"><p>press a key to toggle it, or turn blue to select and green to set. dots mark protected keys in custom mode.</p></div>
+<div><img style="width:100%;height:auto" src="trigguard-test.png" alt="example of a 7 ms gap on scissors"><p>turn white clockwise to see the last four raw events, newest first. turn white back for the map or orange to exit.</p></div></div>
 <p>both screens use native op-1 text. previews use og ui rounded original. hardware test pending. the filter cannot recover a press that never reaches the firmware.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/35a8b9f37b26e361ba6bafdd688df0108857b319/dist/trigguard.knl">download trigguard.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/35a8b9f37b26e361ba6bafdd688df0108857b319#trigger-guard">github ↗</a></div>
 </article>
@@ -273,5 +290,5 @@ header .family{display:flex;align-items:center;gap:clamp(18px,2.3vw,32px);height
 </div>
 <p class="note">upgrading from naming.knl? remove it in qennel before installing browser.knl. both use the same controls.</p>
 <p class="note">for <a href="#gestures">save &amp; rename</a>, install browser, fx presets, gestures and <a href="#library">library</a> together. browser 0.6.5, fx presets 0.4.2 and library 0.5.2 use the standard hk 3.4 β27 sdk. gestures 0.3.0 uses the β25 sdk. no firmware patch is required. hardware testing is pending.</p>
-<footer><a href="../">← qennel</a><a href="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/">hk field guide ↗</a><a href="#top">back to top ↑</a></footer>
+<footer><a href="../">← qennel</a><a href="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/">hk field guide ↗</a><a href="#top">back to top ↑</a><a class="mobile-action" href="#install" aria-label="install" title="install"><span>install</span></a><a class="mobile-action" href="https://github.com/nicolasfpauly/hundekraft-mods" aria-label="github" title="github"><span>github</span></a></footer>
 </main></body></html>
