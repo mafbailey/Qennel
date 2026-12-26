@@ -10,7 +10,7 @@ Choose **Qennel → settings → appearance** to follow macOS or select light or
 
 ## Field guide and plugin inspector
 
-Open **guide** to read the [Hundekraft Field Guide](https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/) inside Qennel. Press **⌘F** to search. Switching tabs keeps your place. The first visit needs an internet connection. Qennel caches the last successful download for offline reading. The reader has no access to Qennel’s MIDI or firmware controls.
+In build 57, open **guide** to switch between **nfp’s knls** and the [Hundekraft Field Guide](https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/) inside Qennel. Press **⌘F** to search. Each guide keeps its own reading position while the app is open. The KNL guide is bundled with the app. The Field Guide needs an internet connection on the first visit. Qennel caches the last successful download for offline reading. The reader has no access to Qennel’s MIDI or firmware controls.
 
 In **plugins**, click a plugin name to see its description and any available screenshot.
 

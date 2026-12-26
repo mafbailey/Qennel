@@ -25,3 +25,12 @@ body a:hover,.bar button:hover{color:var(--accent)}
  body .results a:hover{background:#36393e}
  body .hero figure,body .step figure:has(svg),body .diagram:has(svg){background:#e0e1e2;color:#252627}
 }
+/* The shell keeps the switch and actions visible during loading and retries. */
+body>header{display:none!important}
+html{scroll-padding-top:16px}
+body img.hero{padding:0}
+body .chapter h2{font-size:clamp(30px,3vw,42px)}
+body #site-search{color:var(--ink);background:var(--paper)}
+@media(prefers-color-scheme:dark){
+ body img.hero,body img[src^="data:image/svg+xml"]{background:#e0e1e2;border-radius:3px}
+}

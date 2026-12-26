@@ -210,7 +210,12 @@ button.name:hover{box-shadow:none}
 <div id=capHelp><span id=capHint></span><button id=addCapture>queue capture.knl 0.2.0</button><button id=saveGif class=black hidden>save gif…</button><button id=clearGif hidden>discard gif</button></div></section>
 
 <section id=developer class=page hidden><h1>developer</h1><small id=core></small><div class=line><button id=connectMCP class=black>connect mcp</button><button id=inspectUSB>usb diagnostics</button><button id=logs>read device log</button></div><p id=devNote></p><pre id=deviceLog></pre><small>qennel 2.4.0 · apple silicon</small></section>
-<section id=guide hidden><p id=readerState role=status>loading field guide…</p><button class=black id=retryGuide hidden>try again</button></section>
+<section id=guide hidden>
+<div id=guideBar role=group aria-label="guides">
+<button id=chooseField aria-pressed=true>field guide</button><button id=chooseKnls aria-pressed=false>nfp’s knls</button>
+<button id=guideFind><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>search</button>
+<button id=guideIndex><svg viewBox="0 0 24 24"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg>index</button>
+</div><p id=readerState role=status>loading field guide…</p><button class=black id=retryGuide hidden>try again</button></section>
 <div id=drop class=line hidden><div class=grow id=review></div><button id=discard>clear</button><button id=send>install</button></div><div id=note hidden role=status></div><progress hidden id=progress max=100></progress><button id=verify hidden>verify</button>
 <dialog id=modal><h2 id=title></h2><p id=question></p><div id=restoreList hidden style="max-height:40vh;overflow:auto"></div><form method=dialog class=line><button value=no autofocus>cancel</button><button id=yes value=yes class=black>confirm</button></form></dialog>
 
@@ -439,13 +444,25 @@ function source(r){return r[2]==='builtin'?2:r[3].startsWith('content/')?1:r[3].
 function stateOf(r){return inventory?.off?.includes(r[1])||r[8]==='off'?'disabled':r[8]||'unknown'}
 function icon(i){let v=node('span','');v.innerHTML=glyphs[i]||'';return v}
 function reader(command){return window.webkit?.messageHandlers?.reader?.postMessage(command)}
-function guideStatus(failed){
- $('readerState').textContent=failed?'field guide unavailable. check your connection.':'loading field guide…'
+let selectedGuide='field'
+function chooseGuide(which,anchor=''){
+ selectedGuide=which
+ $('chooseField').setAttribute('aria-pressed',String(which==='field'))
+ $('chooseKnls').setAttribute('aria-pressed',String(which==='knls'))
+ guideStatus(false)
+ reader(anchor||which)
+}
+function guideStatus(failed,ready=false){
+ $('readerState').hidden=ready
+ $('guideFind').disabled=$('guideIndex').disabled=!ready
+ const name=selectedGuide==='field'?'field guide':'nfp’s knls'
+
+ $('readerState').textContent=failed?name+' unavailable. try again.':'loading '+name+'…'
  $('retryGuide').hidden=!failed
 }
 function tab(id,anchor=''){
  if(!browserUI)return
- if(id==='guide')reader(anchor||'show')
+ if(id==='guide')chooseGuide(anchor?'field':selectedGuide,anchor)
  else if(!$('guide').hidden)reader('hide')
  if(id==='firmware')window.checkWorkshop?.()
  if(id!=='capture'&&liveOn)endLive()
@@ -783,6 +800,10 @@ function drawTable(locked,batch){
 if(browserUI){
  $('closeInfo').onclick=closeInfo
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeInfo()})
+ $('chooseField').onclick=()=>chooseGuide('field')
+ $('chooseKnls').onclick=()=>chooseGuide('knls')
+ $('guideFind').onclick=()=>reader('find')
+ $('guideIndex').onclick=()=>reader('index')
  $('retryGuide').onclick=()=>reader('retry')
  $('magnify').innerHTML=glyphs.search
  for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tab(b.dataset.tab)
