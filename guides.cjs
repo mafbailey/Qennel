@@ -15,3 +15,14 @@ tab('guide');chooseGuide('knls');tab('plugins');tab('guide');tab('guide','ref-qa
 assert.deepEqual(commands,['field','knls','hide','knls','ref-qatsi'])
 assert.equal($('chooseField')['aria-pressed'],'true')
 console.log('Guide switching, deep links and menu order OK')
+const knls=fs.readFileSync('docs/knl/index.html','utf8')
+const screens=[...knls.matchAll(/(?:src|srcset)="(screens\/[^"]+\.svg)"/g)].map(m=>m[1])
+assert(screens.includes('screens/shanti.svg') && screens.includes('screens/capture.svg'))
+assert.doesNotMatch(knls,/(?:src|href|srcset)="[^"]+\.(?:png|jpe?g|webp)\b/i)
+for(const file of screens){
+ const svg=fs.readFileSync('docs/knl/'+file,'utf8')
+ assert.doesNotMatch(svg,/<(?:text|image|foreignObject)\b|font-family|data:image/i,file)
+ const ids=new Set([...svg.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]))
+ for(const [,id] of svg.matchAll(/href="#([^"]+)"/g))assert(ids.has(id),file+' missing '+id)
+}
+console.log(screens.length+' vector previews checked')

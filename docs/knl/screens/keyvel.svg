@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 160" width="320" height="160" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<defs><path id="g67" d="M9.92 14.88C9.92 17.62 7.7 19.84 4.96 19.84C2.22 19.84 0.0 17.62 0.0 14.88V4.96C0.0 2.22 2.22 -0.0 4.96 -0.0C7.7 -0.0 9.92 2.22 9.92 4.96"/>
+<path id="g85" d="M0.0 -0.0V14.88C0.0 17.62 2.22 19.84 4.96 19.84C7.7 19.84 9.92 17.62 9.92 14.88V-0.0"/>
+<path id="g82" d="M0.0 19.84V-0.0H3.97C6.71 -0.0 8.93 2.22 8.93 4.96C8.93 7.7 6.71 9.92 3.97 9.92H0.99L7.94 19.35V19.84"/>
+<path id="g86" d="M0.0 -0.0 0.0 0.5 5.95 19.84H6.95L12.9 0.5L12.9 -0.0"/>
+<path id="g69" d="M8.93 19.84H0.0V-0.0H8.93M0.0 9.92H7.94"/>
+<path id="g83" d="M0.0 14.88C0.0 17.62 2.22 19.84 4.96 19.84C7.7 19.84 9.92 17.62 9.92 14.88C9.92 13.76 9.17 12.25 7.79 11.4C6.6 10.66 3.2 9.24 2.02 8.48C0.56 7.55 0.0 6.08 0.0 4.96C0.0 2.22 2.22 -0.0 4.96 -0.0C7.7 -0.0 9.92 2.22 9.92 4.96"/>
+<path id="g79" d="M0.0 5.45V14.39C0.0 17.4 2.44 19.84 5.46 19.84C8.47 19.84 10.92 17.4 10.92 14.39V14.39V14.39V5.45C10.92 2.44 8.47 -0.0 5.46 -0.0C2.44 -0.0 0.0 2.44 0.0 5.45Z"/>
+<path id="g70" d="M0.0 19.84V-0.0H8.93M0.0 9.92H7.94"/>
+<path id="g84" d="M0.0 -0.0H12.4M6.45 -0.0V19.84"/>
+<path id="g77" d="M0.0 19.84V-0.0H0.99L5.46 11.9H6.45L10.91 -0.0H11.9V19.84"/>
+<path id="g73" d="M0.0 -0.0V19.84"/>
+<path id="g78" d="M0.0 19.84V-0.0H0.99L8.93 19.84H9.92V-0.0"/>
+<path id="g49" d="M0.0 -0.0V19.84"/>
+<path id="g50" d="M9.92 19.84H0.0L8.93 7.94C9.55 7.11 9.92 6.08 9.92 4.96C9.92 2.22 7.7 -0.0 4.96 -0.0C2.22 -0.0 0.0 2.22 0.0 4.96"/>
+<path id="g65" d="M0.0 19.84 0.0 19.35 5.46 -0.0H6.45L11.91 19.35V19.84M1.98 12.9H9.92"/>
+<path id="g88" d="M0.0 -0.0V0.5L10.91 19.35V19.84M0.0 19.84V19.35L10.91 0.5V-0.0"/>
+<path id="g71" d="M9.93 14.88C9.93 17.62 7.7 19.84 4.97 19.84C2.23 19.84 0.0 17.62 0.0 14.88V4.96C0.0 2.22 2.22 -0.0 4.97 -0.0C7.7 -0.0 9.93 2.22 9.93 4.96M3.97 9.92H9.93V19.84"/></defs>
+<path fill="#000" d="M0 0h320v160H0Z"/><g aria-label="CURVE" transform="translate(22 17.415) scale(1 1)" fill="none" stroke="#519fff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g67" x="0"/><use xlink:href="#g85" x="14.02"/><use xlink:href="#g82" x="28.04"/><use xlink:href="#g86" x="41.07"/><use xlink:href="#g69" x="58.07"/></g>
+<g aria-label="SOFT" transform="translate(205 18.415) scale(0.907 0.907)" fill="none" stroke="#519fff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g83" x="0"/><use xlink:href="#g79" x="14.02"/><use xlink:href="#g70" x="29.04"/><use xlink:href="#g84" x="42.07"/></g>
+<g aria-label="MINIMUM" transform="translate(22 49.935) scale(1 1)" fill="none" stroke="#00eb98" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g77" x="0"/><use xlink:href="#g73" x="16"/><use xlink:href="#g78" x="20.1"/><use xlink:href="#g73" x="34.12"/><use xlink:href="#g77" x="38.22"/><use xlink:href="#g85" x="54.22"/><use xlink:href="#g77" x="68.24"/></g>
+<g aria-label="12" transform="translate(205 50.935) scale(0.907 0.907)" fill="none" stroke="#00eb98" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g49" x="0"/><use xlink:href="#g50" x="4.1"/></g>
+<g aria-label="MAXIMUM" transform="translate(22 82.455) scale(1 1)" fill="none" stroke="#f1f2f0" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g77" x="0"/><use xlink:href="#g65" x="16"/><use xlink:href="#g88" x="32.01"/><use xlink:href="#g73" x="47.02"/><use xlink:href="#g77" x="51.12"/><use xlink:href="#g85" x="67.12"/><use xlink:href="#g77" x="81.14"/></g>
+<g aria-label="112" transform="translate(205 83.455) scale(0.907 0.907)" fill="none" stroke="#f1f2f0" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g49" x="0"/><use xlink:href="#g49" x="4.1"/><use xlink:href="#g50" x="8.2"/></g>
+<g aria-label="TARGET" transform="translate(22 114.975) scale(1 1)" fill="none" stroke="#ff503e" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g84" x="0"/><use xlink:href="#g65" x="16.5"/><use xlink:href="#g82" x="32.51"/><use xlink:href="#g71" x="45.54"/><use xlink:href="#g69" x="59.57"/><use xlink:href="#g84" x="72.6"/></g>
+<ellipse cx="242" cy="120" rx="4.7" ry="4.7" stroke="none" stroke-width="0" fill="#f1f2f0"/><path d="M206 120q3 10 5 0t5 0t5 0t5 0q1.5 6 4 0" stroke="#519fff" stroke-width="1.6" fill="none"/></svg>
