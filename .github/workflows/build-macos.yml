@@ -1,21 +1,40 @@
-name: Build Qennel for macOS
+name: Qennel tests and macOS builds
+
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'docs/**'
-      - 'README.md'
+  release:
+    types: [published]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
+  test:
+    name: Test Qennel on Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run JavaScript suites including guide checks
+        run: |
+          for suite in ./*.cjs; do
+            echo "Running $suite"
+            node "$suite" || exit 1
+          done
+
   build:
+    name: Build Qennel for macOS
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    needs: test
     runs-on: macos-15
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Test browser and transaction logic
-        run: node test.cjs
       - name: Compile, sign locally and test native MIDI selection
         run: sh build.sh
       - uses: actions/upload-artifact@v4
