@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nfp’s knls · qennel</title>
-<meta name="description" content="An illustrated field guide to 10 Hundekraft plugins and 5 UX mods for the original OP-1, with key combinations, screen previews and downloads.">
+<meta name="description" content="An illustrated field guide to 10 Hundekraft plugins and 6 UX mods for the original OP-1, with key combinations, screen previews and downloads.">
 <link rel="stylesheet" href="../field-guide.css">
 <link rel="stylesheet" href="guide.css?v=sources6">
 <script defer src="guide.js?v=library5"></script>
@@ -63,7 +63,7 @@ footer{flex-wrap:wrap;gap:1em}
 <header><nav class="family" aria-label="site navigation"><a href="https://nicolasfpauly.github.io/Qennel/"><svg class="mark" viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</a><a href="#top" aria-current="page">nfp’s knls</a><a href="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/">field guide</a><span class="space"></span><a class="action" href="https://github.com/nicolasfpauly/hundekraft-mods" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg><span>github</span></a><a class="action" href="#plugins" aria-label="index" title="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg><span>index</span></a></nav></header>
 <button hidden id="find" aria-label="search"></button>
 <main>
-<div class="title"><h1>nfp’s knls</h1><p>op-1 original<br><span>10 plugins and 5 ux mods for hundekraft</span></p></div>
+<div class="title"><h1>nfp’s knls</h1><p>op-1 original<br><span>10 plugins and 6 ux mods for hundekraft</span></p></div>
 <img class="hero" width="8283" height="3083" src="../op-1.svg" alt="original op-1">
 <div class="contents" id="plugins">
 <section><h2><span>1.</span>tape</h2>
@@ -93,13 +93,14 @@ footer{flex-wrap:wrap;gap:1em}
 <a href="#gestures"><span>5.3</span>gestures.knl</a>
 <a href="#scale"><span>5.4</span>scale.knl</a>
 <a href="#trigguard"><span>5.5</span>trigguard.knl</a>
+<a href="#notifications"><span>5.6</span>notifications.knl</a>
 </section>
 </div>
 <section id="tape"><div class="chapter"><h2><span>1.</span>tape</h2><a href="#plugins">contents ↑</a></div>
 <article id="clipeditor">
 <figure><img src="screens/clipeditor-0315.svg" alt="clip editor with dotted original boundaries, trim points and fades" width="640" height="320"></figure>
 <div class="copy">
-<div class="byline"><span>1.1</span><span>0.3.15</span><span>hk 3.4 β27</span></div>
+<div class="byline"><span>1.1</span><span>0.3.16</span><span>hk 3.4 β27</span></div>
 <h3>clipeditor.knl</h3><p class="intro">trim, fade and stretch a clip from tape or library.</p>
 <ol>
 <li><span aria-hidden="true" class="step">1.</span><p>stop tape over a clip. hold <img class="control" src="controls/lift.svg" alt="lift" title="lift"> and press <img class="control" src="controls/scissors.svg" alt="scissors" title="scissors"> within 450 ms. in library, select a file and press <img class="control" src="controls/scissors.svg" alt="scissors" title="scissors">.</p></li>
@@ -108,8 +109,8 @@ footer{flex-wrap:wrap;gap:1em}
 <li><span aria-hidden="true" class="step">4.</span><p>hold <img class="control" src="controls/shift.svg" alt="shift" title="shift"> and turn <img class="control" src="controls/blue.svg" alt="blue encoder" title="blue encoder"> for in, <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> for fade in, <img class="control" src="controls/white.svg" alt="white encoder" title="white encoder"> for fade out or <img class="control" src="controls/orange.svg" alt="orange encoder" title="orange encoder"> for out. <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-white.svg" alt="white encoder" title="white encoder"></span> resets the edit.</p></li>
 <li><span aria-hidden="true" class="step">5.</span><p><img class="control" src="controls/play.svg" alt="play" title="play"> previews. <img class="control" src="controls/lift.svg" alt="lift" title="lift"> copies the edit. <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> saves a new file. <img class="control" src="controls/drop.svg" alt="drop" title="drop"> replaces the original. press <img class="control" src="controls/scissors.svg" alt="scissors" title="scissors"> to exit.</p></li>
 </ol>
-<p class="note">the dotted outline marks the original clip. the solid frame follows your edit.</p>
-<div class="links"><a href="https://github.com/nicolasfpauly/clipeditor.knl/raw/182def2697e1f7b4451c6bd5b3df00e86989e2ec/dist/clipeditor.knl">download clipeditor.knl ↓</a><a href="https://github.com/nicolasfpauly/clipeditor.knl">github ↗</a></div></div></article>
+<p class="note">the dotted outline marks the original clip. the solid frame follows your edit. the replace clock tracks the edit after drop. a tick confirms success.</p>
+<div class="links"><a href="https://github.com/nicolasfpauly/clipeditor.knl/raw/7af51e5b941ccab07386f136db4b5b8f94f1f22c/dist/clipeditor.knl">download clipeditor.knl ↓</a><a href="https://github.com/nicolasfpauly/clipeditor.knl">github ↗</a></div></div></article>
 <article id="library-clips">
 <figure id="library"><img src="screens/library-clips.svg" alt="library with clips selected" width="640" height="320"></figure>
 <div class="copy">
@@ -313,6 +314,33 @@ footer{flex-wrap:wrap;gap:1em}
 <div class="save-notes"><figure style="width:100%"><img src="screens/trigguard-map.svg" alt="custom map with t3 selected"></figure>
 <p>stop the tape. in settings, hold <img class="control" src="controls/shift.svg" alt="shift" title="shift"> and press <img class="control push" src="controls/push-blue.svg" alt="blue encoder" title="blue encoder"> to open the map. press a key to toggle protection. in custom, blue selects a key and green toggles it. turn white for diagnostics or orange to exit.</p></div>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/35a8b9f37b26e361ba6bafdd688df0108857b319/dist/trigguard.knl">download trigguard.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods#trigger-guard">github ↗</a></div>
+</article>
+<article id="notifications">
+<div class="byline"><span>5.6</span><span>0.1.1</span><span>hk 3.4 β27</span></div>
+<h3>notifications.knl</h3>
+<p class="intro">preview nine popups without writing to tape or changing a sound.</p>
+<figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="notifications.png"><img src="notifications.gif" width="320" height="160" style="height:auto" alt="saving, saved, cancelled, replace, deleting, overwriting, review, writing and full on the op-1 display"></picture></figure>
+<div class="compare"><div><h4>centre popup</h4><p>use the centre of the screen when saving a sound, overwriting a preset or replacing a clip. the clock follows the operation. the tick confirms a successful write.</p></div>
+<div><h4>system messages</h4><p>keep hk messages at the bottom of the screen. if a plugin fails to load at startup, the existing message can explain why without covering the controls.</p></div></div>
+<div class="save-notes"><h4>try the demo</h4>
+<p>hold <img class="control" src="controls/shift.svg" alt="shift"> and press <img class="control" src="controls/help.svg" alt="help">. tap <img class="control" src="controls/t4.svg" alt="t4"> until you see 01 saving. the nine previews cycle automatically. repeat shift + help to exit.</p>
+<p>turn <img class="control" src="controls/blue.svg" alt="blue"> to select a popup. press <img class="control push" src="controls/push-blue.svg" alt="push blue"> to replay it, <img class="control push" src="controls/push-green.svg" alt="push green"> for auto, <img class="control push" src="controls/push-white.svg" alt="push white"> to compare it with the reconstructed r246 saving artwork or <img class="control push" src="controls/push-orange.svg" alt="push orange"> to pause and resume.</p>
+<p class="note">the animation above is rendered from the demo code. the demo is optional. installing it leaves other plugins unchanged.</p>
+</div>
+<div class="save-notes"><h4>for developers · the original op-1 popup</h4>
+<p>for the closest match to the original lettering, spacing and animation, let r246 handle an ordinary sound-key hold. for a custom save gesture, use the native clock through the hundekraft sdk. it draws the sound icon and slot number for you.</p>
+<details><summary style="cursor:pointer">show the c example for hk 3.4 β27</summary>
+<p>include <code>op1_feature.h</code>. check that the shared clock is free before starting. in the main loop, use the same kind (0 synth, 1 drum) and slot (0–7) throughout your gesture.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;text-transform:none;font:13px/1.6 monospace"><code>// During the hold, count down from 320 to 0.
+op1_save_clock_word(0);
+op1_save_clock_show(kind, slot, remaining);
+
+// Once the write succeeds, show the tick.
+op1_save_clock_show(kind, slot, -2);</code></pre>
+<p>the counter uses display units. keep it at zero while the write is pending. if the user cancels, use <code>-1</code> instead of <code>-2</code>. reserve <code>-3</code> for full storage. these calls only control the display.</p>
+<p>the original popup keeps saving on screen with a tick. for a different word such as replace, use <code>notifications.h</code> to draw the custom version independently. use <code>op1_toast</code> for hk system messages.</p>
+</details></div>
+<div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/eb5669b6c6f437d65ce05ec1857fc98538c092bf/dist/notifications.knl">download notifications.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/src/plugins/notifications">controls &amp; api ↗</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/blob/main/src/shared/notifications.h">notifications.h ↗</a></div>
 </article>
 </section>
 <div class="chapter" id="install"><h2>installation</h2><a href="#plugins">contents ↑</a></div>
