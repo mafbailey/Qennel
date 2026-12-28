@@ -31,11 +31,20 @@
 <g aria-label="2610252125" transform="translate(172 11) scale(0.697 0.731)" fill="none" stroke="#00eb98" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g50" x="0"/><use xlink:href="#g54" x="14.02"/><use xlink:href="#g49" x="28.04"/><use xlink:href="#g48" x="32.14"/><use xlink:href="#g50" x="46.17"/><use xlink:href="#g53" x="60.19"/><use xlink:href="#g50" x="74.21"/><use xlink:href="#g49" x="88.23"/><use xlink:href="#g50" x="92.33"/><use xlink:href="#g53" x="106.35"/></g>
 <g aria-label="2610252129" transform="translate(172 33.1) scale(0.697 0.731)" fill="none" stroke="#00eb98" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g50" x="0"/><use xlink:href="#g54" x="14.02"/><use xlink:href="#g49" x="28.04"/><use xlink:href="#g48" x="32.14"/><use xlink:href="#g50" x="46.17"/><use xlink:href="#g53" x="60.19"/><use xlink:href="#g50" x="74.21"/><use xlink:href="#g49" x="88.23"/><use xlink:href="#g50" x="92.33"/><use xlink:href="#g57" x="106.35"/></g>
 <g aria-label="2610252142" transform="translate(172 55.2) scale(0.685 0.731)" fill="none" stroke="#00eb98" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g50" x="0"/><use xlink:href="#g54" x="14.02"/><use xlink:href="#g49" x="28.04"/><use xlink:href="#g48" x="32.14"/><use xlink:href="#g50" x="46.17"/><use xlink:href="#g53" x="60.19"/><use xlink:href="#g50" x="74.21"/><use xlink:href="#g49" x="88.23"/><use xlink:href="#g52" x="92.33"/><use xlink:href="#g50" x="108.33"/></g>
-<g aria-label="track 2 solo">
-<rect x="271.5" y="10" width="15" height="15" fill="#00eb98"/>
-<use xlink:href="#g49" transform="translate(263.00 11.94) scale(.56)" stroke="#00eb98" opacity="0.45" stroke-width="1.85"/>
-<use xlink:href="#g50" transform="translate(276.22 11.94) scale(.56)" stroke="#000" opacity="1" stroke-width="1.85"/>
-<use xlink:href="#g51" transform="translate(292.22 11.94) scale(.56)" stroke="#00eb98" opacity="0.45" stroke-width="1.85"/>
-<use xlink:href="#g52" transform="translate(307.67 11.94) scale(.56)" stroke="#00eb98" opacity="0.45" stroke-width="1.85"/>
+<g aria-label="track 2 solo" transform="translate(255 10)">
+<g opacity="0.26">
+<rect width="14" height="15" fill="#00ED95"/>
+<path d="M7 2V12.0103" stroke-width="0.899359" stroke-linecap="square" stroke-linejoin="round" stroke="black"/>
+</g>
+<rect width="14" height="15" transform="translate(16)" fill="#00ED95"/>
+<path d="M18.2681 5.36282C18.2681 3.4859 19.754 2 21.6309 2H24.2899C26.1668 2 27.6527 3.4859 27.6527 5.36282C27.6527 6.84872 26.7924 8.0218 25.3065 8.56924L18.2681 11.6192V12.0885H27.8091" stroke-width="0.899359" stroke-linecap="square" stroke-linejoin="round" stroke="black"/>
+<g opacity="0.26">
+<rect width="14" height="15" transform="translate(32)" fill="#00ED95"/>
+<path d="M33.9941 9.89872C33.9941 11.3064 35.1672 12.4795 36.5749 12.4795H41.5018C42.9095 12.4795 44.0826 11.3846 44.0826 9.97693C44.0826 8.56923 42.9095 7.47436 41.5018 7.47436H37.9044L43.5352 2H34.4634" stroke-width="0.899359" stroke-linecap="square" stroke-linejoin="round" stroke="black"/>
+</g>
+<g opacity="0.26">
+<rect width="14" height="15" transform="translate(48)" fill="#00ED95"/>
+<path d="M60.0827 9.03847H49.9943V8.56923L57.0327 2H57.502V12.0885" stroke-width="0.899359" stroke-linecap="square" stroke-linejoin="round" stroke="black"/>
+</g>
 </g>
 </svg>
