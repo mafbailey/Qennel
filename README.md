@@ -10,6 +10,8 @@ Plugins, presets and screen capture for the original OP-1 running Hundekraft. Ap
 
 **Source revision 63** includes the Oplug catalogue and Opus mod support. The v2.4.0 download above predates these features.
 
+**Storage** reads the HK 3.4 beta 28 inventory. Refresh to check free flash, tape and album sizes, samples, undo and estimated recording capacity across tapes. It does not erase data or change the six-minute tape length.
+
 ## Controls
 
 Choose **demo** to explore without connecting. For a live session, connect one OP-1 over USB MIDI. Drop a plugin onto Qennel to review it.

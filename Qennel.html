@@ -212,8 +212,17 @@ button.name:hover{box-shadow:none}
 #store article{container-type:inline-size}
 @container (max-width:760px){#store .toolbar{gap:6px}#store .search{width:145px}#store .search small{display:none}#store .toolbar select{padding-inline:5px}#store .toolbar h1{font-size:24px}}
 
+#storage .spaceRow,#storage .spaceHead{display:flex;justify-content:space-between;align-items:baseline}
+#storage .spaceRow{padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#storage .spaceGrid{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin-top:28px}
+#spaceFree{color:var(--blue);font-size:clamp(30px,4vw,54px);font-weight:400;letter-spacing:-.05em}
+#spaceTotal{margin-left:12px;color:var(--grey)}
+#spaceMeter{accent-color:var(--blue);height:14px;display:block;margin:12px 0 24px}
+#spaceHint,#spaceState{color:var(--grey);line-height:1.45;max-width:54em}
+#storage h2{font-size:18px;margin:0 0 8px;font-weight:550}
+@media(max-width:1060px){nav{gap:12px}.brand{width:122px}}
 </style>
-<header><div class=brand><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</div><nav><button class=active data-tab=plugins>plugins</button><button data-tab=presets>presets</button><button data-tab=firmware>firmware</button><button data-tab=capture>capture</button><button data-tab=developer>developer</button><button data-tab=guide>guide</button></nav>
+<header><div class=brand><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</div><nav><button class=active data-tab=plugins>plugins</button><button data-tab=presets>presets</button><button data-tab=storage>storage</button><button data-tab=firmware>firmware</button><button data-tab=capture>capture</button><button data-tab=developer>developer</button><button data-tab=guide>guide</button></nav>
 <div class=connection><button id=demo hidden>demo</button><button id=connect class=plain></button><span id=mode></span><div class=dots><i></i><i></i><i></i><i></i></div></div></header>
 <section id=plugins><aside><button id=oplug title="browse oplug"><span>oplug</span>→</button><small>library</small><div id=categories></div><div><hr><small>origin</small><div id=origins></div></div><div id=link><small id=usb>op-1 / usb midi</small><div></div></div></aside>
 <article><div class=toolbar><h1 id=heading>all plugins</h1><span id=count></span><label class=search><span id=magnify></span><input id=search type=search autocorrect="off" spellcheck="false" autocomplete=off autocapitalize=none placeholder="search plugins" aria-label="search plugins"><small>⌘ f</small></label><select id=filter aria-label="filter"><option>filter</option><option>loaded</option><option>disabled</option><option>failed</option><option>skipped</option><option>removable</option></select><button id=pick title="hundekraft usb midi · .knl + .opmod" class=black>+ install plugin</button><input id=file hidden type=file multiple accept=".knl,.opmod"></div>
@@ -274,6 +283,15 @@ button.name:hover{box-shadow:none}
 </div>
 <div id=capHelp><span id=capHint></span><button id=addCapture>queue capture.knl 0.2.0</button><button id=saveGif class=black hidden>save gif…</button><button id=clearGif hidden>discard gif</button></div></section>
 
+<section id=storage class=page hidden>
+<div class=spaceHead><h1>storage</h1><button id=refreshSpace class=black>refresh</button></div>
+<p id=spaceState role=status></p>
+<div id=spaceData hidden>
+<strong id=spaceFree></strong><span id=spaceTotal></span>
+<progress id=spaceMeter max=1 aria-label="storage used"></progress>
+<div class=spaceGrid><div><h2>on device</h2><div id=spaceRows></div></div>
+<div><h2>recording capacity</h2><div id=spaceTimes></div><p id=spaceHint></p></div></div>
+</div></section>
 <section id=developer class=page hidden><h1>developer</h1><small id=core></small><div class=line><button id=connectMCP class=black>connect mcp</button><button id=inspectUSB>usb diagnostics</button><button id=logs>read device log</button></div><p id=devNote></p><pre id=deviceLog></pre><small>qennel 2.4.0 · apple silicon</small></section>
 <section id=guide hidden>
 <div id=guideBar role=group aria-label="guides">
@@ -442,6 +460,50 @@ function expectOK(reply, step) {
   requireThat(reply.code === 0, step + ' · op-1 refused (' + reply.code + ').');
   return reply.data;
 }
+function parseSpace(head){
+ const field=head.split('\t').find(v=>v.startsWith('space '))
+ if(!field)return null
+ const a=field.split(' ').slice(1)
+ if(a.length!==9||a.slice(0,2).some(v=>!/^[01]$/.test(v))||a.slice(2).some(v=>!/^\w{1,8}$/.test(v)||/[^a-f0-9]/i.test(v)))return {invalid:true}
+ if(a[0]==='0')return {ready:false}
+ const [total,free,sounds,...tapes]=a.slice(2).map(v=>parseInt(v,16))
+ const rest=total-free-sounds-tapes.reduce((x,y)=>x+y,0)
+ if(!total||rest<0)return {invalid:true}
+ return {ready:true,full1:a[1]==='1',total,free,sounds,tapes,rest}
+}
+function flashTime(free,tracks){
+ if(free<32*1048576)return 'below start limit'
+ const s=Math.floor((free-8*1048576)/(88200*tracks))
+ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+}
+function drawStorage(locked){
+ const s=offline?null:inventory?.space
+ $('refreshSpace').disabled=locked||mock
+ $('spaceData').hidden=!s?.ready
+ $('spaceState').textContent=offline||!inventory?'connect your op-1 to read storage.':
+  !s?'storage requires hundekraft 3.4 beta 28 or later.':
+  s.invalid?'inconsistent storage data. refresh to try again.':
+  !s.ready?'counting files. refresh in a moment.':mock?'demo · simulated storage':''
+ if(!s?.ready)return
+ const mb=n=>n&&n<100000?'<0.1 MB':(n/1e6).toFixed(1)+' MB'
+ $('spaceFree').textContent=mb(s.free)+' free'
+ $('spaceTotal').textContent='of '+mb(s.total)
+ $('spaceMeter').value=(s.total-s.free)/s.total
+ const list=$('spaceRows')
+ list.replaceChildren()
+ const row=(box,name,value)=>{
+  const item=node('div','','spaceRow')
+  item.append(node('span',name),node('span',value))
+  box.append(item)
+ }
+ s.tapes.forEach((v,i)=>row(list,'tape '+(i+1)+(i===0&&s.full1?' · reserved':''),mb(v)))
+ row(list,'samples & undo',mb(s.sounds))
+ row(list,'system & plugins',mb(s.rest))
+ const times=$('spaceTimes')
+ times.replaceChildren()
+ for(let i=1;i<=4;i++)row(times,i===1?'1 track':i+' tracks',flashTime(s.free,i))
+ $('spaceHint').textContent=(s.full1?'tape 1 is preallocated. estimates apply to tapes 2–4. ':'')+'shared flash capacity in min:sec across tapes. each tape is 6 minutes long. albums count towards tape usage. recording needs 32 MiB free to start and stops at 8 MiB.'
+}
 async function readInventory() {
   await setPorts();
   let response;
@@ -467,7 +529,7 @@ async function readInventory() {
   requireThat(core, 'missing firmware information.');
   const mem=head.match(/memory arena ([a-f0-9]+) ([a-f0-9]+)/i)
   const usage=mem&&parseInt(mem[2],16)?Math.min(100,Math.round(100*parseInt(mem[1],16)/parseInt(mem[2],16))):0
-  return {core,usage,foreign:!!(hello[4]&128),rows: lines.filter(Boolean).map(line => line.split('\t'))};
+  return {core,usage,space:parseSpace(head),foreign:!!(hello[4]&128),rows: lines.filter(Boolean).map(line => line.split('\t'))};
 }
 let mock=false,offline=false
 const msg=(s,e=false)=>{if(browserUI){clearTimeout(hideNote);$('note').hidden=false;if(!e&&!busy)hideNote=setTimeout(()=>$('note').hidden=true,3000)}$('note').textContent=s;$('note').className=e?'err':''}
@@ -697,7 +759,7 @@ const cols=['name','category','version','origin','size','status']
 function resetFilters(){origin=-1;category=0;$('search').value='';$('filter').selectedIndex=0}
 function sample(){
  let list=['clipeditor','drumplus','expression','keyvel','qatsi','quadlfo','reel','scale','settings','transfer','washer','wavetable','yokai','taffy','pew','elg','reactor','drumtrim','reverb','snowglobe','sequencer','stepper','vibrato lfo','tapeedit','trigguard','samplerplus','naming','undo','sysmon','file','usb','mixer']
- return {core:'demo',off:['keyvel'],rows:list.map((n,i)=>{
+ return {core:'demo',space:parseSpace('space 1 0 1f000000 9500000 3000000 7000000 4600000 1c00000 0'),off:['keyvel'],rows:list.map((n,i)=>{
  const built=[8,28,30,31].includes(i),user=[0,2,3,4,5,9,12,17,20,22,24,27].includes(i)
  return [[11,12,13,14,15,16].includes(i)?'synth':[10,18,19].includes(i)?'fx':'feature',n.toLowerCase(),built?'builtin':'knl',built?'':(user?'plugins/':'content/')+n.toLowerCase()+'.knl',built?'':['0.1.5','1.0.0','1.2.0','1.4.0','1.0.0','0.6.2','1.0.2','1.0.0','','1.0.3'][i]||'1.0.0','',built?'':String(([84,56,46,23,300,42,81,29,0,37,38,126][i]||42)*1024),'',i===3?'off':'loaded']
  })}
@@ -1056,6 +1118,7 @@ if(browserUI){
 function render(){
 
  const locked=busy||!!sent||!!window.fwLocked
+ if(browserUI)drawStorage(locked)
  if(browserUI&&$('sendSound'))$('sendSound').disabled=locked||!!plugin
  $('shot').disabled=locked||mock||!inventory||offline
  captureControls()
@@ -1107,6 +1170,7 @@ async function writeOff(names){
  do{let chunk=data.slice(i,i+64);expectOK(await ask(9,[i&255,i>>8,data.length&255,data.length>>8,...chunk],1),'settings');i+=chunk.length}while(i<data.length)
  requireThat((await readOff()).join(',')===names.join(','),'check settings.')
 }
+$('refreshSpace').onclick=()=>{if(!mock&&!connect.disabled)connect.click()}
 connect.onclick=()=>mock?$('demo').onclick():run(async()=>{
  inventory=null;mock=false;msg('connecting via usb…')
  inventory=await scan()
