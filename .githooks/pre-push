@@ -1,0 +1,30 @@
+#!/bin/sh
+# Validate each outgoing snapshot, even when the working tree has unrelated edits.
+set -eu
+scratch=$(mktemp -d "${TMPDIR:-/tmp}/qennel-pre-push.XXXXXXXX")
+trap 'rm -rf "$scratch"' EXIT
+trap 'exit 1' HUP INT TERM
+while read -r local_ref oid remote_ref remote_oid; do
+  case "$oid" in *[!0]*) ;; *) continue ;; esac
+  commit=$(git rev-parse --verify "$oid^{commit}")
+  tree="$scratch/$commit"
+  if [ -d "$tree" ]; then continue; fi
+  echo "Qennel checks for $remote_ref ($commit)" >&2
+  mkdir "$tree"
+  git archive --format=tar "$commit" > "$scratch/source.tar"
+  tar -xf "$scratch/source.tar" -C "$tree"
+  (
+    cd "$tree"
+    if ! command -v node >/dev/null 2>&1; then
+      echo "Qennel needs Node.js 24 on PATH to run pre-push checks." >&2
+      exit 1
+    fi
+    for suite in ./*.cjs; do
+      echo "Running $suite" >&2
+      if ! node "$suite" </dev/null; then
+        echo "Push stopped. Fix $suite in $remote_ref and commit the change." >&2
+        exit 1
+      fi
+    done
+  ) >&2
+done
