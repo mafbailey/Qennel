@@ -862,7 +862,7 @@ function closeInfo(){
  $('inspect').hidden=true
  document.querySelector('.name[aria-expanded=true]')?.setAttribute('aria-expanded','false')
 }
-const knlSections=new Set('clipeditor library library-clips library-loops library-sources transfer ploc shanti qatsi jackpot keyvel expression-keyboard expression-drum capture browser fxpresets gestures scale trigguard'.split(' '))
+const knlSections=new Set('clipeditor library library-clips library-loops library-sources transfer ploc shanti qatsi jackpot keyvel expression-keyboard expression-drum capture browser fxpresets gestures scale trigguard notifications'.split(' '))
 function knlSection(name,path){
  for(const raw of [path?.split('/').pop(),name]){
    let key=(raw||'').toLowerCase().replace(/\.knl$/,'').replace(/[ _]/g,'')
