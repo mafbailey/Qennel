@@ -18,7 +18,11 @@ console.log('Guide switching, deep links and menu order OK')
 const knls=fs.readFileSync('docs/knl/index.html','utf8')
 const screens=[...knls.matchAll(/(?:src|srcset)="(screens\/[^"]+\.svg)"/g)].map(m=>m[1])
 assert(screens.includes('screens/shanti.svg') && screens.includes('screens/capture.svg'))
-assert.doesNotMatch(knls,/(?:src|href|srcset)="[^"]+\.(?:png|jpe?g|webp)\b/i)
+// The macOS inspector screenshot is shared with the app site. OP-1 stills stay vector.
+const inspectorImage='src="../plugins.png"'
+assert(knls.split('<section id="qennel">')[1].split('</section>')[0].includes(inspectorImage))
+assert(fs.existsSync('docs/plugins.png'))
+assert.doesNotMatch(knls.replace(inspectorImage,''),/(?:src|href|srcset)="[^"]+\.(?:png|jpe?g|webp)\b/i)
 for(const file of screens){
  const svg=fs.readFileSync('docs/knl/'+file,'utf8')
  assert.doesNotMatch(svg,/<(?:text|image|foreignObject)\b|font-family|data:image/i,file)
