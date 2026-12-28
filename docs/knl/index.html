@@ -13,7 +13,7 @@
 .contents a{grid-template-columns:2.1em minmax(0,1fr);overflow-wrap:anywhere}
 article h3{overflow-wrap:anywhere}
 #expression-keyboard h3,#expression-drum h3,article[id^="library-"] h3{font-size:min(3.65vw,56px)}
-#ux-mods article{display:block}
+#ux-mods article,#dictate{display:block}
 #notifications picture img{width:100%;display:block;height:auto;border-radius:2%/4%}
 #notifications .save-notes{display:block;margin:1.5em 0}
 #notifications h4{margin:0 0 .55em;font-size:.9em;color:var(--grey);font-weight:400}
@@ -70,7 +70,7 @@ footer{flex-wrap:wrap;gap:1em}
 <header><nav class="family" aria-label="site navigation"><a href="https://nicolasfpauly.github.io/Qennel/"><svg class="mark" viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</a><a href="#top" aria-current="page">nfp’s knls</a><a href="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/">field guide</a><span class="space"></span><a class="action" href="https://github.com/nicolasfpauly/hundekraft-mods" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg><span>github</span></a><a class="action" href="#plugins" aria-label="index" title="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg><span>index</span></a></nav></header>
 <button hidden id="find" aria-label="search"></button>
 <main>
-<div class="title"><h1>nfp’s knls</h1><p>op-1 original<br><span>10 plugins and 7 ux mods for hundekraft</span></p></div>
+<div class="title"><h1>nfp’s knls</h1><p>op-1 original<br><span>11 plugins and 6 ux mods for hundekraft</span></p></div>
 <img class="hero" width="8283" height="3083" src="../op-1.svg" alt="original op-1">
 <div class="contents" id="plugins">
 <section><h2><span>1.</span>tape</h2>
@@ -93,6 +93,7 @@ footer{flex-wrap:wrap;gap:1em}
 </section>
 <section><h2><span>4.</span>system</h2>
 <a href="#capture"><span>4.1</span>capture.knl</a>
+<a href="#dictate"><span>4.2</span>dictate.knl</a>
 </section>
 <section><h2><span>5.</span>ux mods</h2>
 <a href="#browser"><span>5.1</span>browser.knl</a>
@@ -101,7 +102,6 @@ footer{flex-wrap:wrap;gap:1em}
 <a href="#scale"><span>5.4</span>scale.knl</a>
 <a href="#trigguard"><span>5.5</span>trigguard.knl</a>
 <a href="#notifications"><span>5.6</span>notifications.knl</a>
-<a href="#dictate"><span>5.7</span>dictate.knl</a>
 </section>
 </div>
 <div class="links"><a href="#qennel">qennel ↓</a><a href="#install">installation ↓</a></div>
@@ -278,6 +278,15 @@ footer{flex-wrap:wrap;gap:1em}
 </ol>
 <p class="note">in qennel 2.4.0, choose live to preview or record gif to capture the display.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/main/dist/capture.knl">download capture.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods">github ↗</a></div></div></article>
+<article id="dictate">
+<div class="byline"><span>4.2</span><span>0.1.1 · experimental</span><span>hk 3.4 β27</span></div>
+<h3>dictate.knl</h3>
+<p class="intro">rename clips, loops and recordings by voice using 20 french words.</p>
+<div class="compare"><div><h4>set up</h4><p>stop tape. select the built-in microphone with shift + mic and enable it. in library or clip editor, press shift + green to name a file.</p></div>
+<div><h4>dictate</h4><p>hold mic, wait for “speak”, say one word and release. repeat to add words. check the name before pressing shift + green to confirm. orange cancels.</p></div></div>
+<p class="note">use the experimental hk mods set with library 0.5.7 and clip editor 0.3.9. keep a copy of your current plugins before trying these builds. recognition can miss or confuse words.</p>
+<div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods#dictate-fr">hk mods · all three downloads ↗</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/src/plugins/dictate">vocabulary &amp; training ↗</a></div>
+</article>
 </section>
 <section id="ux-mods"><div class="chapter"><h2><span>5.</span>ux mods</h2><a href="#plugins">contents ↑</a></div>
 <p class="note" id="save-rename">browser, fxpresets and gestures work on standard hk.</p>
@@ -360,15 +369,6 @@ if (cancelled) {
 <p>the original popup keeps saving on screen with a tick. for a different word such as replace, use <code>notifications.h</code> to draw the custom version independently. use <code>op1_toast</code> for hk system messages.</p>
 </details></div>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/eb5669b6c6f437d65ce05ec1857fc98538c092bf/dist/notifications.knl">download notifications.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/src/plugins/notifications">controls &amp; api ↗</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/blob/main/src/shared/notifications.h">notifications.h ↗</a></div>
-</article>
-<article id="dictate">
-<div class="byline"><span>5.7</span><span>0.1.1 · experimental</span><span>hk 3.4 β27</span></div>
-<h3>dictate.knl</h3>
-<p class="intro">rename clips, loops and recordings by voice using 20 french words.</p>
-<div class="compare"><div><h4>set up</h4><p>stop tape. select the built-in microphone with shift + mic and enable it. in library or clip editor, press shift + green to name a file.</p></div>
-<div><h4>dictate</h4><p>hold mic, wait for “speak”, say one word and release. repeat to add words. check the name before pressing shift + green to confirm. orange cancels.</p></div></div>
-<p class="note">use the experimental hk mods set with library 0.5.7 and clip editor 0.3.9. keep a copy of your current plugins before trying these builds. recognition can miss or confuse words.</p>
-<div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods#dictate-fr">hk mods · all three downloads ↗</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/src/plugins/dictate">vocabulary &amp; training ↗</a></div>
 </article>
 </section>
 <section id="qennel">
