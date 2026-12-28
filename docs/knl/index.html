@@ -14,6 +14,13 @@
 article h3{overflow-wrap:anywhere}
 #expression-keyboard h3,#expression-drum h3,article[id^="library-"] h3{font-size:min(3.65vw,56px)}
 #ux-mods article{display:block}
+#notifications picture img{width:100%;display:block;height:auto;border-radius:2%/4%}
+#notifications .save-notes{display:block;margin:1.5em 0}
+#notifications h4{margin:0 0 .55em;font-size:.9em;color:var(--grey);font-weight:400}
+#notifications .save-notes p{margin:0 0 .65em}
+#notifications summary{color:var(--blue);margin:.6em 0}
+#notifications code{overflow-wrap:anywhere}
+#notifications pre{background:rgba(128,128,128,.1);padding:1em;max-width:100%;box-sizing:border-box}
 #ux-mods>.note{max-width:42em;margin:0 0 2em}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:1.3em 0}
 .compare h4{margin:0 0 .55em;font-size:.9em;color:var(--grey);font-weight:400}
@@ -331,13 +338,24 @@ footer{flex-wrap:wrap;gap:1em}
 <p>for the closest match to the original lettering, spacing and animation, let r246 handle an ordinary sound-key hold. for a custom save gesture, use the native clock through the hundekraft sdk. it draws the sound icon and slot number for you.</p>
 <details><summary style="cursor:pointer">show the c example for hk 3.4 β27</summary>
 <p>include <code>op1_feature.h</code>. check that the shared clock is free before starting. in the main loop, use the same kind (0 synth, 1 drum) and slot (0–7) throughout your gesture.</p>
-<pre style="white-space:pre-wrap;overflow-wrap:anywhere;text-transform:none;font:13px/1.6 monospace"><code>// During the hold, count down from 320 to 0.
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere;text-transform:none;font:13px/1.6 monospace"><code>// Start only if no other hold is running.
+int other_kind, other_slot;
+if (op1_save_clock(&amp;other_kind, &amp;other_slot)) return;
 op1_save_clock_word(0);
-op1_save_clock_show(kind, slot, remaining);
+op1_save_clock_show(kind, slot, 320);
 
-// Once the write succeeds, show the tick.
-op1_save_clock_show(kind, slot, -2);</code></pre>
-<p>the counter uses display units. keep it at zero while the write is pending. if the user cancels, use <code>-1</code> instead of <code>-2</code>. reserve <code>-3</code> for full storage. these calls only control the display.</p>
+// On each update of your own active gesture:
+if (cancelled) {
+    op1_save_clock_show(kind, slot, -1);
+} else if (storage_full) {
+    op1_save_clock_show(kind, slot, -3);
+} else if (write_succeeded) {
+    op1_save_clock_show(kind, slot, -2);
+} else {
+    op1_save_clock_word(0);
+    op1_save_clock_show(kind, slot, remaining);
+}</code></pre>
+<p>run the start block once. count down from 320 to 0 in display units and stop updating after a terminal result. keep it at zero while the write is pending. if the user cancels, use <code>-1</code> instead of <code>-2</code>. reserve <code>-3</code> for full storage. these calls only control the display.</p>
 <p>the original popup keeps saving on screen with a tick. for a different word such as replace, use <code>notifications.h</code> to draw the custom version independently. use <code>op1_toast</code> for hk system messages.</p>
 </details></div>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/eb5669b6c6f437d65ce05ec1857fc98538c092bf/dist/notifications.knl">download notifications.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/src/plugins/notifications">controls &amp; api ↗</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/blob/main/src/shared/notifications.h">notifications.h ↗</a></div>
