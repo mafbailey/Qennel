@@ -86,8 +86,8 @@ footer{padding:1.2em 0 3em;border-top:1px solid var(--line);margin-top:6em}
 @media(prefers-reduced-motion:reduce){#jackpot picture img{image-rendering:auto}}
 
 .views{display:flex;gap:1em;margin:.65em 0;font-size:.88em}
-.views a,.views button{color:var(--grey);border:0;border-bottom:2px solid transparent;background:none;padding:0 0 .15em;cursor:pointer;font:inherit;text-decoration:none}
-.views [aria-pressed=true],#expression-keyboard .views a:first-child,#expression-drum .views a:last-child{color:var(--ink);border-color:currentColor}
-#expression-drum:not(:target),#keys:has(#expression-drum:target) #expression-keyboard,figure img[hidden]{display:none}
+.views button{color:var(--grey);border:0;border-bottom:2px solid transparent;background:none;padding:0 0 .15em;cursor:pointer;font:inherit;text-decoration:none}
+.views [aria-pressed=true]{color:var(--ink);border-color:currentColor}
+figure img[hidden]{display:none}
 #library .views{order:1}
 #library figure{display:flex;flex-direction:column;align-self:start;width:100%}
