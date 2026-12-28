@@ -95,18 +95,19 @@ footer{flex-wrap:wrap;gap:1em}
 </div>
 <section id="tape"><div class="chapter"><h2><span>1.</span>tape</h2><a href="#plugins">contents ↑</a></div>
 <article id="clipeditor">
-<figure><img src="screens/clipeditor.svg" alt="clip editor screen preview" width="640" height="320">
-</figure>
+<figure><img src="screens/clipeditor-038.png" alt="clip editor with trim points and fades" width="640" height="320"></figure>
 <div class="copy">
-<div class="byline"><span>1.1</span><span>0.1.8</span><span>hk 3.4 β27</span></div>
-<h3>clipeditor.knl</h3><p class="intro">shape a clip under the tape head, or open a file straight from library.</p>
+<div class="byline"><span>1.1</span><span>0.3.8</span><span>hk 3.4 β27</span></div>
+<h3>clipeditor.knl</h3><p class="intro">trim, fade and stretch a clip from tape or library.</p>
 <ol>
-<li><span aria-hidden="true" class="step">1.</span><p>press <img class="control" src="controls/stop.svg" alt="stop" title="stop"> over a clip. press <span class="combo"><img class="control" src="controls/lift.svg" alt="lift" title="lift"> + <img class="control" src="controls/scissors.svg" alt="scissors" title="scissors"></span>.</p></li>
-<li><span aria-hidden="true" class="step">2.</span><p>turn <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> to slide, <img class="control" src="controls/white.svg" alt="white encoder" title="white encoder"> for speed and <img class="control" src="controls/orange.svg" alt="orange encoder" title="orange encoder"> for level. hold <img class="control" src="controls/shift.svg" alt="shift" title="shift"> to adjust edges and fades.</p></li>
-<li><span aria-hidden="true" class="step">3.</span><p>press <img class="control" src="controls/play.svg" alt="play" title="play"> to audition. <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> opens the clip name. press green to advance and shift + green to confirm.</p></li>
+<li><span aria-hidden="true" class="step">1.</span><p>stop over a clip. press <span class="combo"><img class="control" src="controls/lift.svg" alt="lift" title="lift"> + <img class="control" src="controls/scissors.svg" alt="scissors" title="scissors"></span> within 450 ms. holding <img class="control" src="controls/lift.svg" alt="lift" title="lift"> alone saves a copy to library.</p></li>
+<li><span aria-hidden="true" class="step">2.</span><p>turn <img class="control" src="controls/blue.svg" alt="blue encoder" title="blue encoder"> to scrub. hold and turn to zoom. <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> slides the selection and <img class="control" src="controls/orange.svg" alt="orange encoder" title="orange encoder"> sets gain.</p></li>
+<li><span aria-hidden="true" class="step">3.</span><p>turn <img class="control" src="controls/white.svg" alt="white encoder" title="white encoder"> for speed. click <img class="control push" src="controls/push-white.svg" alt="white encoder" title="white encoder"> to switch between pitch and time stretch.</p></li>
+<li><span aria-hidden="true" class="step">4.</span><p>hold <img class="control" src="controls/shift.svg" alt="shift" title="shift"> and turn <img class="control" src="controls/blue.svg" alt="blue encoder" title="blue encoder"> for in, <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> for fade in, <img class="control" src="controls/white.svg" alt="white encoder" title="white encoder"> for fade out or <img class="control" src="controls/orange.svg" alt="orange encoder" title="orange encoder"> for out.</p></li>
+<li><span aria-hidden="true" class="step">5.</span><p><img class="control" src="controls/play.svg" alt="play" title="play"> previews. <img class="control" src="controls/lift.svg" alt="lift" title="lift"> copies the edit. <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> saves a new file. <img class="control" src="controls/drop.svg" alt="drop" title="drop"> replaces the original.</p></li>
 </ol>
-<p class="note">for standard hk. use the <a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/main/dist/nfp/clipeditor.knl">nfp build 0.1.6</a> only with nfp 4.9.0.</p>
-<div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/f8b23564c784e08769c8dadc712d1ea5e0621144/dist/clipeditor.knl">download clipeditor.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/f8b23564c784e08769c8dadc712d1ea5e0621144/modules/clipeditor">github ↗</a></div></div></article>
+<p class="note">in library, press <img class="control" src="controls/scissors.svg" alt="scissors" title="scissors"> on a clip. try drop on a duplicate first.</p>
+<div class="links"><a href="https://github.com/nicolasfpauly/clipeditor.knl/raw/6183b68ef9533a2e0a1cedc8ce1ad1d568cfc551/dist/clipeditor.knl">download clipeditor.knl ↓</a><a href="https://github.com/nicolasfpauly/clipeditor.knl">github ↗</a></div></div></article>
 <article id="library">
 <figure><img src="screens/library-loop-solo.svg" alt="library design preview with track 2 solo on the selected loop" width="640" height="320">
 </figure>
@@ -242,12 +243,12 @@ footer{flex-wrap:wrap;gap:1em}
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/main/dist/capture.knl">download capture.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods">github ↗</a></div></div></article>
 </section>
 <section id="ux-mods"><div class="chapter"><h2><span>5.</span>ux mods</h2><a href="#plugins">contents ↑</a></div>
-<p class="note" id="save-rename">hk shows the standard hundekraft controls. nfp shows what changes with each mod. browser, fxpresets and gestures work on standard hk.</p>
+<p class="note" id="save-rename">browser, fxpresets and gestures work on standard hk.</p>
 <article id="browser">
 <div class="byline"><span>5.1</span><span>0.6.6</span><span>hk 3.4 β27</span></div>
 <h3>browser.knl</h3>
 <div class="compare"><div><h4>hk · before</h4><p>with naming installed, select one of your own synth or drum presets and press <img class="control push" src="controls/push-white.svg" alt="white encoder" title="white encoder"> to open the rename screen. press <img class="control push" src="controls/push-orange.svg" alt="orange encoder" title="orange encoder"> to confirm.</p></div>
-<div><h4>nfp · after</h4><p>press <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> to edit the name on the selected row. to name a new sound, hold a sound key (1–8) for 2 s to save or 3 s to edit the new row. wait for the tick, as hk may take longer.</p></div></div>
+<div><h4>mod · after</h4><p>press <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> to edit the name on the selected row. to name a new sound, hold a sound key (1–8) for 2 s to save or 3 s to edit the new row. wait for the tick, as hk may take longer.</p></div></div>
 <div class="save-notes" id="naming"><div><p>settings → browser</p><p>synth audition → yes / no<br>library audition → yes / no</p><p class="note">both default to yes. your previous choice applies to synth audition. choose either setting independently.</p></div><p>in the synth list, turn <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> and pause for 120 ms. once the synth preset loads, you hear c4 for 450 ms. scroll again, play a key or leave the browser to stop it. no midi note is sent.</p></div>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/f8b23564c784e08769c8dadc712d1ea5e0621144/dist/browser.knl">download browser.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/f8b23564c784e08769c8dadc712d1ea5e0621144#save-and-rename">github ↗</a></div>
 </article>
@@ -255,7 +256,7 @@ footer{flex-wrap:wrap;gap:1em}
 <div class="byline"><span>5.2</span><span>0.4.2</span><span>hk 3.4 β27</span></div>
 <h3>fxpresets.knl</h3>
 <div class="compare"><div><h4>hk · before</h4><p>on the relevant page, hold <img class="control" src="controls/t3.svg" alt="t3" title="t3"> for an effect, <img class="control" src="controls/t4.svg" alt="t4" title="t4"> for an lfo or <img class="control" src="controls/seq.svg" alt="seq" title="seq"> for endless or finger. hold for 2 s to save or 3 s to name the preset.</p></div>
-<div><h4>nfp · after</h4><p>hold for 2 s to save. keep holding for 3 s to edit the new row in place. to rename an existing user preset, press <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> in the list. this keeps a single copy. use browser.knl 0.6.6 with gestures.knl 0.4.0.</p></div></div>
+<div><h4>mod · after</h4><p>hold for 2 s to save. keep holding for 3 s to edit the new row in place. to rename an existing user preset, press <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> in the list. this keeps a single copy. use browser.knl 0.6.6 with gestures.knl 0.4.0.</p></div></div>
 
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/f8b23564c784e08769c8dadc712d1ea5e0621144/dist/fxpresets.knl">download fxpresets.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/f8b23564c784e08769c8dadc712d1ea5e0621144#save-and-rename">github ↗</a></div>
 </article>
@@ -263,17 +264,17 @@ footer{flex-wrap:wrap;gap:1em}
 <div class="byline"><span>5.3</span><span>0.4.0</span><span>hk 3.4 β27</span></div>
 <h3>gestures.knl</h3>
 <div class="compare"><div><h4>hk · before</h4><p>the same press can do different things in each list. for example, <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"> saves a pattern in the sequencer list, while <img class="control push" src="controls/push-white.svg" alt="white encoder" title="white encoder"> starts a rename in the sound browser.</p></div>
-<div><h4>nfp · after</h4><p>use one editing layout in browser.knl, fxpresets.knl, <a href="#clipeditor">clipeditor.knl</a> and <a href="#library">library.knl</a>. cancelling a rename keeps the saved item.</p></div></div>
+<div><h4>mod · after</h4><p>use one editing layout in browser.knl, fxpresets.knl and <a href="#library">library.knl</a>. cancelling a rename keeps the saved item.</p></div></div>
 <div class="universal"><div><p>save &amp; rename</p><p class="note">wait for the save tick. holding <img class="control" src="controls/synth.svg" alt="synth" title="synth"> or <img class="control" src="controls/drum.svg" alt="drum" title="drum"> with a sound key can overwrite the source. if the new row cannot be verified, select it manually.</p></div><div><ol>
 <li><span aria-hidden="true" class="step">1.</span><p>press <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> on an editable item. turn <img class="control" src="controls/blue.svg" alt="blue encoder" title="blue encoder"> to move the cursor and <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> to change a letter.</p></li><li><span aria-hidden="true" class="step">2.</span><p>press <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"> to advance, <img class="control push" src="controls/push-white.svg" alt="white encoder" title="white encoder"> to backspace or <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-white.svg" alt="white encoder" title="white encoder"></span> to clear.</p></li><li><span aria-hidden="true" class="step">3.</span><p>press <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> to confirm or <img class="control push" src="controls/push-orange.svg" alt="orange encoder" title="orange encoder"> to cancel.</p></li>
 </ol></div></div>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/f8b23564c784e08769c8dadc712d1ea5e0621144/dist/gestures.knl">download gestures.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/f8b23564c784e08769c8dadc712d1ea5e0621144#save-and-rename">github ↗</a></div>
 </article>
 <article id="scale">
-<div class="byline"><span>5.4</span><span>menu mod</span><span>nfp 4.9.0</span></div>
+<div class="byline"><span>5.4</span><span>menu mod</span><span>custom firmware only</span></div>
 <h3>scale.knl</h3>
 <div class="compare"><div><h4>hk · before</h4><p>open the keyboard area with <img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control" src="controls/synth.svg" alt="synth" title="synth">, then press <img class="control" src="controls/t1.svg" alt="t1" title="t1"> for the scale tab.</p></div>
-<div><h4>nfp · after</h4><p>open settings → notes. choose the root, scale and mapping in one menu. the scale behaviour stays the same.</p></div></div>
+<div><h4>mod · after</h4><p>open settings → notes. choose the root, scale and mapping in one menu. the scale behaviour stays the same.</p></div></div>
 <figure><img src="screens/scale.svg" alt="scale controls in settings under notes" width="640" height="320"></figure>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/main/dist/scale.knl">download scale.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main#scale">github ↗</a></div>
 </article>
@@ -281,7 +282,7 @@ footer{flex-wrap:wrap;gap:1em}
 <div class="byline"><span>5.5</span><span>2.0.1</span><span>hk 3.4 β27</span></div>
 <h3>trigguard.knl</h3>
 <div class="compare"><div><h4>hk · before</h4><p>only the 24 musical keys have double-trigger protection.</p></div>
-<div><h4>nfp · after</h4><p>in settings → keys → protected keys, choose notes, all 58 switches or custom.</p></div></div>
+<div><h4>mod · after</h4><p>in settings → keys → protected keys, choose notes, all 58 switches or custom.</p></div></div>
 <div class="save-notes"><figure style="width:100%"><img src="screens/trigguard-map.svg" alt="custom map with t3 selected"></figure>
 <p>stop the tape. in settings, hold <img class="control" src="controls/shift.svg" alt="shift" title="shift"> and press <img class="control push" src="controls/push-blue.svg" alt="blue encoder" title="blue encoder"> to open the map. press a key to toggle protection. dots mark protected keys. turn orange to exit.</p></div>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/35a8b9f37b26e361ba6bafdd688df0108857b319/dist/trigguard.knl">download trigguard.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/35a8b9f37b26e361ba6bafdd688df0108857b319#trigger-guard">github ↗</a></div>
@@ -295,6 +296,6 @@ footer{flex-wrap:wrap;gap:1em}
 <p><span>04 · restart</span>restart the op-1 once. check that each plugin shows as loaded in qennel.</p>
 </div>
 <p class="note">upgrading from naming.knl? remove it in qennel before installing browser.knl. both use the same controls.</p>
-<p class="note">for <a href="#gestures">save &amp; rename</a>, update gestures 0.4.0, browser 0.6.6, library 0.5.6 and clip editor 0.1.8 together. older library versions can duplicate a clip when you press shift + green. fx presets 0.4.2 uses browser for renaming. all five run on standard hk 3.4 β27. no firmware patch is required. hardware testing is pending.</p>
+<p class="note">for <a href="#gestures">save &amp; rename</a>, use gestures 0.4.0, browser 0.6.6 and library 0.5.6 together. older library versions can duplicate clips. fx presets 0.4.2 uses browser for renaming. hardware testing pending.</p>
 <footer><a href="../">← qennel</a><a href="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/">hk field guide ↗</a><a href="#top">back to top ↑</a><a class="mobile-action" href="#install" aria-label="install" title="install"><span>install</span></a><a class="mobile-action" href="https://github.com/nicolasfpauly/hundekraft-mods" aria-label="github" title="github"><span>github</span></a></footer>
 </main></body></html>

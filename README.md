@@ -1,14 +1,17 @@
 # Qennel 2.4.0 · Developer Preview
 
-Manage plugins on the original Teenage Engineering OP-1 running compatible Hundekraft firmware. Qennel runs on Apple Silicon Macs with macOS 13 or later. Local plugin management works offline. The interface is in English.
+Plugins, presets and screen capture for the original OP-1 running Hundekraft. Apple Silicon · macOS 13+
 
 [Download Qennel 2.4.0 for Apple Silicon](https://github.com/nicolasfpauly/Qennel/releases/download/v2.4.0/Qennel-2.4.0-macOS-arm64.zip) · [Screenshots and quick start](https://nicolasfpauly.github.io/Qennel/)
 
-Choose **Qennel → settings → appearance** to follow macOS or select light or dark. Use **demo** to browse plugins and audition presets without connecting an OP-1.
+Try **demo** without connecting an OP-1.
 
 [Plugin field guide](https://nicolasfpauly.github.io/Qennel/knl/) · [Capture](#capture) · [Local MCP server](#local-mcp-server)
 
 **Source build 63** includes the Oplug catalogue and Opus mod support. The v2.4.0 download above predates these features. Follow [Build and run](#build-and-run) to try them.
+
+<details>
+<summary>Catalogue, setup and troubleshooting</summary>
 
 ## Oplug catalogue
 
@@ -75,6 +78,8 @@ Demo mode uses a simulated inventory. Live transfer and inventory matching have 
 
 Qennel reads CoreMIDI endpoint, entity and device names/model, accepts common OP-1 port names, rejects OP-1 field and ambiguous port pairs, and reconnects the source after a restart. If discovery fails, the interface lists online MIDI input and output labels. If USB MIDI is detected but HELLO times out, check that the OP-1 is in normal mode with compatible Kennel firmware (not USB host or disk mode).
 
+</details>
+
 ## Capture
 
 Connect the original OP-1 in normal USB MIDI mode. Open **capture** and choose **queue capture.knl 0.2.0** if the plugin is missing or outdated. Review the queue in **plugins**, apply it and press **T1** on the OP-1. Once it restarts, check that Capture is loaded.
@@ -82,6 +87,9 @@ Connect the original OP-1 in normal USB MIDI mode. Open **capture** and choose *
 - Choose **capture screen** and **save png** for a still.
 - Choose **live** for a rolling preview. Frame rate depends on the display content and available MIDI bandwidth.
 - Choose **record gif**, stop recording and select **save gif**. Live view and GIF recording are experimental and require Capture 0.2.0.
+
+<details>
+<summary>Developer tools, firmware and checks</summary>
 
 ## Local MCP server
 
@@ -104,12 +112,14 @@ A firmware version match uses the core CRC. Use `verify_firmware` to check the f
 
 ## Firmware
 
-- **Firmware Library** monitors a selected folder and archives verified NFP 4.9.0 builds. The included profile is metadata only. The optional rebuild pipeline needs a separate trusted NFP source workspace, Python 3.14, the Blackfin toolchain and verified R246 and HK 3.4 beta 25 inputs.
+- **Firmware Library** archives verified builds. Rebuilding requires the matching source, Python 3.14, Blackfin tools, R246 and HK 3.4 beta 25.
 - **Flash Latest** opens a migration preview. A separate native confirmation arms a single attempt. USB bootloader identification, copying, ejection and reconnection are experimental and have not been validated on hardware. Use the read-only USB diagnostic first. Do not rename a drive to force detection. Back up your device independently.
 
 ## Verification
 
 Run `node presets.cjs` and `node preset-send.cjs` for generation, inventory and transfer checks. Run `node test.cjs` with Node.js 24 to simulate batch removal, filtering, combined replacement/removal, cancellation and an aborted transfer. Run `node capture.cjs`, `node migration.cjs` and `node interface.cjs` for additional simulated checks. `test_mcp.py` is an optional integration test requiring a separate local build fixture. Hardware verification is still pending. Back up your OP-1 before testing.
+
+</details>
 
 ## Credits
 
