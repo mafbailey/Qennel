@@ -6,13 +6,13 @@
 <title>nfp’s knls · qennel</title>
 <meta name="description" content="An illustrated field guide to 10 Hundekraft plugins and 5 UX mods for the original OP-1, with key combinations, screen previews and downloads.">
 <link rel="stylesheet" href="../field-guide.css">
-<link rel="stylesheet" href="guide.css?v=views4">
-<script defer src="guide.js?v=views3"></script>
+<link rel="stylesheet" href="guide.css?v=library5">
+<script defer src="guide.js?v=library5"></script>
 <style>
 @media(min-width:1151px){.contents{grid-template-columns:1.13fr .9fr 1.64fr .99fr 1.1fr;gap:2%}}
 .contents a{grid-template-columns:2.1em minmax(0,1fr);overflow-wrap:anywhere}
 article h3{overflow-wrap:anywhere}
-#expression-keyboard h3,#expression-drum h3{font-size:min(3.65vw,56px)}
+#expression-keyboard h3,#expression-drum h3,article[id^="library-"] h3{font-size:min(3.65vw,56px)}
 #ux-mods article{display:block}
 #ux-mods>.note{max-width:42em;margin:0 0 2em}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:1.3em 0}
@@ -21,9 +21,9 @@ article h3{overflow-wrap:anywhere}
 .compare a{color:var(--blue)}
 #ux-mods figure{width:47%}
 #ux-mods .save-notes,#ux-mods .universal{border-top:1px solid var(--line);padding-top:1.25em}
-@media(max-width:980px){#expression-keyboard h3,#expression-drum h3{font-size:4.4vw}}
+@media(max-width:980px){#expression-keyboard h3,#expression-drum h3,article[id^="library-"] h3{font-size:4.4vw}}
 @media(max-width:700px){
- #expression-keyboard h3,#expression-drum h3{font-size:min(8vw,45px)}
+ #expression-keyboard h3,#expression-drum h3,article[id^="library-"] h3{font-size:min(8vw,45px)}
  .compare{grid-template-columns:100%;gap:1.25em}
  #ux-mods figure{width:100%}
  .contents a{font-size:clamp(13px,3.72vw,16px);grid-template-columns:1.9em minmax(0,1fr)}
@@ -68,8 +68,10 @@ footer{flex-wrap:wrap;gap:1em}
 <div class="contents" id="plugins">
 <section><h2><span>1.</span>tape</h2>
 <a href="#clipeditor"><span>1.1</span>clipeditor.knl</a>
-<a href="#library"><span>1.2</span>library.knl</a>
-<a href="#transfer"><span>1.3</span>transfer.knl</a>
+<a href="#library-clips"><span>1.2</span><div>library.knl/<wbr>clips</div></a>
+<a href="#library-loops"><span>1.3</span><div>library.knl/<wbr>loops</div></a>
+<a href="#library-sources"><span>1.4</span><div>library.knl/<wbr>sources</div></a>
+<a href="#transfer"><span>1.5</span>transfer.knl</a>
 </section>
 <section><h2><span>2.</span>sound</h2>
 <a href="#ploc"><span>2.1</span>ploc.knl</a>
@@ -108,23 +110,47 @@ footer{flex-wrap:wrap;gap:1em}
 </ol>
 <p class="note">in library, press <img class="control" src="controls/scissors.svg" alt="scissors" title="scissors"> on a clip. try drop on a duplicate first.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/clipeditor.knl/raw/7bb850758d2288a1b8423a3d6c7ee8cddac6eb0b/dist/clipeditor.knl">download clipeditor.knl ↓</a><a href="https://github.com/nicolasfpauly/clipeditor.knl">github ↗</a></div></div></article>
-<article id="library">
-<figure><img src="screens/library-clips.svg" alt="library clips" width="640" height="320"><div class="views" role="group" aria-label="library preview"><button type="button" aria-pressed="true">clips</button><button type="button" aria-pressed="false">loops</button></div><img hidden src="screens/library-loop-solo.svg" alt="loop with track 2 solo" width="640" height="320"></figure>
+<article id="library-clips">
+<figure id="library"><img src="screens/library-clips.svg" alt="library with clips selected" width="640" height="320"></figure>
 <div class="copy">
 <div class="byline"><span>1.2</span><span>0.5.6</span><span>hk 3.4 β27</span></div>
-<h3>library.knl</h3><p class="intro">keep a phrase from one track or save all four lanes between the loop points.</p>
+<h3>library.knl/clips</h3><p class="intro">save a phrase from one tape track.</p>
 <ol>
-<li><span aria-hidden="true" class="step">1.</span><p>stop tape. hold <img class="control" src="controls/tape.svg" alt="tape" title="tape"> for a clip or <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control" src="controls/lift.svg" alt="lift" title="lift"></span> for all four tracks between in and out. hold 2 s to save or 3 s to rename.</p></li>
-<li><span aria-hidden="true" class="step">2.</span><p>open <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control" src="controls/tape.svg" alt="tape" title="tape"></span>. turn <img class="control" src="controls/blue.svg" alt="blue encoder" title="blue encoder"> for the source and <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> to browse. click <img class="control push" src="controls/push-blue.svg" alt="blue encoder" title="blue encoder"> for names, duration or size.</p></li>
-<li><span aria-hidden="true" class="step">3.</span><p>in loop, tap t1–t4 to select tracks. during playback, hold a track for 300 ms to solo it. release to restore your selection.</p></li>
-<li><span aria-hidden="true" class="step">4.</span><p>press <img class="control" src="controls/lift.svg" alt="lift" title="lift"> to take the selected tracks. stop over an empty section and press <img class="control" src="controls/drop.svg" alt="drop" title="drop">.</p></li>
+<li><span aria-hidden="true" class="step">1.</span><p>stop over a clip. hold <img class="control" src="controls/tape.svg" alt="tape" title="tape"> for 2 s to save it or 3 s to edit its name.</p></li>
+<li><span aria-hidden="true" class="step">2.</span><p>press <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control" src="controls/tape.svg" alt="tape" title="tape"></span>. turn <img class="control" src="controls/blue.svg" alt="blue encoder" title="blue encoder"> to clips and <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> to browse. click <img class="control push" src="controls/push-blue.svg" alt="blue encoder" title="blue encoder"> to cycle names, duration and size.</p></li>
+<li><span aria-hidden="true" class="step">3.</span><p>press <img class="control" src="controls/play.svg" alt="play" title="play"> to preview or <img class="control" src="controls/stop.svg" alt="stop" title="stop"> to silence. press <img class="control" src="controls/lift.svg" alt="lift" title="lift"> to copy the clip or <img class="control" src="controls/scissors.svg" alt="scissors" title="scissors"> to open clip editor.</p></li>
+<li><span aria-hidden="true" class="step">4.</span><p>press <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> to rename. click <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"> to advance, <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"></span> to confirm or <img class="control push" src="controls/push-orange.svg" alt="orange encoder" title="orange encoder"> to cancel.</p></li>
 </ol>
-<p class="note">a short shift + lift can cut audio. with clip editor 0.3.8, holding lift alone for 450 ms also saves a clip.</p>
+<p class="note">with clip editor 0.3.8 installed, holding <img class="control" src="controls/lift.svg" alt="lift" title="lift"> alone for 450 ms on stopped tape also saves a clip.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/library.knl/raw/77b5f64b3851b1b974272a2a0f8486e27c1c82e2/dist/library.knl">download library.knl ↓</a><a href="https://github.com/nicolasfpauly/library.knl">github ↗</a><a href="#gestures">save &amp; rename ↓</a></div></div></article>
+<article id="library-loops">
+<figure><img src="screens/library-loop-solo.svg" alt="loop with track 2 solo" width="640" height="320"></figure>
+<div class="copy">
+<div class="byline"><span>1.3</span><span>0.5.6</span><span>hk 3.4 β27</span></div>
+<h3>library.knl/loops</h3><p class="intro">save all four tracks between in and out.</p>
+<ol>
+<li><span aria-hidden="true" class="step">1.</span><p>set in and out. stop tape and hold <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control" src="controls/lift.svg" alt="lift" title="lift"></span> for 2 s to save or 3 s to rename. wait for the tick.</p></li>
+<li><span aria-hidden="true" class="step">2.</span><p>press <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control" src="controls/tape.svg" alt="tape" title="tape"></span>. turn <img class="control" src="controls/blue.svg" alt="blue encoder" title="blue encoder"> to loop and <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> to choose a take. press <img class="control" src="controls/play.svg" alt="play" title="play"> to hear it repeat.</p></li>
+<li><span aria-hidden="true" class="step">3.</span><p>tap <img class="control" src="controls/t1.svg" alt="t1" title="t1">–<img class="control" src="controls/t4.svg" alt="t4" title="t4"> to select tracks. during playback, hold a track key for 300 ms to solo it. release to hear your selection again.</p></li>
+<li><span aria-hidden="true" class="step">4.</span><p>press <img class="control" src="controls/lift.svg" alt="lift" title="lift"> to take the selected tracks. stop over an empty section and press <img class="control" src="controls/drop.svg" alt="drop" title="drop"> to paste on the same tracks. <img class="control" src="controls/stop.svg" alt="stop" title="stop"> cancels a pending drop.</p></li>
+</ol>
+<p class="note">a short shift + lift can cut audio on tape.</p>
+<div class="links"><a href="https://github.com/nicolasfpauly/library.knl/raw/77b5f64b3851b1b974272a2a0f8486e27c1c82e2/dist/library.knl">download library.knl ↓</a><a href="https://github.com/nicolasfpauly/library.knl">github ↗</a><a href="#gestures">save &amp; rename ↓</a></div></div></article>
+<article id="library-sources">
+<div class="byline"><span>1.4</span><span>0.5.6</span><span>hk 3.4 β27</span></div>
+<h3>library.knl/sources</h3>
+<p class="intro">open <span class="combo"><img class="control" src="controls/shift.svg" alt="shift" title="shift"> + <img class="control" src="controls/tape.svg" alt="tape" title="tape"></span> with tape stopped. turn <img class="control" src="controls/blue.svg" alt="blue encoder" title="blue encoder"> for a source and <img class="control" src="controls/green.svg" alt="green encoder" title="green encoder"> to browse.</p>
+<div class="sources">
+<div><h4>recording</h4><p>select + new and click <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder">. choose an input with shift + mic. use mic to enable it. press rec to start and <img class="control" src="controls/stop.svg" alt="stop" title="stop"> to save. clip editor opens the take if installed.</p></div>
+<div><h4>files</h4><p>browse internal .raw audio. click <img class="control push" src="controls/push-green.svg" alt="green encoder" title="green encoder"> on a folder to enter or on .. to go back. for wav or aiff imports, use com → disk and copy files to /library/clips or /library/recordings. eject before leaving disk.</p></div>
+<div><h4>sampler</h4><p>browse samples from synth presets. only folders with playable audio appear. press <img class="control" src="controls/play.svg" alt="play" title="play"> to preview a sample and <img class="control" src="controls/lift.svg" alt="lift" title="lift"> to copy it for tape.</p></div>
+<div><h4>drum</h4><p>browse the original recordings behind sampled kits. press <img class="control" src="controls/play.svg" alt="play" title="play"> to listen or <img class="control" src="controls/scissors.svg" alt="scissors" title="scissors"> to isolate a hit in clip editor. <img class="control" src="controls/lift.svg" alt="lift" title="lift"> copies the audio without pad assignments.</p></div>
+</div>
+<div class="links"><a href="https://github.com/nicolasfpauly/library.knl/raw/77b5f64b3851b1b974272a2a0f8486e27c1c82e2/dist/library.knl">download library.knl ↓</a><a href="https://github.com/nicolasfpauly/library.knl">github ↗</a><a href="#gestures">save &amp; rename ↓</a></div></article>
 <article id="transfer">
 <figure><img src="screens/transfer-2.png" alt="transfer exporting four tracks to the tp-7" width="640" height="320"></figure>
 <div class="copy">
-<div class="byline"><span>1.3</span><span>2.0.0</span><span>hk 3.4 β27 + usb patch</span></div>
+<div class="byline"><span>1.5</span><span>2.0.0</span><span>hk 3.4 β27 + usb patch</span></div>
 <h3>transfer.knl</h3><p class="intro">export four mono tracks over usb audio with the clip map at the end of the recording.</p>
 <ol>
 <li><span aria-hidden="true" class="step">1.</span><p>stop tape and press album (com). turn <img class="control" src="controls/blue.svg" alt="blue encoder" title="blue encoder"> towards the tp-7 to export. connect usb and check for four inputs.</p></li>
@@ -173,7 +199,7 @@ footer{flex-wrap:wrap;gap:1em}
 <p class="note">requires the op1_key_velocity export, even with keyvel off.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/qatsi.knl/raw/d573d140ff2e3725fe3de27b281b5a8e481cc27f/qatsi.knl">download qatsi.knl ↓</a><a href="https://github.com/nicolasfpauly/qatsi.knl">github ↗</a></div></div></article>
 <article id="jackpot">
-<figure><img src="jackpot-013.png" alt="jackpot with tape routed to envelope" width="640" height="320"></figure>
+<figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="screens/jackpot.svg"><img src="jackpot.gif" alt="four reels settle from left to right on loop position, fx, the green parameter and +50" width="320" height="160" loading="lazy"></picture></figure>
 <div class="copy">
 <div class="byline"><span>2.4</span><span>0.1.3</span><span>hk 3.4 β27</span></div>
 <h3>jackpot.knl</h3><p class="intro">use tape position, a tilt or the level of a track to move a parameter. build a route by hand or let the four reels choose.</p>
