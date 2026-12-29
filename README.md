@@ -12,6 +12,10 @@ Plugins, presets and screen capture for the original OP-1 running Hundekraft. Ap
 
 **Storage** reads the HK 3.4 beta 28 inventory. Refresh to check free flash, tape and album sizes, samples, undo and estimated recording capacity across tapes. It does not erase data or change the six-minute tape length.
 
+**Storage 2.0 · Qennel 2.5 preview** (demo data). Compare flash usage, plugin RAM, declarations and cold memory alongside estimated recording time. The free space in the plugin pool is the unused part of its boot reservation. This preview is not included in the 2.4.0 download.
+
+[![Qennel Storage in light mode showing device storage, memory pools, recording capacity and plugin files by category](docs/storage.png)](docs/storage.png)
+
 ## Controls
 
 Choose **demo** to explore without connecting. For a live session, connect one OP-1 over USB MIDI. Drop a plugin onto Qennel to review it.
