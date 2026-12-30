@@ -15,7 +15,9 @@ tab('guide');chooseGuide('knls');tab('plugins');tab('guide');tab('guide','knl-sh
 assert.deepEqual(commands,['field','knls','hide','knls','knl-shanti','ref-qatsi'])
 assert.equal($('chooseField')['aria-pressed'],'true')
 console.log('Guide switching, deep links and menu order OK')
+// Ignore asset cache revisions, as the offline guide bundler does.
 const knls=fs.readFileSync('docs/knl/index.html','utf8')
+ .replace(/((?:src|srcset)="[^"?]+)\?v=[a-z0-9._-]+"/gi,'$1"')
 const screens=[...knls.matchAll(/(?:src|srcset)="(screens\/[^"]+\.svg)"/g)].map(m=>m[1])
 assert(screens.includes('screens/shanti.svg') && screens.includes('screens/capture.svg'))
 // The app screenshot and the reduced-motion frame paired with Carlton's GIF are raster.
