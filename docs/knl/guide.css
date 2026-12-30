@@ -31,8 +31,9 @@ article h3{font-size:clamp(39px,4vw,67px);line-height:1.09;letter-spacing:-.045e
 .byline{gap:1em}
 .byline span:first-child{margin-right:auto}
 figure{padding-top:.15em}
-figure>img,figure>svg{width:100%;display:block;height:auto}
-figure>img{border-radius:2%/4%}
+figure>picture{display:block;min-width:0}
+figure>img,figure>svg,figure>picture>img{width:100%;display:block;height:auto}
+figure>img,figure>picture>img{border-radius:2%/4%}
 
 .control{display:inline-block;width:1.58em;height:1.58em;vertical-align:-.43em;margin:0 .07em}
 .control.push{height:1.934em;vertical-align:-.43em}
@@ -80,10 +81,9 @@ footer{padding:1.2em 0 3em;border-top:1px solid var(--line);margin-top:6em}
  #save-rename .chapter a{white-space:nowrap}
 }
 
-#jackpot picture img{display:block;width:100%;height:auto;border-radius:2%/4%}
 /* Keep the original hardware pixels visible as the animated demo scales up. */
-#jackpot picture img{image-rendering:pixelated}
-@media(prefers-reduced-motion:reduce){#jackpot picture img{image-rendering:auto}}
+:is(#jackpot,#carlton) picture img{image-rendering:pixelated}
+@media(prefers-reduced-motion:reduce){:is(#jackpot,#carlton) picture img{image-rendering:auto}}
 
 .sources{display:grid;gap:.75em;margin:1.25em 0}
 .sources strong{font-weight:500;color:var(--ink)}

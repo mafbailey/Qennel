@@ -48,3 +48,13 @@ assert.equal(section('shanti','plugins/tanpura-shanti.knl'),'shanti')
 assert.equal(section('other','plugins/other.knl'),'')
 assert.equal(section('Clip Editor',''),'clipeditor')
 console.log(entries.length,'inspector destinations verified')
+
+const transfer=knls.split('<article id="transfer">')[1].split('</article>')[0]
+assert.match(transfer,/3\.0\.0[\s\S]*β30[\s\S]*markers enabled/)
+assert.match(transfer,/eight channels as four stereo pairs/)
+assert.match(transfer,/transfer\.knl\/raw\/[a-f0-9]{40}\/dist\/transfer\.knl/)
+assert.doesNotMatch(knls,/firmware patcher|github\.io\/transfer\.knl|except for [^\n]*#transfer|four mono tracks/i)
+const css=fs.readFileSync('docs/knl/guide.css','utf8')
+assert.match(css,/figure>picture>img\{[^}]*width:100%[^}]*height:auto/)
+assert.match(css,/figure>picture>img\{[^}]*border-radius:2%\/4%/)
+console.log('Transfer installation and shared picture sizing OK')
