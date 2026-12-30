@@ -15,6 +15,9 @@ int16_t host_t2[8];
 #ifdef INPUT
 extern const op1_input_engine_t ENGINE;
 #define VOICE ENGINE.voice
+#elif defined(HOST_EXT2)
+extern const op1_engine_ext2_t ENGINE;
+#define VOICE ENGINE.ext.voice
 #elif defined(SUM)
 extern const op1_engine_sum_t ENGINE;
 #define VOICE ENGINE.voice
@@ -89,7 +92,9 @@ int main(int argc,char **argv){
 #endif
 #endif
   }
-#ifdef SUM
+#ifdef HOST_EXT2
+  if(ENGINE.ext.block)ENGINE.ext.block(bus,start==0);
+#elif defined(SUM)
   if(ENGINE.block)ENGINE.block(bus,start==0);
 #endif
 #ifdef VOX

@@ -1,9 +1,9 @@
 const fs=require('fs'), assert=require('node:assert/strict')
-const bank=require('./presets.json')
+const bank=require('./presets.json').concat(require('./shanti.json'))
 const html=fs.readFileSync('Qennel.html','utf8')
 eval(html.slice(html.indexOf('const profiles=new Map'),html.indexOf('async function setupPresets'))+`
-assert.equal(bank.length,500)
-assert.equal(synthDefaults.size,43)
+assert.equal(bank.length,528)
+assert.equal(synthDefaults.size,44)
 assert.deepEqual([...synthDefaults.keys()].filter(e=>!bank.some(r=>r.engine===e)).sort(),['chimera','cross','moai','tine'])
 for(const engine of [...synthDefaults.keys(),'new_synth']){
  for(let i=0;i<40;i++){

@@ -1,4 +1,4 @@
-# Qennel 2.4.0 · Developer Preview
+# Qennel 2.5.0 · Developer Preview
 
 Plugins, presets and screen capture for the original OP-1 running Hundekraft. Apple Silicon · macOS 13+
 
@@ -8,7 +8,7 @@ Plugins, presets and screen capture for the original OP-1 running Hundekraft. Ap
 
 [Plugin field guide](https://nicolasfpauly.github.io/Qennel/knl/) · [Capture](#capture) · [Local MCP server](#local-mcp-server)
 
-**Source revision 63** includes the Oplug catalogue and Opus mod support. The v2.4.0 download above predates these features.
+**Source build 80** adds [direct AIF import](#import-op-1-presets), Storage 2.0, Shanti presets and LZ4 transfers on compatible firmware. It also includes the Oplug catalogue and Opus mod support. The packaged download above is still v2.4.0.
 
 **Storage** reads the HK 3.4 beta 28 inventory. Refresh to check free flash, tape and album sizes, samples, undo and estimated recording capacity across tapes. It does not erase data or change the six-minute tape length.
 
@@ -60,15 +60,19 @@ Qennel checks the OPMD v1 header, length, CRC, manifest ID and requested core ag
 
 **Open guide** in the plugin inspector jumps to the matching entry in nfp’s knls when available.
 
+### Import OP-1 presets
+
+Choose **presets → + import .aif**, drop files onto Qennel or use Finder → Open With → Qennel. Synth, sampler and drum presets with OP-1 metadata are queued for this session. The engine and embedded name determine the destination. Review the list and choose **send to op-1**. Confirm additions and replacements after the inventory check. Existing sampler presets are protected. Plain audio files are not presets.
+
 ### Synth presets
 
 Use the installed and not installed filters to narrow the engine list. Demo mode lets you try both filters offline.
 
-Browse 500 bundled Workshop presets, save favourites or select an engine and choose **generate** to create a local preset. Use the play icon or space to audition a sound. The up and down arrows play the previous or next preview in the filtered list. Previews run locally without FX or LFO and may differ from hardware.
+Browse 500 Workshop presets and 28 Shanti presets, save favourites or select an engine and choose **generate** to create a local preset. Use the play icon or space to audition a sound. The up and down arrows play the previous or next preview in the filtered list. Previews run locally without FX or LFO and may differ from hardware.
 
 1. Connect the OP-1 in normal USB mode with compatible Hundekraft firmware. Open **presets** and choose **refresh** to read the inventory.
 2. **on op-1** matches the synth folder and preset name. Settings may differ. **missing** means the synth is installed and the name was not found. **no synth** and **conflict** are excluded from automatic selection.
-3. **select missing** replaces the entire selection with missing presets in the filtered list. **select installed** adds visible presets for installed synths, including existing names. Manual selections persist across filters.
+3. **select ready** replaces the entire selection with missing presets in the filtered list. **select loaded** adds visible presets for installed synths, including existing names. Manual selections persist across filters.
 4. Choose **send to op-1** and review additions and replacements. Qennel checks the inventory again before writing. Large transfers use batches of up to 64 presets. A failed batch can leave earlier presets installed. Refresh before retrying an unconfirmed transfer.
 
 Demo mode uses a simulated inventory. Live transfer and inventory matching have been tested in simulation and still need hardware verification.

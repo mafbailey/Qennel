@@ -71,6 +71,27 @@ return {code:0}
 async function remove(){ $('remove').onclick();while(busy)await new Promise(r=>setTimeout(r,1)) }
 await remove();assert.deepEqual(calls,[6,10,10,6]);assert.equal(inventory.rows.length,4)
 fail=false;calls=[];await remove();assert.deepEqual(calls,[6,10,10,5]);assert.deepEqual(inventory.rows.map(r=>r[1]),['keyview','settings']);assert.equal(selected.size,0)
+// Disabled factory plugins remain removable. A built-in never gets a DELETE.
+const saved=structuredClone(inventory)
+const names=['bubbler','delayed','naming','kbarea']
+inventory={core:'abc',foreign:true,off:names,rows:names.map((n,i)=>['feature',n,i===3?'builtin':'file',i===3?'':'content/'+n+'.knl','','','100','abcdef01','off'])}
+$('search').value='';render()
+$('all').onchange({target:{checked:true}})
+assert.equal(selected.size,3)
+const factory=structuredClone(inventory)
+for(const change of [v=>v.core='def',v=>v.rows[0][7]='12345678',v=>v.off=null,v=>v.rows.pop(),v=>v.rows[0][3]='plugins/bubbler.knl']){
+ let reads=0
+ scan=async()=>{const v=structuredClone(factory);if(++reads===2)change(v);return v}
+ calls=[];await remove();assert.deepEqual(calls,[]);assert.equal(reads,2)
+ inventory=structuredClone(factory);render();$('all').onchange({target:{checked:true}})
+}
+let reads=0
+scan=async()=>{let v=structuredClone(inventory);v.space={free:++reads};v.usage=reads;v.pools=[reads];v.rows.reverse();v.off.reverse();return v}
+await remove();assert.deepEqual(calls,[6,10,10,10,5])
+assert.deepEqual(staged,names.slice(0,3).map(n=>'content/'+n+'.knl'))
+assert.deepEqual(inventory.rows.map(r=>r[1]),['kbarea'])
+inventory=saved;scan=async()=>structuredClone(inventory)
+console.log('Disabled factory files and inventory drift OK')
 // Combine a deletion with a replacement (same target is never staged twice).
 $('demo').onclick();mock=false
 const original=structuredClone(inventory)

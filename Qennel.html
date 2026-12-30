@@ -116,6 +116,14 @@ button.name:hover{box-shadow:none}
 #presets .row{min-width:530px}
 #presets .deviceState{font-size:13px;color:var(--grey)}
 #presets .deviceState.present{color:var(--blue)}
+#aifTray{margin:0 var(--pad);border-block:1px solid var(--line);padding:8px 0;font-size:13px}
+#aifList{max-height:18vh;overflow:auto}
+#aifList .line{min-height:30px;border-bottom:1px solid var(--line)}
+#aifList .grow{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#aifList .mono{font-size:12px;color:var(--grey);overflow-wrap:anywhere}
+#aifList button{padding:2px 8px;font-size:18px;background:none}
+#aifTray>.line{padding-top:8px}
+#question{max-height:50vh;overflow:auto}
 #presetActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px var(--pad);border-top:1px solid var(--line)}
 #presetActions button:not(.black){padding:0;background:none;color:var(--blue);font-size:13px}
 #presetActions #sendBatch{margin-left:auto}
@@ -212,19 +220,16 @@ button.name:hover{box-shadow:none}
 #store article{container-type:inline-size}
 @container (max-width:760px){#store .toolbar{gap:6px}#store .search{width:145px}#store .search small{display:none}#store .toolbar select{padding-inline:5px}#store .toolbar h1{font-size:24px}}
 
-#storage .spaceRow,#storage .spaceHead{display:flex;justify-content:space-between;align-items:baseline}
-#storage .spaceRow{padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-#storage .spaceGrid{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin-top:28px}
-#spaceFree{color:var(--blue);font-size:clamp(30px,4vw,54px);font-weight:400;letter-spacing:-.05em}
-#spaceTotal{margin-left:12px;color:var(--grey)}
-#spaceMeter{accent-color:var(--blue);height:14px;display:block;margin:12px 0 24px}
-#spaceHint,#spaceState{color:var(--grey);line-height:1.45;max-width:54em}
-#storage h2{font-size:18px;margin:0 0 8px;font-weight:550}
+
+
+
 @media(max-width:1060px){nav{gap:12px}.brand{width:122px}}
 </style>
 <header><div class=brand><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</div><nav><button class=active data-tab=plugins>plugins</button><button data-tab=presets>presets</button><button data-tab=storage>storage</button><button data-tab=firmware>firmware</button><button data-tab=capture>capture</button><button data-tab=developer>developer</button><button data-tab=guide>guide</button></nav>
 <div class=connection><button id=demo hidden>demo</button><button id=connect class=plain></button><span id=mode></span><div class=dots><i></i><i></i><i></i><i></i></div></div></header>
-<section id=plugins><aside><button id=oplug title="browse oplug"><span>oplug</span>→</button><small>library</small><div id=categories></div><div><hr><small>origin</small><div id=origins></div></div><div id=link><small id=usb>op-1 / usb midi</small><div></div></div></aside>
+<section id=plugins><aside><button id=oplug title="browse oplug"><span>oplug</span>→</button><small>library</small><div id=categories></div><div><hr><small>origin</small><div id=origins></div></div><div id=link><small id=usb>op-1 / usb midi</small>
+<button id=ramPeek><span>plugin ram</span><span id=ramPercent></span><i></i></button>
+<button id=diskPeek><span>storage</span><span id=diskPercent></span><i></i></button></div></aside>
 <article><div class=toolbar><h1 id=heading>all plugins</h1><span id=count></span><label class=search><span id=magnify></span><input id=search type=search autocorrect="off" spellcheck="false" autocomplete=off autocapitalize=none placeholder="search plugins" aria-label="search plugins"><small>⌘ f</small></label><select id=filter aria-label="filter"><option>filter</option><option>loaded</option><option>disabled</option><option>failed</option><option>skipped</option><option>removable</option></select><button id=pick title="hundekraft usb midi · .knl + .opmod" class=black>+ install plugin</button><input id=file hidden type=file multiple accept=".knl,.opmod"></div>
 <div class=table id=pluginTable><div id=head class="row head"><input id=all type=checkbox aria-label="select visible plugins"></div><div id=rows></div></div>
 <div id=batch class=line hidden><strong id=summary></strong><button id=clear class=plain>clear selection</button><span class=grow></span><button id=toggleMany>disable</button><button id=remove>uninstall…</button></div>
@@ -255,9 +260,10 @@ button.name:hover{box-shadow:none}
 <article><div class=toolbar><h1 id=patchHeading>synth presets</h1><span id=patchCount></span>
 <label class=search><span id=patchLens></span><input id=patchSearch type=search autocorrect=off spellcheck=false autocomplete=off placeholder="search presets" aria-label="search presets"><small>⌘ f</small></label>
 <select id=patchFilter aria-label="engine"><option value="">all engines</option></select><button class=black id=generateSound hidden>generate</button></div>
-<div id=scopes><select id=engineScope aria-label="engine installation"><option value="">all engines</option><option value=installed>installed</option><option value=absent>not installed</option></select><select id=soundScope aria-label="preset availability"><option value="">all presets</option><option value=present>on op-1</option><option value=missing>missing</option></select><span id=scopeHint></span></div>
+<div id=scopes><select id=engineScope aria-label="engine installation"><option value="">all engines</option><option value=installed>installed</option><option value=absent>not installed</option></select><select id=soundScope aria-label="preset availability"><option value="">all presets</option><option value=present>on op-1</option><option value=missing>missing</option></select><span id=scopeHint></span><button id=readyPresets class=plain hidden>ready to install</button></div>
+<div id=aifTray hidden><div id=aifList></div><div class=line><span class=grow>import queue</span><button id=clearAif>clear</button><button class=black id=sendAif>send to op-1</button></div></div>
 <div class=table id=patchTable><div class="row head" id=patchHead></div><div id=patchRows></div></div>
-<div id=presetActions><button id=syncSounds title="refresh presets and installed synths">refresh</button><button id=pickMissing title="replace selection with visible missing presets for installed synths">select missing</button><button id=pickInstalled title="select visible presets for installed synths">select installed</button><button id=clearSounds hidden>clear</button><button class=black id=sendBatch hidden>send to op-1</button></div></article>
+<div id=presetActions><button id=addAif title="import synth, sampler or drum presets">+ import .aif</button><button id=syncSounds title="refresh presets and installed synths">refresh</button><button id=pickMissing title="select only new presets for loaded synths in this view">select ready</button><button id=pickInstalled title="select all visible presets for loaded synths, including existing files">select loaded</button><button id=clearSounds hidden>clear</button><button class=black id=sendBatch hidden>send to op-1</button></div></article>
 <div id=patchPanel hidden></div></section>
 <section id=firmware class=page hidden>
 <div class=fwHero><h1>firmware</h1><div class=fwArt aria-hidden=true></div></div>
@@ -266,12 +272,9 @@ button.name:hover{box-shadow:none}
 <div class=fwGrid><div>
 <section><h2><small>01</small>official firmware</h2><p id=baseStatus>select the original os 246 file.</p><small id=basePath></small>
 <div class=line><button id=chooseBase>choose .op1…</button><button id=workshop>open hk workshop ↗</button></div><p id=hkOffer></p></section>
-<section><h2><small>02</small>patches</h2><p>transfer · nfp 4.9.0</p><small>hk 3.4 beta 25 only · requires local build tools and trusted sources. rebuilds a separate image.</small>
-<div class=line><button id=compile>rebuild…</button><button id=applyKn>prepare transfer 1.0.3</button><button id=rollbackKn>roll back to 1.0.2</button></div></section>
-</div><div>
-<section><h2><small>03</small>build library</h2><div class=line><select class=grow id=builds aria-label="local build"></select><button id=latest class=black>flash latest</button></div><div id=details></div><small id=root></small><div class=line><button id=folder>builds folder…</button><button id=markValid>mark hardware verified</button></div></section>
-<section><h2><small>04</small>migration</h2><p>review plugin changes before authorising a flash.</p>
-<span id=queue></span><button id=clearQueue hidden>clear request</button>
+<section><h2><small>02</small>build library</h2><div class=line><select class=grow id=builds aria-label="local build"></select><button id=latest class=black>flash latest</button></div><div id=details></div><small id=root></small><div class=line><button id=folder>builds folder…</button><button id=markValid>mark hardware verified</button></div></section>
+</div><div><section><h2><small>03</small>migration</h2><p>review plugin changes before authorising a flash.</p>
+<div id=recovery hidden><button id=applyKn>review requested transfer</button><button id=rollbackKn>review rollback</button></div><span id=queue></span><button id=clearQueue hidden>clear request</button>
 <div class=line><button id=previewPlan>preview plan</button><button id=arm class=black>authorise flash…</button><button id=abortFlash hidden>cancel wait</button><button id=resume>resume / verify</button></div><div id=plan></div>
 <div class=line><button id=backupFolder>back up plugins…</button><button id=restoreFolder>restore plugins…</button><button id=reveal>logs and backups</button></div></section>
 </div></div></section>
@@ -284,15 +287,44 @@ button.name:hover{box-shadow:none}
 <div id=capHelp><span id=capHint></span><button id=addCapture>queue capture.knl 0.2.0</button><button id=saveGif class=black hidden>save gif…</button><button id=clearGif hidden>discard gif</button></div></section>
 
 <section id=storage class=page hidden>
-<div class=spaceHead><h1>storage</h1><button id=refreshSpace class=black>refresh</button></div>
+<div class=spaceHead><h1>storage</h1><span id=memoryDevice></span><button id=refreshSpace class=black>refresh</button></div>
+<div class=spaceGrid>
+<div id=diskSection><div class=spaceHead><h2>device storage</h2><span id=spaceFree></span></div>
 <p id=spaceState role=status></p>
-<div id=spaceData hidden>
-<strong id=spaceFree></strong><span id=spaceTotal></span>
-<progress id=spaceMeter max=1 aria-label="storage used"></progress>
-<div class=spaceGrid><div><h2>on device</h2><div id=spaceRows></div></div>
-<div><h2>recording capacity</h2><div id=spaceTimes></div><p id=spaceHint></p></div></div>
+<div id=spaceData hidden><div id=diskBar></div><div id=spaceTotal></div><div id=spaceRows></div></div></div>
+<div id=ramSection><h2>memory</h2><div id=memoryPools></div>
+<div id=recordingData><h2>recording capacity</h2><div id=spaceTimes></div><p id=spaceHint></p></div></div>
+</div>
+<div id=memory hidden><div class="memoryLine"><strong>plugin files</strong><span id=fileTotal></span></div>
+<div id=fileBar></div><div id=fileGroups></div>
+<div class=memoryHint>select a category to filter. ≈ estimated ram · graphics shows the reported screen cost, separate from plugin ram. hover for details.</div>
+<div class=memoryRow><input type=checkbox id=memoryAll aria-label="select visible loaded plugins"><div class=fileLine><span>name</span><span>origin</span><span>status</span><button id=sortFile>file ↓</button><button id=sortRam>ram</button><span>pool</span><button id=sortGraphics>graphics</button><span>loading</span></div></div>
+<div id=fileRows></div>
+<div id=memoryActions><div aria-live=polite><div id=memoryEstimate></div><div id=memoryDetail></div></div>
+<button id=memoryClear>clear</button><button class=black id=memoryDisable>disable selected</button></div>
 </div></section>
-<section id=developer class=page hidden><h1>developer</h1><small id=core></small><div class=line><button id=connectMCP class=black>connect mcp</button><button id=inspectUSB>usb diagnostics</button><button id=logs>read device log</button></div><p id=devNote></p><pre id=deviceLog></pre><small>qennel 2.4.0 · apple silicon</small></section>
+<section id=developer class=page hidden><h1>developer</h1><small id=core></small><div class=line><button id=connectMCP class=black>connect mcp</button><button id=inspectUSB>usb diagnostics</button><button id=logs>read device log</button></div><p id=devNote></p><pre id=deviceLog></pre>
+<section id=gesturePanel>
+<div class=gTop><h2>gestures</h2><small id=gestureMatch></small><button id=gestureReset>reset map</button><button class=black id=gestureQueue disabled>queue gestures.knl</button></div>
+<div class=gOpen>start renaming <select id=gestureOpen aria-label="start renaming"><option value=shift>shift + green</option><option value=plain>green</option></select><small>changing an action swaps its assignment. hold orange to delete stays fixed.</small></div>
+<div id=gestureGrid></div>
+<p id=gestureStatus role=status>one shared map · stored on this mac · installation requires t1 on the op-1</p>
+<section id=holdTiming>
+<div class=gTop><h2>hold to save</h2><small>hk 3.4 β30 · milliseconds from key down</small><button id=holdReset>reset timings</button><button class=black disabled id=holdBuild>build &amp; queue 3</button></div>
+<div class=holdRow>
+<label>cancel on release<input id=holdCancel type=number min=400 max=4900 step=100 value=1000></label>
+<label>save<input id=holdSave type=number min=1500 max=5000 step=100 value=2000></label>
+<label>open rename<input id=holdRename type=number min=1800 max=8000 step=100 value=3000></label>
+</div>
+<small>browser 0.6.6 · fxpresets 0.4.2 · library 0.6.4<br>fx and library show the clock at 300 ms. synth and drum wait for the firmware’s save signal.</small>
+<p id=holdNote role=status></p></section>
+<details open><summary>plugin controls</summary>
+<div class=gInfo><span>gestures.knl</span><small id=g_gestures></small><span>shared rename controls · template 0.4.0</span>
+<span>browser.knl</span><small id=g_browser></small><span>synth and drum presets · hold 1–8 to save</span>
+<span>fxpresets.knl</span><small id=g_fxpresets></small><span>fx, lfo and sequencer presets · hold t3, t4 or seq</span>
+<span>library.knl</span><small id=g_library></small><span>clips and loops · tape list keeps its own shortcuts</span>
+<span>naming.knl</span><small id=g_naming></small><span>legacy · replaced by browser.knl</span></div>
+</details></section><small>qennel 2.5.0 · apple silicon</small></section>
 <section id=guide hidden>
 <div id=guideBar role=group aria-label="guides">
 <button id=chooseField aria-pressed=true>field guide</button><button id=chooseKnls aria-pressed=false>nfp’s knls</button>
@@ -300,6 +332,7 @@ button.name:hover{box-shadow:none}
 <button id=guideIndex><svg viewBox="0 0 24 24"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg>index</button>
 </div><p id=readerState role=status>loading field guide…</p><button class=black id=retryGuide hidden>try again</button></section>
 <div id=drop class=line hidden><div class=grow id=review></div><button id=opusDisk hidden>opus 2 disk…</button><button id=discard>clear</button><button id=send>install</button></div><div id=note hidden role=status></div><progress hidden id=progress max=100></progress><button id=verify hidden>verify</button>
+
 <dialog id=modal><h2 id=title></h2><p id=question></p><div id=restoreList hidden style="max-height:40vh;overflow:auto"></div><form method=dialog class=line><button value=no autofocus>cancel</button><button id=yes value=yes class=black>confirm</button></form></dialog>
 
 <script>
@@ -319,6 +352,54 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 function requireThat(ok, message) {
   if (!ok) throw new Error(message);
 }
+// HK devupd: independent raw LZ4 blocks, no frame header or shared dictionary.
+function lz4Block(src,table){
+ const n=src.length,out=new Uint8Array(n+Math.floor(n/255)+16)
+ table.fill(-1)
+ let i=0,start=0,w=0
+ function extend(v){while(v>=255){out[w++]=255;v-=255}out[w++]=v}
+ function literals(end,match){
+  const len=end-start
+  out[w++]=(Math.min(len,15)<<4)|Math.min(match,15)
+  if(len>=15)extend(len-15)
+  out.set(src.subarray(start,end),w);w+=len
+ }
+ while(i<=n-12){
+  const x=src[i]|src[i+1]<<8|src[i+2]<<16|src[i+3]<<24
+  const slot=Math.imul(x,0x9e3779b1)>>>16
+  const ref=table[slot];table[slot]=i
+  if(ref<0||src[ref]!==src[i]||src[ref+1]!==src[i+1]||src[ref+2]!==src[i+2]||src[ref+3]!==src[i+3]){i++;continue}
+  let len=4
+  while(i+len<n-5&&src[ref+len]===src[i+len])len++
+  literals(i,len-4)
+  const distance=i-ref
+  out[w++]=distance&255;out[w++]=distance>>>8
+  if(len>=19)extend(len-19)
+  start=i+=len
+ }
+ literals(n,0)
+ return out.subarray(0,w)
+}
+function wireFile(bytes,begin,capable){
+ const raw={bytes,begin,lz4:false}
+ if(!capable||bytes.length<16||pack([...begin,...word(0)]).length+9>96)return raw
+ const table=new Int32Array(65536),stream=new Uint8Array(bytes.length)
+ let w=0
+ for(let i=0;i<bytes.length;i+=32768){
+  const block=bytes.subarray(i,i+32768),z=lz4Block(block,table)
+  const stored=z.length<block.length?z:block,clen=stored===block?0:z.length
+  if(w+4+stored.length+4>=bytes.length)return raw
+  stream[w++]=block.length&255;stream[w++]=block.length>>>8
+  stream[w++]=clen&255;stream[w++]=clen>>>8
+  stream.set(stored,w);w+=stored.length
+ }
+ return {bytes:stream.subarray(0,w),begin:[...word(bytes.length|0x80000000),...begin.slice(4),...word(w)],lz4:true}
+}
+function wireSummary(files){
+ const original=files.reduce((n,f)=>n+f.bytes.length,0),wire=files.reduce((n,f)=>n+f.wire.bytes.length,0)
+ return wire<original?'lz4 · '+memorySize(original)+' → '+memorySize(wire)+' · '+(100*(1-wire/original)).toFixed(1)+'% smaller':''
+}
+
 function word(value) {
   return [value & 255, value >>> 8 & 255, value >>> 16 & 255, value >>> 24];
 }
@@ -386,6 +467,11 @@ function describePlugin(filename, bytes) {
   const name = decoder.decode(field.subarray(0, terminator));
   const id = name === 'drum+' ? 'drumplus' : name.replaceAll(' ', '_');
   requireThat(/^[a-z0-9_-]{1,15}$/.test(id), 'incompatible kennel name.');
+  const ram=readWord(bytes,offset+76)+readWord(bytes,offset+80)
+  if(ram>0&&ram<=16777216){
+   memoryIndex[bytes.length+'-'+digest]=ram
+   poolIndex[bytes.length+'-'+digest]=(readWord(bytes,offset+36)&4096)?'cold':'main'
+  }
   return {name, api:data.getUint16(offset+16,true), path: 'plugins/' + id + '.knl', digest, bytes, fileCrc: crc32(bytes)};
 }
 function pack(bytes) {
@@ -476,10 +562,83 @@ function flashTime(free,tracks){
  const s=Math.floor((free-8*1048576)/(88200*tracks))
  return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 }
+function meterPercent(used,total){
+ if(!total)return '—'
+ if(used===total)return '100%'
+ if(used/total>.99)return '>99%'
+ if(used&&used/total<.01)return '<1%'
+ return Math.round(used*100/total)+'%'
+}
+let lastRamChange=null
+function ramChange(oldPools,newPools){
+ const changes=[]
+ for(const [pool,field,label] of [['arena','used','plugin ram'],['arena','total','reserved'],['cold','used','cold']]){
+  const a=oldPools?.find(p=>p.name===pool),b=newPools?.find(p=>p.name===pool)
+  if(!a||!b)continue
+  const d=b[field]-a[field]
+  changes.push(label+' '+(d<0?'−':d>0?'+':'')+memorySize(Math.abs(d)))
+ }
+ return changes.join(' · ')
+}
+let memoryInventory=null
+let storageHint
+function hideStorageHint(){
+ if(storageHint)storageHint.hidden=true
+}
+function storageHover(el,label,amount,total,detail=''){
+ const share=100*amount/total
+ const pct=share>0&&share<0.1?'<0.1':share<100&&share>99.9?'>99.9':String(+share.toFixed(1))
+ const text=label+' · '+pct+'%'+(detail?'\n'+detail:'')
+ el.setAttribute?.('aria-label',text.replace('\n',' · '))
+ el.tabIndex=0
+ const show=e=>{
+  if(!storageHint){
+   storageHint=node('div','','storageHint')
+   storageHint.setAttribute('role','tooltip')
+   document.body.append(storageHint)
+   window.addEventListener('blur',hideStorageHint)
+   window.addEventListener('resize',hideStorageHint)
+   document.addEventListener('scroll',hideStorageHint,true)
+   document.addEventListener('keydown',event=>{if(event.key==='Escape')hideStorageHint()})
+  }
+  const box=el.getBoundingClientRect(),tip=storageHint
+  tip.textContent=text;tip.hidden=false
+  const x=e.clientX??(box.left+box.width/2)
+  tip.style.left=Math.max(8,Math.min(x-tip.offsetWidth/2,window.innerWidth-tip.offsetWidth-8))+'px'
+  tip.style.top=(box.top>=tip.offsetHeight+18?box.top-tip.offsetHeight-9:box.bottom+9)+'px'
+ }
+ el.onmouseenter=el.onmousemove=el.onfocus=show
+ el.onmouseleave=el.onblur=el.onmousedown=hideStorageHint
+}
 function drawStorage(locked){
+ hideStorageHint()
  const s=offline?null:inventory?.space
  $('refreshSpace').disabled=locked||mock
- $('spaceData').hidden=!s?.ready
+ const connected=!!inventory&&!offline,arena=connected&&inventory.pools?.find(p=>p.name==='arena')
+ function peek(id,label,used,total){
+  const el=$(id+'Peek'),pc=meterPercent(used,total)
+  $(id+'Percent').textContent=pc
+  el.style.setProperty('--used',total?100*used/total+'%':'0%')
+  el.title=label+' · '+(total?pc+' used':'unavailable')
+ }
+ peek('ram','memory',arena?.used,arena?.total)
+ if(arena){
+  $('ramPercent').textContent=memorySize(arena.used)
+  $('ramPeek').title='plugin ram · '+memorySize(arena.used)+' used · '+memorySize(arena.total)+' reserved at boot'
+ }
+ peek('disk','storage',s?.ready?s.total-s.free:0,s?.ready?s.total:0)
+ $('memoryDevice').textContent=mock?'demo':connected?'op-1 original':'offline'
+ $('memory').hidden=!connected
+ $('memory').inert=locked
+ if(!connected){
+  memoryInventory=null
+  $('memoryPools').textContent='memory unavailable'
+ }else if(!locked&&memoryInventory!==inventory){
+  showMemory()
+  memoryInventory=inventory
+ }
+ $('spaceData').hidden=$('recordingData').hidden=!s?.ready
+ $('spaceFree').textContent=''
  $('spaceState').textContent=offline||!inventory?'connect your op-1 to read storage.':
   !s?'storage requires hundekraft 3.4 beta 28 or later.':
   s.invalid?'inconsistent storage data. refresh to try again.':
@@ -487,18 +646,35 @@ function drawStorage(locked){
  if(!s?.ready)return
  const mb=n=>n&&n<100000?'<0.1 MB':(n/1e6).toFixed(1)+' MB'
  $('spaceFree').textContent=mb(s.free)+' free'
- $('spaceTotal').textContent='of '+mb(s.total)
- $('spaceMeter').value=(s.total-s.free)/s.total
+ $('spaceTotal').textContent=mb(s.total-s.free)+' of '+mb(s.total)+' used'
+ const disk=$('diskBar')
+ disk.replaceChildren()
+ const colours=['#2861ce','#149477','#d68724','#9561bc','#589ccb','#838891']
+ function segment(label,amount,colour){
+  if(!amount)return
+  const part=node('span','')
+  part.style.flex=amount+' 1 0'
+  part.style.background=colour
+  storageHover(part,label+' · '+mb(amount),amount,s.total,'of '+mb(s.total)+' device storage')
+  disk.append(part)
+ }
  const list=$('spaceRows')
  list.replaceChildren()
  const row=(box,name,value)=>{
   const item=node('div','','spaceRow')
-  item.append(node('span',name),node('span',value))
+  const label=node('span',name)
+  if(box===list){
+   const i=list.children.length,dot=node('i','')
+   dot.style.background=colours[i];label.prepend(dot)
+   segment(name,[...s.tapes,s.sounds,s.rest][i],colours[i])
+  }
+  item.append(label,node('span',value))
   box.append(item)
  }
  s.tapes.forEach((v,i)=>row(list,'tape '+(i+1)+(i===0&&s.full1?' · reserved':''),mb(v)))
  row(list,'samples & undo',mb(s.sounds))
  row(list,'system & plugins',mb(s.rest))
+ segment('free',s.free,'var(--fine)')
  const times=$('spaceTimes')
  times.replaceChildren()
  for(let i=1;i<=4;i++)row(times,i===1?'1 track':i+' tracks',flashTime(s.free,i))
@@ -527,9 +703,9 @@ async function readInventory() {
   const [head, ...lines] = decoder.decode(bytes).trimEnd().split('\n');
   const core = head.match(/^kennel-inventory 1\tcore [\da-f]+ [\da-f]+ ([\da-f]+)/i)?.[1];
   requireThat(core, 'missing firmware information.');
-  const mem=head.match(/memory arena ([a-f0-9]+) ([a-f0-9]+)/i)
-  const usage=mem&&parseInt(mem[2],16)?Math.min(100,Math.round(100*parseInt(mem[1],16)/parseInt(mem[2],16))):0
-  return {core,usage,space:parseSpace(head),foreign:!!(hello[4]&128),rows: lines.filter(Boolean).map(line => line.split('\t'))};
+  const pools=memoryPools(head),arena=pools.find(p=>p.name==='arena')
+  const usage=arena?Math.round(100*arena.used/arena.total):null
+  return {core,usage,pools,lz4:!!(hello[5]&2),space:parseSpace(head),foreign:!!(hello[4]&128),rows: lines.filter(Boolean).map(line => line.split('\t'))};
 }
 let mock=false,offline=false
 const msg=(s,e=false)=>{if(browserUI){clearTimeout(hideNote);$('note').hidden=false;if(!e&&!busy)hideNote=setTimeout(()=>$('note').hidden=true,3000)}$('note').textContent=s;$('note').className=e?'err':''}
@@ -567,8 +743,128 @@ function sizeGroup(bytes){
 function node(tag,s,c=''){let el=document.createElement(tag);el.textContent=s;el.className=c;return el}
 const selected=new Set()
 let visible=[]
-$('clear').onclick=()=>{selected.clear();render()}
-$('all').onchange=e=>{for(const path of visible)if(e.target.checked)selected.add(path);else selected.delete(path);render()}
+let pluginAnchor=null
+function pluginRange(order,base,first,last,{altKey,metaKey,shiftKey},toggle=false){
+ const a=order.indexOf(first),b=order.indexOf(last)
+ if(a<0||b<0)return new Set(base)
+ const result=new Set(altKey||metaKey||toggle?base:[])
+ for(const path of order.slice(Math.min(a,b),Math.max(a,b)+1)){
+  if(altKey||((metaKey&&!shiftKey||toggle)&&base.has(path)))result.delete(path)
+  else result.add(path)
+ }
+ return result
+}
+function setupPluginSelection(){
+ const table=$('pluginTable'),box=$('rows')
+ let drag=null,frame=0,suppress=false
+ const ready=()=>inventory&&!offline&&!busy&&!sent&&!window.fwLocked&&!$('plugins').hidden&&!document.querySelector('dialog[open]')
+ const start=(path,e)=>e.shiftKey&&visible.includes(pluginAnchor)?pluginAnchor:path
+ function commit(next,anchor){
+  selected.clear()
+  for(const p of next)selected.add(p)
+  pluginAnchor=anchor
+  render()
+ }
+ function finish(cancel){
+  if(!drag)return
+  const d=drag;drag=null
+  cancelAnimationFrame(frame)
+  if(!d.moved)return
+  box.classList.remove('selecting')
+  suppress=true
+  setTimeout(()=>{suppress=false},0)
+  if(!cancel&&ready()&&d.order===visible)commit(d.next,d.first)
+  else if(d.order===visible)render()
+ }
+ function preview(){
+  if(!drag||!drag.moved)return
+  const d=drag
+  if(!ready()||d.order!==visible){finish(true);return}
+  const bounds=table.getBoundingClientRect(),top=$('head').getBoundingClientRect().bottom
+  const edge=Math.min(35,(bounds.bottom-top)/4)
+  const speed=d.y<top+edge?-Math.min(18,Math.ceil((top+edge-d.y)/2)):
+              d.y>bounds.bottom-edge?Math.min(18,Math.ceil((d.y-bounds.bottom+edge)/2)):0
+  const old=table.scrollTop
+  if(speed)table.scrollTop+=speed
+  const y=Math.min(bounds.bottom-1,Math.max(top+1,d.y))
+  let last=d.items[0].dataset.path
+  for(const row of d.items){
+   const rect=row.getBoundingClientRect()
+   if(rect.top>y)break
+   last=row.dataset.path
+   if(rect.bottom>y)break
+  }
+  if(last!==d.last){
+   d.last=last
+   d.next=pluginRange(d.order,d.base,d.first,last,d)
+   if(!d.altKey&&!d.metaKey&&!d.shiftKey)for(const p of d.base)d.next.add(p)
+   for(const row of d.items){
+    const on=d.next.has(row.dataset.path)
+    row.classList.toggle('marked',on)
+    row.querySelector('input').checked=on
+   }
+  }
+  if(old!==table.scrollTop)frame=requestAnimationFrame(preview)
+ }
+ box.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!e.isPrimary||!ready()||e.ctrlKey)return
+  const row=e.target.closest('.row[data-path]')
+  if(!row)return
+  drag={id:e.pointerId,x:e.clientX,y0:e.clientY,first:start(row.dataset.path,e),
+    shiftKey:e.shiftKey,metaKey:e.metaKey,altKey:e.altKey,base:new Set(selected),
+    order:visible,items:Array.from(box.querySelectorAll('.row[data-path]'))}
+ })
+ window.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  if(!drag.moved){
+   if(Math.abs(e.clientY-drag.y0)<6)return
+   drag.moved=true
+   box.classList.add('selecting')
+   box.setPointerCapture(e.pointerId)
+  }
+  drag.y=e.clientY
+  cancelAnimationFrame(frame)
+  preview()
+ })
+ window.addEventListener('pointerup',e=>{
+  if(drag?.id!==e.pointerId)return
+  if(drag.moved){
+   drag.y=e.clientY
+   cancelAnimationFrame(frame)
+   preview()
+  }
+  finish(false)
+ })
+ window.addEventListener('pointercancel',()=>finish(true))
+ window.addEventListener('blur',()=>finish(true))
+ box.addEventListener('click',e=>{
+  if(suppress){e.preventDefault();e.stopPropagation();return}
+  const row=e.target.closest('.row')
+  if(!row||!ready())return
+  const modified=e.shiftKey||e.metaKey||e.altKey
+  if(!modified&&e.target.closest('button.name'))return
+  const path=row.dataset.path
+  if(!path&&!modified)return
+  e.preventDefault();e.stopPropagation()
+  if(!path)return
+  if(!modified&&selected.size&&!e.target.matches('input'))return
+  const first=start(path,e)
+  commit(pluginRange(visible,selected,first,path,e,!modified&&e.target.matches('input')),first)
+ },true)
+ window.addEventListener('keydown',e=>{
+  if(!ready()||e.target.closest('input:not([type=checkbox]),textarea,select,[contenteditable]'))return
+  if(e.key==='Escape'&&drag){e.preventDefault();e.stopImmediatePropagation();finish(true);return}
+  if(e.metaKey&&e.key.toLowerCase()==='a'&&!e.altKey){
+   e.preventDefault()
+   commit(e.shiftKey?[]:visible,null)
+  }else if(e.key==='Escape'&&selected.size&&!inspected){
+   e.preventDefault()
+   commit([],null)
+  }
+ },true)
+}
+$('clear').onclick=()=>{pluginAnchor=null;selected.clear();render()}
+$('all').onchange=e=>{pluginAnchor=null;for(const path of visible)if(e.target.checked)selected.add(path);else selected.delete(path);render()}
 $('remove').onclick=()=>{
  const targets=inventory.rows.filter(r=>selected.has(r[3]))
  if(targets.length){if(plugin)send.onclick();else action('del',targets[0],'uninstall',targets)}
@@ -578,16 +874,49 @@ const browserUI=typeof document.querySelector==='function'
 const categories=['all plugins','synths','drums','effects','sequencers','lfos','tape','utilities','system'],types=['','synth','drum','fx','sequencer','lfo','tape','utility','system'],icons=['grid','rhythm','disc','sound-module','play-list','pulse','tape','settings-3','cpu'],originIcons=['plug','stack','cpu'],origins=['user','factory','built-in']
 let category=0,origin=-1,sort=0,dir=1,hideNote
 const pretty=n=>({clipeditor:'clip editor',drumplus:'drum plus',quadlfo:'quad lfo',tapeedit:'tape edit',cliplibrary:'clip library'}[n]||n)
+// The HK inventory distinguishes synth and fx. Its feature records can also
+// describe instruments and modulators, including when switched off.
+const pluginID=s=>s.toLowerCase().replace(/[ _-]/g,'')
+const featureCategories=new Map()
+function registerCategory(group,ids){
+ for(const id of ids.split(' '))featureCategories.set(pluginID(id),group)
+}
+registerCategory(1,'samplerplus engplus platter_clav platter_pianet platter_rhodes platter_wurli')
+registerCategory(2,'bark gin hits drumplus drum+ drumtrim smartchop humanize')
+registerCategory(3,'tape strip denoise')
+registerCategory(4,'qatsi chordmaster midiseq stepper arp arpeggio endless finger tombola sketch pattern seq sequencer chords euclid c64arp composer dots fluke grids hold meat meat_click oracle peal quant sketchplus trail seqpre')
+registerCategory(5,'flux hvnsg8s heavensgates morph quad pond tilttwist tilt twist matrix jackpot')
+registerCategory(6,'tapeedit tapes reel transfer clipeditor cliplibrary library spool tapewav markers punch chopunch tapechop chopandpunch fasterase countin perform undo tapemidi')
+registerCategory(7,'chord fxpresets keyvel latch midicc naming oblique randomiser sampletools scale scenes expression')
+registerCategory(8,'kbarea settings file sysmon tuner usb mixer capture devices dictate browser gestures notifications trigguard lineclock radio sustain')
+// Missing headers (e.g. a skipped boot) may leave the type as "-".
+const missingTypes=new Map()
+for(const [group,names] of [
+ [1,'aether amp arc bellows bloodmoon blot brassophone chimera cross dddd drift elg eva fmbell granular hollowsaint infekt juni ludwig mbira mixtur moai monolit outatime oxbow pew pinboard platter ploc reactor reedie sid snap strum supersaw taffy tine vapora vox wavetable windwood yokai shanti tanpura iter norn sim'],
+ [3,'bubbler clouds crush delayed ente father grip hail in_a_room infekt_fx juni_chorus kaze nostromo palme pitch_dly plate rackverb reverb sister snowglobe steve stutter tape warble washer']
+])for(const id of names.split(' '))missingTypes.set(pluginID(id),group)
 function kind(r){
- const n=r[1].toLowerCase().replace(/[ _-]/g,'')
- if(/^(tape|tapeedit|tapes|reel|transfer|clipeditor|cliplibrary|library|spool|tapewav)$/.test(n))return 6
- if(/^(qatsi|chordmaster|midiseq|stepper|arp|arpeggio|endless|finger|tombola|sketch|pattern|seq|sequencer|chords|euclid)$/.test(n))return 4
- if(/lfo$|^matrix$/.test(n))return 5
- if(/^drum/.test(n))return 2
- if(r[0]==='synth')return 1
- if(r[0]==='fx')return 3
- if(r[2]==='builtin'||n==='settings')return 8
- return 7
+ const type=(r[0]||'').toLowerCase(),file=(r[3]||'').split('/').pop().toLowerCase()
+ if(type==='synth')return 1
+ if(type==='fx'||type==='effect'||file.endsWith('.opmod'))return 3
+ if(type==='drum')return 2
+ if(type==='seq'||type==='sequencer')return 4
+ if(type==='lfo')return 5
+ const claims=(r[9]||'').toLowerCase().split(',').map(c=>c.trim().replace(/^[+!~]/,''))
+ for(const c of claims){
+  if(c.startsWith('drum:'))return 2
+  if(c.startsWith('lfo:'))return 5
+  if(c.startsWith('seq:')||c.startsWith('sequencer:'))return 4
+ }
+ const id=pluginID(r[1]||file.replace(/\.(knl|op1p)$/,''))
+ if(type==='-'||!type){
+  const fallback=missingTypes.get(id)
+  if(fallback)return fallback
+ }
+ if(featureCategories.has(id))return featureCategories.get(id)
+ if(id.endsWith('lfo'))return 5
+ if(id.startsWith('drum'))return 2
+ return r[2]==='builtin'?8:7
 }
 function source(r){return r[2]==='builtin'?2:r[3].startsWith('content/')?1:(r[3].startsWith('plugins/')||r[3].startsWith('opus/'))?0:-1}
 function stateOf(r){return inventory?.off?.includes(r[1])||r[8]==='off'?'disabled':r[8]||'unknown'}
@@ -744,24 +1073,26 @@ function setupOplug(){
  window.showOplug=load;window.drawOplug=draw
 }
 function tab(id,anchor=''){
+ if(typeof hideStorageHint==='function')hideStorageHint()
  if(!browserUI)return
  if(id==='guide')chooseGuide(anchor.startsWith('knl-')?'knls':anchor?'field':selectedGuide,anchor)
  else if(!$('guide').hidden)reader('hide')
  if(id==='firmware')window.checkWorkshop?.()
+ if(id==='storage')drawStorage(busy||!!sent||!!window.fwLocked)
  if(id!=='capture'&&liveOn)endLive()
  if(id==='presets')window.refreshSynths?.();else window.stopAudition?.()
  closeInfo()
  for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===id||(id==='store'&&b.dataset.tab==='plugins'));$(b.dataset.tab).hidden=b.dataset.tab!==id}
  $('store').hidden=id!=='store';if(id==='store')window.showOplug()
- if(id==='presets'&&inventory&&!offline&&!mock&&!busy&&!sent&&!plugin&&!window.fwLocked)run(refreshPresetIndex)
+ if(id==='presets'&&anchor!=='import'&&!mock&&!busy&&!sent&&!plugin&&!window.fwLocked)run(syncPresetDevice)
 }
 const cols=['name','category','version','origin','size','status']
 function resetFilters(){origin=-1;category=0;$('search').value='';$('filter').selectedIndex=0}
 function sample(){
- let list=['clipeditor','drumplus','expression','keyvel','qatsi','quadlfo','reel','scale','settings','transfer','washer','wavetable','yokai','taffy','pew','elg','reactor','drumtrim','reverb','snowglobe','sequencer','stepper','vibrato lfo','tapeedit','trigguard','samplerplus','naming','undo','sysmon','file','usb','mixer']
- return {core:'demo',space:parseSpace('space 1 0 1f000000 9500000 3000000 7000000 4600000 1c00000 0'),off:['keyvel'],rows:list.map((n,i)=>{
- const built=[8,28,30,31].includes(i),user=[0,2,3,4,5,9,12,17,20,22,24,27].includes(i)
- return [[11,12,13,14,15,16].includes(i)?'synth':[10,18,19].includes(i)?'fx':'feature',n.toLowerCase(),built?'builtin':'knl',built?'':(user?'plugins/':'content/')+n.toLowerCase()+'.knl',built?'':['0.1.5','1.0.0','1.2.0','1.4.0','1.0.0','0.6.2','1.0.2','1.0.0','','1.0.3'][i]||'1.0.0','',built?'':String(([84,56,46,23,300,42,81,29,0,37,38,126][i]||42)*1024),'',i===3?'off':'loaded']
+ let list=['clipeditor','drumplus','expression','keyvel','qatsi','quadlfo','reel','scale','settings','transfer','washer','wavetable','yokai','taffy','pew','elg','reactor','drumtrim','reverb','snowglobe','sequencer','stepper','vibrato lfo','tapeedit','trigguard','samplerplus','naming','undo','sysmon','file','usb','mixer','shanti','tape','quad','grids','hits']
+ return {core:'demo',space:parseSpace('space 1 0 1f000000 9500000 3000000 7000000 4600000 1c00000 0'),usage:68,pools:memoryPools('memory arena 15c000 200000 decl 3300 10000 cold 38000 80000'),off:['keyvel'],rows:list.map((n,i)=>{
+ const built=[8,28,30,31].includes(i),user=[0,2,3,4,5,9,12,17,20,22,24,27,32].includes(i)
+ return [[11,12,13,14,15,16,32].includes(i)?'synth':[10,18,19,33].includes(i)?'fx':'feature',n.toLowerCase(),built?'builtin':'knl',built?'':(user?'plugins/':'content/')+n.toLowerCase()+'.knl',built?'':i===32?'0.8.0-beta2':['0.1.5','1.0.0','1.2.0','1.4.0','1.0.0','0.6.2','1.0.2','1.0.0','','1.0.3'][i]||'1.0.0','',built?'':String((i===32?107:[84,56,46,23,300,42,81,29,0,37,38,126][i]||42)*1024),'',i===3?'off':'loaded','','',i===4?'00001234 00005200 l':i===11?'00000500 00003800 e':'']
  })}
 }
 // OP-1 original R246 signal flow. Preserve geometry, inherit ink.
@@ -924,7 +1255,7 @@ function closeInfo(){
  $('inspect').hidden=true
  document.querySelector('.name[aria-expanded=true]')?.setAttribute('aria-expanded','false')
 }
-const knlSections=new Set('clipeditor library library-clips library-loops library-sources transfer ploc shanti qatsi jackpot keyvel expression-keyboard expression-drum capture browser fxpresets gestures scale trigguard notifications dictate'.split(' '))
+const knlSections=new Set('carlton clipeditor library library-clips library-loops library-sources transfer ploc shanti qatsi jackpot keyvel expression-keyboard expression-drum capture browser fxpresets gestures scale trigguard notifications dictate'.split(' '))
 function knlSection(name,path){
  for(const raw of [path?.split('/').pop(),name]){
    let key=(raw||'').toLowerCase().replace(/\.knl$/,'').replace(/[ _]/g,'')
@@ -998,10 +1329,166 @@ function showItem(r){
    choice('uninstall plugin…','plain',()=>action('del',r,'uninstall'))
  }
 }
+const poolIndex={"105344-2658614402":"main","10576-2932497757":"main","107040-722568770":"main","111324-32760556":"main","120828-3837434637":"main","12540-2369415770":"main","141592-1680701250":"main","142256-3815635757":"cold","14380-2351698109":"cold","146668-3232566666":"cold","1632-1730722760":"cold","16684-2506332802":"main","2432-2269160824":"main","271748-3573502398":"main","27388-1055696550":"cold","29132-805620624":"main","328336-1396457366":"main","3388-1362096363":"main","341148-4078968401":"main","34940-1132212956":"main","38652-3331877407":"main","39028-1393385182":"main","3976-3266563479":"cold","4128-2350979803":"cold","59072-243433775":"cold","59088-3428969294":"cold","90352-1734938594":"main","92756-4195252305":"main","95012-1636367225":"main","95012-788732951":"main","9972-3137448834":"cold"}
+function screenInfo(r){
+ const m=/^([0-9a-f]{1,8}) ([0-9a-f]{1,8}) ([le])$/i.exec(r[11]||'')
+ if(!m)return null
+ return {svg:parseInt(m[1],16),cost:parseInt(m[2],16),mode:m[3]==='l'?'lazy':'at boot'}
+}
+function ramPool(r){return (mock&&!r[7]&&r[3]?.endsWith('.knl'))?(r[1]==='qatsi'?'cold':'main'):poolIndex[Number(r[6])+'-'+parseInt(r[7],16)]||'—'}
+const memoryIndex={"10008-2965513955":10112,"100080-1467522813":96512,"10364-3754771242":25712,"104244-1548363266":143424,"105344-2658614402":585240,"105504-98870330":98544,"10576-2932497757":8300,"107040-722568770":236272,"108052-3026592222":106752,"108980-3112075569":617088,"109872-10916051":618124,"109880-2755307511":618132,"111324-32760556":103428,"11172-3108737208":6352,"112448-4000099088":72456,"11912-2736559353":11884,"119828-1089113195":120600,"120828-3837434637":113076,"12540-2369415770":12116,"12644-237831334":15868,"12676-984930047":13652,"12888-2631229040":12516,"130996-3669681121":146496,"132340-1404908780":74948,"137340-403706471":134760,"13752-1173525852":10716,"137752-3270905187":135220,"14132-5290162":14112,"141592-1680701250":149792,"142256-3815635757":218344,"142396-4151135705":6660,"14380-2351698109":18220,"144748-3960674181":34316,"145092-873794310":201972,"14528-896752395":13988,"14572-878885716":12288,"14664-2566907532":13676,"146668-3232566666":200500,"14676-3744903998":12704,"14804-2960514742":10224,"14836-2799242685":14376,"15060-1036930183":17080,"15080-4048861953":12696,"15088-1637091403":8040,"15228-509366833":14600,"15480-4077081797":19112,"16040-136881952":10356,"16096-1585957980":19652,"16108-1589750857":18136,"1616-1896552849":904,"16224-2177110224":28188,"1632-1730722760":928,"16340-1983009710":18224,"16572-1812182290":18324,"16636-968981619":18380,"16684-2506332802":18412,"1684-2422230709":980,"16840-3377835535":12836,"17292-3004394552":4692,"17320-3468883124":14148,"174244-1380042993":152248,"178208-2210724640":257380,"191204-3735959217":188536,"193056-3196245954":52608,"19396-2986568762":13208,"198652-1203190946":196412,"19876-1846583539":13956,"20068-2304247592":19328,"204440-2106887803":25872,"20924-2133533850":16248,"21088-1832413750":4332,"22056-223879721":20116,"22276-2837035211":19936,"2252-2456513860":161400,"22748-3119375114":39716,"23968-3232418523":23124,"24012-2239791295":74080,"24244-2748428879":9568,"24276-1010226616":72364,"24308-1773572005":19928,"2432-2269160824":1428,"24632-1387147513":17104,"25760-3582060456":27852,"263508-2106054243":259564,"26628-958217435":18044,"269960-3157244567":421704,"270628-2416528904":265340,"271748-3573502398":282864,"27276-4023577125":25276,"27388-1055696550":18408,"27596-3415442412":25012,"28388-546115015":26272,"29060-129115877":21048,"29132-805620624":84608,"30292-29496380":44144,"30604-54791533":41364,"31896-3882509251":103260,"32792-2912733133":36728,"328336-1396457366":316684,"33112-3087946048":10520,"3388-1362096363":2028,"33948-3006675628":17104,"341148-4078968401":352268,"34568-2322440171":21696,"34940-1132212956":26500,"35160-2103369766":26588,"36364-2372984605":35116,"36980-4132457138":65184,"37100-2418423437":35688,"37100-3173825805":35688,"37956-1636265902":33628,"38652-3331877407":37172,"39028-1393385182":37452,"394088-263021696":399248,"3976-3266563479":172712,"40188-2263203822":5760,"40628-1779154849":22272,"41268-3591981048":40972,"4128-2350979803":322724,"42048-117848750":24536,"4336-2814722475":2392,"44504-3746027996":4396,"46740-1554979101":53540,"46992-790846393":45128,"47196-3534562847":58432,"47784-3663264075":49376,"482192-1041028479":477216,"49132-280531709":38784,"50496-2928355146":58304,"50876-3154796606":36136,"51332-1298056913":56392,"519332-1832578849":904996,"52740-958126274":123876,"53220-1268888630":23960,"5484-3621074155":4632,"55312-4292627218":62144,"55336-2289787469":53192,"56928-3247083680":49268,"57448-2436151894":221764,"57464-508370806":61668,"584-1959906294":264,"5884-1381646203":1824,"59072-243433775":64224,"59088-3428969294":64216,"59632-2251644717":64532,"5968-2588777230":4456,"60020-3565671877":37464,"61104-4278989827":23648,"62428-816403578":56536,"6256-874522165":4908,"63756-1367300443":56156,"66668-2409985833":16096,"66716-3547868549":161428,"6692-902048323":5540,"67032-2171065644":108184,"68576-1327239818":37420,"72196-1088863416":55808,"73016-3702974347":34288,"74016-87969586":18804,"74444-3560971322":57936,"776852-3455601769":778944,"7896-3517354621":4376,"802452-339460972":807628,"80852-3740975580":169064,"83848-952584836":4980,"84148-1427748445":28688,"84912-3826570862":171620,"84992-629469540":19668,"852-3201214866":832,"8556-239351042":6808,"90352-1734938594":175936,"92756-4195252305":177372,"95012-1636367225":178860,"95012-788732951":163692,"9972-3137448834":5724}
+function memoryPools(head){
+ const pools=[]
+ const info=head.match(/\bmemory arena [^\t\n]+/i)
+ if(info)for(const [,name,u,t] of info[0].matchAll(/\b(arena|decl|cold) ([0-9a-f]+) ([0-9a-f]+)(?=\s|$)/gi)){
+  const used=parseInt(u,16),total=parseInt(t,16)
+  if(total>0&&used<=total&&Number.isSafeInteger(total))pools.push({name:name.toLowerCase(),used,total})
+ }
+ return pools
+}
+function pluginFiles(rows){
+ const files=new Map()
+ for(const r of rows){
+  const bytes=Number(r[6])
+  if(r[2]==='builtin'||!r[3]||!Number.isSafeInteger(bytes)||bytes<=0)continue
+  const key=r[3].toLowerCase()
+  if(!files.has(key))files.set(key,{r,bytes,group:kind(r)})
+ }
+ return [...files.values()].sort((a,b)=>b.bytes-a.bytes)
+}
+function memorySize(n){
+ if(n<1024)return n+' b'
+ return n<1048576?+(n/1024).toFixed(1)+' kb':+(n/1048576).toFixed(2)+' mb'
+}
+// HK kn_peek: loaded image through BSS, excluding variable call stubs and shared caches.
+const typicalLoad=Object.entries(memoryIndex).map(([key,n])=>n/Number(key.split('-')[0])).sort((a,b)=>a-b)
+const loadRatio=typicalLoad[Math.floor(typicalLoad.length/2)]||1
+function estimatedLoad(r){
+ const known=memoryIndex[Number(r[6])+'-'+parseInt(r[7],16)]
+ return {bytes:known||Math.round(Number(r[6])*loadRatio),rough:!known}
+}
+function memoryEligible(r,inv){
+ return inv.off!=null&&validName(r[1])&&r[1].toLowerCase()!=='settings'&&
+  r[2]!=='builtin'&&r[3].endsWith('.knl')&&r[8]==='loaded'&&!inv.off.includes(r[1])&&
+  !inv.rows.some(other=>other!==r&&other[1]===r[1]&&other[8]==='loaded')
+}
+function showMemory(){
+ const inv=inventory
+ if(!inv||offline||busy||sent||window.fwLocked)return
+ const pools=inv.pools||[],files=pluginFiles(inv.rows),groups=new Map()
+ const colours=['','#2059c6','#efac34','#098977','#9561bc','#4bbcdf','#db532b','#737b8a','#b78157']
+ const total=files.reduce((sum,{bytes,group})=>{
+  groups.set(group,(groups.get(group)||0)+bytes)
+  return sum+bytes
+ },0)
+ const summary=$('memoryPools'),bar=$('fileBar'),legend=$('fileGroups'),list=$('fileRows')
+ for(const el of [summary,bar,legend])el.replaceChildren()
+
+ for(const {name,used,total} of pools){
+  const line=node('div','','pool'),meter=node('div','','poolBar'),fill=node('div','')
+  const percent=100*used/total
+  fill.style.width=percent+'%';meter.append(fill)
+  const label={arena:'plugin ram',decl:'declarations',cold:'cold memory'}[name]
+  line.append(node('span',label),node('span',memorySize(used)+' / '+memorySize(total)+(name==='arena'?' reserved':'')),node('span',memorySize(total-used)+' free'),meter)
+  storageHover(meter,label+' · '+memorySize(used)+' used',used,total,memorySize(total-used)+' free of '+memorySize(total))
+  summary.append(line)
+ }
+ if(pools.some(p=>p.name==='arena'))summary.append(node('div','the plugin pool is sized at boot. free space here is only the unused part of that reservation.','poolNote'))
+ if(!mock&&lastRamChange?.core===inv.core&&lastRamChange?.label)summary.append(node('div','last verified change · '+lastRamChange.label,'ramChange'))
+ if(!pools.length)summary.append(node('span','memory usage unavailable'))
+ $('fileTotal').textContent=files.length+' files · '+memorySize(total)
+ const picked=new Set(),master=$('memoryAll'),disable=$('memoryDisable'),clear=$('memoryClear')
+ const checks=new Map()
+ let active=0
+ function updateSelection(){
+  let visibleCount=0,bytes=0,rough=0
+  for(const [r,check] of checks){
+   check.checked=picked.has(r)
+   if(check.checked)visibleCount++
+  }
+  for(const r of picked){
+   const est=estimatedLoad(r)
+   bytes+=est.bytes
+   if(est.rough)rough++
+  }
+  master.disabled=!checks.size
+  master.checked=!!checks.size&&visibleCount===checks.size
+  master.indeterminate=visibleCount>0&&!master.checked
+  clear.hidden=!picked.size
+  disable.disabled=!picked.size
+  const hidden=picked.size-visibleCount
+  const split={main:0,cold:0,unknown:0}
+  for(const r of picked)split[ramPool(r)==='—'?'unknown':ramPool(r)]+=estimatedLoad(r).bytes
+  const gains=Object.entries(split).filter(([,n])=>n).map(([k,n])=>memorySize(n)+' '+(k==='unknown'?'unclassified':k))
+  $('memoryEstimate').textContent=picked.size?picked.size+' selected · ≈ '+gains.join(' + ')+' recoverable':'select plugins to estimate ram'
+  $('memoryDetail').textContent=!inv.off?'settings unavailable · reconnect to try again':
+   (hidden?hidden+' outside filter · ':'')+(rough?rough+' estimated from file size':picked.size?'based on knl headers':'files stay on the op-1')+' · takes effect on restart'
+ }
+ master.onchange=()=>{
+  for(const r of checks.keys())master.checked?picked.add(r):picked.delete(r)
+  updateSelection()
+ }
+ clear.onclick=()=>{picked.clear();updateSelection()}
+ disable.onclick=()=>{
+  const targets=[...picked]
+  if(!targets.length||busy||offline||sent||window.fwLocked||inventory!==inv||!targets.every(r=>inv.rows.includes(r)&&memoryEligible(r,inv)))return
+  action('toggle',targets[0],'disable',targets,true)
+ }
+ let order='file',descending=true
+ function ramValue(r){return r[8]==='loaded'&&r[3].endsWith('.knl')?estimatedLoad(r).bytes:0}
+ function metric(f){return order==='file'?f.bytes:order==='ram'?ramValue(f.r):screenInfo(f.r)?.cost||0}
+ const sorts={file:$('sortFile'),ram:$('sortRam'),graphics:$('sortGraphics')}
+ for(const [field,button] of Object.entries(sorts))button.onclick=()=>{
+  descending=field===order?!descending:true;order=field
+  filterBy(active,true)
+ }
+ function filterBy(group,sorting=false){
+  if(!sorting)active=active===group?0:group
+  for(const [field,button] of Object.entries(sorts))button.textContent=field+(field===order?(descending?' ↓':' ↑'):'')
+  files.sort((a,b)=>(metric(a)-metric(b))*(descending?-1:1))
+  for(const b of [...legend.children,...bar.children])b.setAttribute('aria-pressed',String(+b.dataset.group===active))
+  list.replaceChildren();checks.clear()
+  for(const {r,bytes,group} of files){
+   if(active&&active!==group)continue
+   const b=node('button','','fileLine'),name=node('span',pretty(r[1]))
+   name.prepend(icon(icons[group]))
+   const line=node('div','','memoryRow'),check=node('input',''),eligible=memoryEligible(r,inv)
+   check.type='checkbox';check.ariaLabel='select '+pretty(r[1]);check.disabled=!eligible
+   if(eligible){
+    checks.set(r,check)
+    check.onchange=()=>{check.checked?picked.add(r):picked.delete(r);updateSelection()}
+   }
+   const est=estimatedLoad(r),ram=node('span',ramValue(r)?(est.rough?'≈ ':'')+memorySize(est.bytes):'—','mono')
+   const g=screenInfo(r),graphics=node('span',g?.cost?memorySize(g.cost):'—','mono')
+   if(g)graphics.title=memorySize(g.svg)+' svg · '+(g.cost?(g.mode==='lazy'?'peak when opened · released after use':'allocated at boot'):'no screen cost reported yet')
+   if(ramValue(r))ram.title=est.rough?'rough estimate from typical knl load to file ratio':'knl image and bss · matched by size and crc'
+   b.append(name,node('span',origins[source(r)]||'other'),node('span',stateOf(r)),node('span',memorySize(bytes),'mono'),ram,node('span',ramValue(r)?ramPool(r):'—'),graphics,node('span',g?.mode||'—'),node('span','›'))
+   b.title=r[3]+' · inspect plugin'
+   b.onclick=()=>{if(inv!==inventory||offline||busy)return;tab('plugins');showItem(r)}
+   line.append(check,b);list.append(line)
+  }
+  list.scrollTop=0;updateSelection()
+ }
+ for(const [group,bytes] of [...groups].sort((a,b)=>b[1]-a[1])){
+  const chip=node('button',''),segment=node('button',''),dot=node('i','')
+  const label=categories[group]+' · '+memorySize(bytes)
+  dot.style.background=segment.style.background=colours[group]
+  segment.style.flex=bytes+' 1 0';chip.append(dot,node('span',categories[group]),node('small',memorySize(bytes)))
+  const count=files.filter(f=>f.group===group).length
+  storageHover(segment,label,bytes,total,count+' file'+(count===1?'':'s')+' · click to filter')
+  for(const b of [chip,segment]){
+   if(b===chip)b.title=label
+   b.dataset.group=group;b.onclick=()=>filterBy(group)
+  }
+  legend.append(chip);bar.append(segment)
+ }
+ if(!total)legend.append(node('span','no file sizes reported'))
+ filterBy(0)
+}
 function drawTable(locked,batch){
  const rows=inventory?.rows||[],box=$('rows'),q=$('search').value.trim().toLowerCase(),f=$('filter').selectedIndex
  const allowed=new Set(rows.filter(canRemove).map(r=>r[3]))
- if(!inventory||offline)selected.clear()
+ if(!inventory||offline){pluginAnchor=null;selected.clear()}
  for(const p of selected)if(!allowed.has(p))selected.delete(p)
  visible=[];box.replaceChildren()
  $('heading').textContent=categories[category]
@@ -1051,9 +1538,10 @@ function drawTable(locked,batch){
  }
  previousGroup=group
  if(canRemove(r)){
+ if(browserUI)row.dataset.path=path
  visible.push(path);let cb=node('input','');cb.type='checkbox';cb.checked=selected.has(path);cb.disabled=locked||offline;cb.ariaLabel='select '+name
- cb.onchange=()=>{if(cb.checked)selected.add(path);else selected.delete(path);render()};row.append(cb)
- }else row.append(icon('cpu'))
+ cb.onchange=()=>{pluginAnchor=path;if(cb.checked)selected.add(path);else selected.delete(path);render()};row.append(cb)
+ }else {const mark=icon('cpu');mark.title=r[2]==='builtin'?'built into the firmware · cannot be uninstalled':'protected file';row.append(mark)}
  let title=node('button','','name')
  if(sort!==1){
    const mark=icon(icons[kind(r)])
@@ -1078,6 +1566,7 @@ function drawTable(locked,batch){
  if(sort!==1)row.append(node('span',cat))
  row.append(node('span',ver||'—','version'),orig,node('span',bytes?size(bytes):'—','bytes'),badge);box.append(row)
  }
+ if(!visible.includes(pluginAnchor))pluginAnchor=null
  const n=selected.size,v=visible.filter(p=>selected.has(p)).length,targets=rows.filter(r=>selected.has(r[3]))
  $('all').disabled=locked||offline||!visible.length;$('all').checked=!!v&&v===visible.length;$('all').indeterminate=!!v&&v<visible.length
  $('batch').hidden=!n;$('summary').textContent=n+' selected'+(n>v?' · '+(n-v)+' hidden by filters':'')
@@ -1093,12 +1582,19 @@ function drawTable(locked,batch){
  $('count').textContent=inventory?String(shown.length):''
  $('drop').hidden=!plugin
  $('usb').textContent=mock?'demo / simulation':inventory&&!offline?'op-1   /   usb midi':'op-1   /   offline'
- $('link').title=inventory?.usage?'plugin memory · '+inventory.usage+'%':'';if(browserUI)$('link').style.setProperty('--meter',mock?'68%':inventory&&!offline?String(inventory.usage||0)+'%':'0%')
  if(!shown.length){let d=node('div','');d.id='empty';if(!inventory)d.className='hasDevice';d.append(node('strong',inventory?'no results':'connect your op-1'),node('p',inventory?'try a different search or filter.':'use usb in normal mode with compatible hundekraft firmware.'))
  const button=(label,fn)=>{let b=node('button',label);b.disabled=locked;b.onclick=fn;d.append(b)}
  if(!inventory){button('connect op-1',()=>connect.click());button('try demo',()=>$('demo').click())}else button('reset filters',()=>{resetFilters();render()});box.append(d)}
 }
 if(browserUI){
+ setupPluginSelection()
+ for(const [id,target] of [['ramPeek','ramSection'],['diskPeek','diskSection']]){
+  $(id).onclick=()=>{
+   tab('storage')
+   $('storage').scrollTop=0
+   $(target).animate([{backgroundColor:'var(--focus)'},{backgroundColor:'transparent'}],{duration:650})
+  }
+ }
  $('closeInfo').onclick=closeInfo
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))closeInfo()})
  $('chooseField').onclick=()=>chooseGuide('field')
@@ -1119,6 +1615,7 @@ function render(){
 
  const locked=busy||!!sent||!!window.fwLocked
  if(browserUI)drawStorage(locked)
+ window.refreshGestures?.();window.refreshTiming?.()
  if(browserUI&&$('sendSound'))$('sendSound').disabled=locked||!!plugin
  $('shot').disabled=locked||mock||!inventory||offline
  captureControls()
@@ -1163,6 +1660,26 @@ async function scan(){
  try{inv.off=await readOff()}catch{inv.off=null}
  offline=false;return inv
 }
+// Compare boot records and settings, independent of live storage and RAM counters.
+function pluginDifference(a,b){
+ if(a.core!==b.core||a.foreign!==b.foreign||a.lz4!==b.lz4)return 'firmware changed'
+ const settings=inv=>inv.off==null?null:[...inv.off].sort()
+ if(JSON.stringify(settings(a))!==JSON.stringify(settings(b)))return 'disabled list changed or unavailable'
+ const records=inv=>inv.rows.map(row=>JSON.stringify(screenInfo(row)?row.slice(0,11).concat(row[11].split(" ")[0],row.slice(12)):row)).sort()
+ const old=records(a),fresh=records(b)
+ if(old.length!==fresh.length)return 'plugin count changed'
+ const i=old.findIndex((v,i)=>v!==fresh[i])
+ if(i<0)return ''
+ const changed=old.find(v=>!fresh.includes(v))||old[i]
+ const row=JSON.parse(changed)
+ return (row[3]||row[1])+' changed'
+}
+async function verifyPlugins(before){
+ const fresh=await scan()
+ const diff=pluginDifference(before,fresh)
+ inventory=fresh
+ requireThat(!diff,diff+'. review the refreshed list and retry.')
+}
 async function writeOff(names){
  let data=encoder.encode(names.join(','))
  requireThat(data.length<=1023&&names.every(n=>/^[A-Za-z0-9 ._:-]+$/.test(n)),'incompatible list.')
@@ -1190,6 +1707,12 @@ async function queueFinderPlugin(filename,payload,focus=true){
  if(sent||busy||window.fwLocked||$('modal').open){
    msg(filename+' · operation in progress. open this file again when finished.',true)
    return false
+ }
+ if(isAif(filename)){
+  try{
+   requireThat(payload,filename+' · unreadable or larger than 2 mib.')
+   return queueAif([{name:filename,bytes:Uint8Array.from(atob(payload),c=>c.charCodeAt(0))}])
+  }catch(e){msg(e.message,true);return false}
  }
  if(focus)tab('plugins')
  try{
@@ -1253,17 +1776,19 @@ function choose(files,target=null){
 fileInput.onchange=()=>{const files=Array.from(fileInput.files);fileInput.value='';return choose(files)}
 window.ondragover=e=>{e.preventDefault();document.body.classList.add('over')}
 window.ondragleave=()=>document.body.classList.remove('over')
-window.ondrop=e=>{e.preventDefault();window.ondragleave();tab('plugins');return choose(Array.from(e.dataTransfer.files))}
+window.ondrop=e=>{e.preventDefault();window.ondragleave();return dropFiles(Array.from(e.dataTransfer.files))}
 function confirmAction(title,body){
  $('title').textContent=(mock?'demo · ':'')+title;$('question').textContent=body
  let d=$('modal');d.returnValue='no';d.showModal();return new Promise(resolve=>d.onclose=()=>resolve(d.returnValue==='yes'))
 }
 send.onclick=()=>{if(plugin&&inventory&&!offline&&!sent)action('put',null,'install',inventory.rows.filter(x=>selected.has(x[3])))}
-function action(type,r,label,targets=[r]){run(async()=>{
+function action(type,r,label,targets=[r],fromMemory=false){return run(async()=>{
  const put=type==='put',del=type==='del',toggle=type==='toggle'
  requireThat(inventory&&!offline&&!sent,'connect your op-1.')
  requireThat(!put||plugin,'choose a .knl or .opmod file.')
- const batch=put?planBatch(plugin,inventory.rows):[],first=batch[0],total=batch.reduce((n,p)=>n+p.bytes.length,0)
+ const batch=put?planBatch(plugin,inventory.rows):[],first=batch[0]
+ const uploads=batch.map(p=>({...p,wire:wireFile(p.bytes,[...word(p.bytes.length),...word(p.fileCrc),...encoder.encode(p.path),0],inventory.lz4)}))
+ const total=uploads.reduce((n,p)=>n+p.wire.bytes.length,0)
  const name=put?first.name:r[1],path=put?first.path:r[3],off=inventory.off?.includes(name)
  const requested=(put||del)?targets:[],unique=new Set(requested.map(x=>x[3]))
  requireThat(unique.size===requested.length&&requested.every(x=>inventory.rows.includes(x)&&canRemove(x)),'invalid selection.')
@@ -1293,11 +1818,19 @@ function action(type,r,label,targets=[r]){run(async()=>{
  requireThat(paths.length+batch.length<=128,'maximum 128 files per operation.')
  const affected=targets.map(x=>x[1])
  const next=toggle?(label==='enable'?inventory.off.filter(n=>!affected.includes(n)):[...new Set([...inventory.off,...affected])]):null
+ const reviewedInventory=inventory
+ if(del&&!mock){
+   msg('checking selected files…')
+   await verifyPlugins(reviewedInventory)
+ }
  const warning=toggle?'settings are saved immediately, even if you cancel the restart with t2.':del?'t1 deletes the file. keep a copy for reinstallation.':(replacing?'the current version will be overwritten. ':'')+'install only trusted plugins.'+(off?' this plugin will remain disabled.':'')
  if(toggle&&targets.length>1){
    if(!await confirmAction(label+' '+targets.length+' plugins?',affected.join('\n')+'\n\n'+warning))return
  }else if(put){
    const lines=batch.map(p=>(inventory.rows.some(x=>x[3]===p.path)?'replace':'install')+' · '+p.path+(p.mod?'   opus '+p.core:'   API '+p.api)+(inventory.off?.includes(p.name)?' (disabled)':''))
+   const timing=batch.find(p=>p.hold)?.hold
+   if(timing)lines.push('','hk 3.4 beta 30 · cancel / save / rename · '+timing+' ms')
+   if(wireSummary(uploads))lines.push('',wireSummary(uploads))
    if(kept.length)lines.push('','inactive copies retained',...kept)
    if(paths.length)lines.push('','remove ('+paths.length+')',...paths)
    lines.push('','t1 confirms the batch and restarts once. t2 cancels.','keep a copy of replaced or deleted files.')
@@ -1305,6 +1838,10 @@ function action(type,r,label,targets=[r]){run(async()=>{
  }else if(many){
  if(!await confirmAction('uninstall '+paths.length+' plugins ?',paths.join('\n')+'\n\nt1 confirms removal of all listed files. keep copies for reinstallation.'))return
  }else if(!await confirmAction((put?(replacing?'replace':'install'):label)+' '+name+' ?', (path||'built-in')+'\n\n'+warning))return
+ if(fromMemory){
+  memoryInventory=null
+  requireThat(!window.fwLocked&&!sent&&!offline&&targets.every(x=>inventory?.rows.includes(x)&&memoryEligible(x,inventory)),'inventory changed. review the list and retry.')
+ }
  if(mock){
  if(toggle){inventory.off=next;for(const r of targets)r[8]=next.includes(r[1])?'off':'loaded'}
  else{
@@ -1315,8 +1852,9 @@ function action(type,r,label,targets=[r]){run(async()=>{
  msg('demo · '+(put?batch.length+' plugin(s)':many?paths.length+' plugins':name)+' · simulated change.');return
  }
  msg('checking inventory…')
- const before=inventory;inventory=await scan()
- requireThat(JSON.stringify(before)===JSON.stringify(inventory),'inventory changed. review the list and retry.')
+ const before=reviewedInventory
+ await verifyPlugins(before)
+ requireThat(!offline&&!sent&&!window.fwLocked,'device unavailable. reconnect and retry.')
  let staging=false
  try{
  if(toggle){requireThat(affected.every(validName),'protected setting.');await writeOff(next)}
@@ -1329,12 +1867,13 @@ function action(type,r,label,targets=[r]){run(async()=>{
  }
  }
  let sentBytes=0
- for(const [index,plugin] of batch.entries()){
- progress.hidden=false;msg('sending '+(index+1)+' / '+batch.length+' · '+plugin.name+'…')
-    expectOK(await ask(command.begin, [...word(plugin.bytes.length), ...word(plugin.fileCrc), ...encoder.encode(plugin.path), 0], 1),
+ for(const [index,plugin] of uploads.entries()){
+ const wire=plugin.wire
+ progress.hidden=false;msg('sending '+(index+1)+' / '+batch.length+' · '+plugin.name+(wire.lz4?' · lz4':'')+'…')
+    expectOK(await ask(command.begin, wire.begin, 1),
       'opening file');
-    for (let offset = 0; offset < plugin.bytes.length;) {
-      const chunk = plugin.bytes.subarray(offset, offset + 64);
+    for (let offset = 0; offset < wire.bytes.length;) {
+      const chunk = wire.bytes.subarray(offset, offset + 64);
       const ack = await ask(command.data, [...word(offset), ...chunk]);
       requireThat((ack.code === 0 || ack.code === 5) && readWord(ack.data) === offset + chunk.length,
         'unexpected midi acknowledgement. transfer stopped.');
@@ -1342,9 +1881,9 @@ function action(type,r,label,targets=[r]){run(async()=>{
       progress.value = (sentBytes+offset) / total * 100;
     }
     expectOK(await ask(command.end, empty, 1), 'checking received file');
- sentBytes+=plugin.bytes.length
+ sentBytes+=wire.bytes.length
  }}
- staging=false;sent={type,path,paths,name:del&&many?paths.length+' plugins':name,next,core:before.core,batch:batch.map(p=>({name:p.name,path:p.path,bytes:p.bytes.length,digest:p.digest}))}
+ staging=false;sent={beforePools:before.pools,type,path,paths,name:del&&many?paths.length+' plugins':name,next,core:before.core,batch:batch.map(p=>({name:p.name,path:p.path,bytes:p.bytes.length,digest:p.digest}))}
  progress.hidden=true;render()
  let asked=false
  for(;;){
@@ -1374,6 +1913,7 @@ async function check(manual=false){
  const ok=inv.core===s.core&&(s.type==='del'?!remaining.length:s.type==='toggle'?inv.off?.join(',')===s.next.join(','):!remaining.length&&!failed.length)
  if(!ok&&!manual)return false
  inventory=inv;sent=null
+ lastRamChange=ok?{core:inv.core,label:ramChange(s.beforePools,inv.pools)}:null
  if(ok&&plugin?.[0]?.overlay&&s.type==='put'){
    const p=plugin[0]
    await fw('checkpoint',p.buildId,{phase:found?.[8]!=='loaded'?'interrupted':p.rollback?'reconnected':'verified'})
@@ -1628,7 +2168,7 @@ async function rpc(line){
  if(req.id===undefined)return ''
  id=req.id
  const {method,params}=req
- if(method==='initialize')return result({protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params?.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Qennel',version:'2.4.0'}})
+ if(method==='initialize')return result({protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params?.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Qennel',version:'2.5.0'}})
  if(method==='ping')return result({})
  const tools=Object.keys(operations).map(name=>({name,description:operations[name],inputSchema:{type:'object',properties:byId.includes(name)?{id:{type:'string',pattern:'^[0-9a-f]{64}$'}}:{},required:byId.includes(name)?['id']:[],additionalProperties:false},annotations:{readOnlyHint:!['prepare_flash','install_plugin','register_firmware_build'].includes(name)}}))
  if(method==='tools/list')return result({tools})
@@ -1729,6 +2269,139 @@ async function toolCall(name,id){
  default:return scan()
  }
 }
+// gestures 0.4.0, API v2. Only the three fixed-size action tables are configurable.
+// The original KNL is embedded. Never edit a file supplied by a user or read from the device.
+const gestureBase='S05QTAEAkABgBgAAyLsoZwEAAwBnZXN0dXJlcwAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAB0AgAAdAIAACwBAACgAwAAAAAAAKADAAAAAAAAoAMAAAQAAADEAgAA/////5AAAAAwBAAAKQAAABwGAAABAAAAIAYAABMAAAAAAAAAAAAAAP////80BgAAEDJaDggUSeEAAAnhNAORXhCREAAAYBAAETIYMFoOFhACDAACAEsIMgMMil4IGEnhAAAJ4UQDkV4QkRAASeEAAAnhZAORXhCREAAAYBAAAAD7BSoyTwGCzgHGc64AACAyMaJFDA4YQwwMGAkNChgCMgJoCTKy4AUQQJgADAcYCmwCaHeQQjC7BRAAQjABCPkbAAAAAAAAWZHBDPMbQgwNHNEI7xNIaEQK7BNI4QAACOF0AiBeQJFQAEEM5BNIaEQK4BNI4QAACOGcAiBeQJFQAFQMAxiDDHIQAWgNIFQMsRiDDGwQm0NBDBMy9xv5b/pvQgyLEFmTd5AKaEIwuwUQAAMMvxuwogAMvBsAAAAAADJAmQAMthvNWwhsAWB6mQUgCWRAmAAMhhgCCPsXAw1yGCEysK4MbCBbAzKy4AUAYJgADAIYCWSwoghQsLJCDAQUAGCo5gEAsK5AmTibzC8AYCibAWjIL0EMjBsNWg1slVoCRLLgAyBAmIDm/v/5b7svSjL5b7gvgwx8E0Iy+G9CMEVbw1ABYGIyUjCpmlAy/G9EDAMQAWinL3gwHwg8GPhv9C+DDGYTAWieLwMMnBtCDJobQTAIZHowuAj5ZwJgGBw5CZEbTVr7ZwMMSJlVWgibSjIJbA1aApsjGEEMERhCMFEyCDJ6MEEwCGS4COoX+2cDDPgXCDJ3L0EMcRd0L/lrci/LUNlSAzKy4AQAAQyXG/lnki/BCGcfCjLxb2QvSjJiLwMNjBv7ZwMMAWB6F4cvC2DAL3FgZwEICIZvBBiGbCcBEACgYPCwQuEAAEDhAAAC4SADEWAA4YQD/+PL/oZsJwEQAIAAAACAAQAA3AAAAIAAAABmAQAAXgEAAIAAAADcAAAAAAEAAIYBAACAAAAA2AAAANAAAACAAAAAgAAAAF4BAACAAAAA0AAAAAABAACyAQAAAQBXApQDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARAIAAAAAAAAAAAAAAAAAABwDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAAAAgAAABgAAAAAAAAAUAAAAAcAAAAIAAAAAAAAAAkAAAAAAAAAAgAAAAQAAAAGAAAAAAAAAAMAAAAFAAAABgAAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAQAAAA0AAAAAAAAAZ2VzdHVyZXMucmVuYW1lAGdlc3R1cmVzAAAAAAgAAAACAP//NAMAAAwAAAADAP//NAMAADAAAAACAP//RAMAADQAAAADAP//RAMAAD4AAAACAP//ZAMAAEIAAAADAP//ZAMAAKwAAAACAP//dAIAALAAAAADAP//dAIAAMQAAAACAP//nAIAAMgAAAADAP//nAIAAFoCAAACAP//IAMAAF4CAAACAP//hAMAAGICAAADAP//IAMAAGgCAAADAP//hAMAAGwCAAAEAAAAAAAAAHQCAAABAP//gAAAAHgCAAABAP//gAEAAHwCAAABAP//3AAAAIACAAABAP//gAAAAIQCAAABAP//ZgEAAIgCAAABAP//XgEAAIwCAAABAP//gAAAAJACAAABAP//3AAAAJQCAAABAP//AAEAAJgCAAABAP//hgEAAJwCAAABAP//gAAAAKACAAABAP//2AAAAKQCAAABAP//0AAAAKgCAAABAP//gAAAAKwCAAABAP//gAAAALACAAABAP//XgEAALQCAAABAP//gAAAALgCAAABAP//0AAAALwCAAABAP//AAEAAMACAAABAP//sgEAAMgCAAABAP//lAMAAPQCAAABAP//RAIAAAQDAAABAP//HAMAACgDAAABAP//GAAAACwDAAABAP//AAAAADADAAABAP//UAAAAAEAAAAAX29wMV9saW5rX3B1Ymxpc2gAAAIAFQBOaWNvbGFzIEZyYW5jayBQYXVseQAAAAADAAYAMC40LjAAAAAAAAAA'
+const gestureDefault=[7,8,0,9, 0,2,4,6, 0,3,5,6, 0,0,0,11, 0,1,13,0]
+function gestureValid(a){
+ return Array.isArray(a)&&a.length===20&&a.every(Number.isInteger)&&
+  [0,4,12].every((start,i)=>{
+   const end=[4,12,20][i]
+   return a.slice(start,end).sort().join()===gestureDefault.slice(start,end).sort().join()
+  })&&a.slice(12).every((n,i)=>i===1||i===5?n===0||n===1:n===gestureDefault[i+12])
+}
+function gestureFile(a){
+ requireThat(gestureValid(a),'invalid gesture map')
+ const b=Uint8Array.from(atob(gestureBase),c=>c.charCodeAt(0)),v=new DataView(b.buffer)
+ requireThat(b.length===1632&&crc32(b)===923172046&&gestureDefault.every((n,i)=>v.getUint32(964+4*i,true)===n),'unknown gestures template')
+ a.forEach((n,i)=>v.setUint32(964+4*i,n,true))
+ v.setUint32(12,crc32(b,12),true)
+ return b
+}
+const holdDefaults=[1000,2000,3000],holdNames=['browser','fxpresets','library']
+function validHolds(v){
+ return Array.isArray(v)&&v.length===3&&v.every(Number.isInteger)&&v[0]>=400&&v[0]+100<=v[1]&&v[1]>=1500&&v[1]<=5000&&v[1]+300<=v[2]&&v[2]<=8000
+}
+function timingQueue(files,ms,existing){
+ requireThat(validHolds(ms)&&Array.isArray(files)&&files.length===3,'incomplete timing build')
+ requireThat(existing.length<=125&&!existing.some(p=>p.overlay||holdNames.includes(p.name)||holdNames.some(n=>p.path==='plugins/'+n+'.knl')),'clear conflicting files from the queue first')
+ const items=holdNames.map((name,i)=>{
+  const p=describePlugin(name+'.knl',Uint8Array.from(atob(files[i]),c=>c.charCodeAt(0)))
+  requireThat(p.name===name&&p.api===1&&p.path==='plugins/'+name+'.knl','unexpected timing build')
+  return {...p,hold:ms.join(' / ')}
+ })
+ return [...existing,...items]
+}
+function setupTiming(){
+ const fields=['holdCancel','holdSave','holdRename'].map($),go=$('holdBuild'),note=$('holdNote')
+ let ready=false,building=false,feedback=''
+ const values=()=>fields.map(f=>Number(f.value))
+ const set=v=>fields.forEach((f,i)=>f.value=v[i])
+ function reason(){
+  if(!validHolds(values()))return 'cancel ≥ 400 ms · save 1500–5000 ms, at least 100 ms later · rename at least 300 ms after save, up to 8000 ms'
+  if(selected.size)return 'clear the plugin selection first'
+  if(!mock&&inventory?.rows.some(r=>r[1]==='naming'&&r[8]==='loaded'))return 'legacy naming loaded · review plugins first'
+  if(plugin?.some(p=>p.overlay||holdNames.includes(p.name))||plugin?.length>125)return 'check the queue before rebuilding · clear conflicting files first'
+  return ''
+ }
+ function refresh(){
+  const why=reason()
+  for(const f of [...fields,$('holdReset')])f.disabled=!ready||building
+  go.disabled=!ready||building||busy||!!sent||!!window.fwLocked||!!why
+  go.textContent=building?'building…':'build & queue 3'
+  note.textContent=building?'compiling browser, fxpresets and library…':feedback||why||'build all three with the same timings · check the queue before sending'
+ }
+ window.refreshTiming=refresh
+ fields.forEach(f=>f.oninput=()=>{feedback='';refresh()})
+ $('holdReset').onclick=()=>{set(holdDefaults);feedback='';refresh()}
+ go.onclick=async()=>{
+  refresh();if(go.disabled)return
+  const ms=values(),mode=mock,prior=plugin
+  building=true;feedback='';refresh()
+  try{
+   const files=await bridge({buildTiming:ms})
+   requireThat(mode===mock&&plugin===prior&&!busy&&!sent&&!window.fwLocked&&!reason(),'session changed · queue unchanged')
+   plugin=timingQueue(files,ms,prior||[])
+   tab('plugins');render()
+   msg('3 built · '+ms.join(' / ')+' ms · '+plugin.length+' queued'+(mock?' · demo only':''))
+  }catch(e){feedback='queue unchanged · '+(e.message||e)}
+  finally{building=false;refresh()}
+ }
+ set(holdDefaults);refresh()
+ bridge('saveTiming').then(v=>{if(validHolds(v))set(v)}).catch(()=>{feedback='could not read previous build'}).finally(()=>{ready=true;refresh()})
+}
+
+function setupGestures(){
+ let map=gestureDefault.slice(),ready=false
+ const names=['off','rename','next','confirm','backspace','clear','cancel','cursor','character','trim left']
+ const colours=['blue','green','white','orange']
+ const grid=$('gestureGrid'),status=$('gestureStatus')
+ const row=id=>!offline&&inventory?.rows.find(r=>r[1]===id&&r[8]==='loaded')
+ function refresh(){
+  const modules=['gestures','browser','fxpresets','library','naming']
+  for(const id of modules)$('g_'+id).textContent=mock?'demo':offline||!inventory?'offline':row(id)?'loaded':inventory.rows.some(r=>r[1]===id)?'inactive':'absent'
+  const blocked=!!row('naming')&&!mock
+  const same=row('gestures')&&parseInt(row('gestures')[7],16)===readWord(gestureFile(map),12)
+  $('gestureMatch').textContent=blocked?'legacy naming loaded · review plugins first':mock?'demo only':same?'matches op-1':row('gestures')?'differs from op-1':'local map'
+  $('gestureQueue').disabled=!ready||blocked||busy||!!sent||!!window.fwLocked||!!plugin||!!selected.size
+  $('gestureQueue').title=plugin||selected.size?'clear the queue and selection first':'review in plugins before installing'
+ }
+ window.refreshGestures=refresh
+ function draw(){
+  grid.replaceChildren(node('span','rename mode'))
+  colours.forEach(c=>{let h=node('span',c,'knob '+c);grid.append(h)})
+  for(const [label,start] of [['click',4],['shift + click',8],['turn',0]]){
+   grid.append(node('span',label))
+   colours.forEach((c,k)=>{
+    const i=start+k,s=node('select','')
+    s.setAttribute('aria-label',label+' '+c)
+    for(const n of start?[0,2,3,4,5,6]:[0,7,8,9])s.add(new Option(names[n],n))
+    s.value=map[i];s.disabled=!ready
+    s.onchange=()=>{
+     const n=+s.value,old=map[i],lo=start?4:0,hi=start?12:4
+     const j=map.findIndex((v,p)=>p>=lo&&p<hi&&v===n)
+     if(j<0||old===n)return
+     map[j]=old;map[i]=n
+     save()
+    }
+    grid.append(s)
+   })
+  }
+  $('gestureOpen').value=map[13]?'plain':'shift'
+  $('gestureOpen').disabled=$('gestureReset').disabled=!ready
+  refresh()
+ }
+ async function save(){
+  ready=false;draw()
+  try{await bridge({gestureMap:map});status.textContent='saved on this mac · queue to review on the plugins tab'}
+  catch{status.textContent='could not save locally · changes are temporary'}
+  finally{ready=true;draw()}
+ }
+ $('gestureOpen').onchange=e=>{map[13]=Number(e.target.value==='plain');map[17]=1-map[13];save()}
+ $('gestureReset').onclick=()=>{map=gestureDefault.slice();save()}
+ $('gestureQueue').onclick=async()=>{
+  refresh();if($('gestureQueue').disabled)return
+  try{
+   const b=gestureFile(map)
+   const item=describePlugin('gestures.knl',b)
+   requireThat(item.name==='gestures'&&item.api===1,'unexpected gestures template')
+   await queueFinderPlugin('gestures.knl',btoa(String.fromCharCode(...b)))
+  }catch(e){status.textContent=e.message}
+ }
+ draw()
+ bridge('gestureMap').then(a=>{if(gestureValid(a))map=a.slice()}).catch(()=>{status.textContent='could not load the local map'}).finally(()=>{ready=true;draw()})
+}
+
 function setupManager(){
  let lib,chosen,reviewed,signature='',locked=false,lastAttempt=0,autoUntil=0
  const note=t=>{$('devNote').textContent=$('fwNote').textContent=t}
@@ -1756,9 +2429,9 @@ function setupManager(){
  function refresh(){
   const b=chosen
   if(!lib)return
-  for(const key of ['folder','compile','connectMCP','backupFolder','restoreFolder'])$(key).disabled=locked||busy||mock
+  for(const key of ['folder','connectMCP','backupFolder','restoreFolder'])$(key).disabled=locked||busy||mock
   $('chooseBase').disabled=locked||busy||mock
-  $('compile').disabled||=!!base.path&&!base.valid
+  $('recovery').hidden=!(lib.requested?.action==='install'||['reconnected','plugin-staged'].includes(lib.state.phase))
   $('clearQueue').disabled=mock
   $('fwLast').textContent=lib.builds.length?'nfp '+lib.builds[0].nfp:'none'
   const current=live()&&lib.builds.find(x=>x.trusted&&x.core===crcHex(inventory.core))
@@ -1863,7 +2536,7 @@ function setupManager(){
   await choose(selectedFiles.map(f=>new File([Uint8Array.from(atob(f.data),c=>c.charCodeAt(0))],f.name)))
   note('check compatibility before confirming under plugins.')
  })
- for(const op of ['folder','compile','reveal','connectMCP','backupFolder'])$(op).onclick=guarded(async()=>{const text=await fw(op,'',op==='compile'&&base.valid?{autoBase:base.path}:{});if(typeof text==='string')note(text);await sync(true)})
+ for(const op of ['folder','reveal','connectMCP','backupFolder'])$(op).onclick=guarded(async()=>{const text=await fw(op,'',{});if(typeof text==='string')note(text);await sync(true)})
  $('markValid').onclick=guarded(async()=>{
   if(await confirmAction('mark as hardware verified?','confirm you have tested this build on your op-1.')){
    await fw('validated',chosen.id,{core:crcHex(inventory.core)});await sync()
@@ -1887,10 +2560,11 @@ function setupManager(){
  let tick=0,polling=false
  setInterval(guarded(async()=>{if(polling)return;polling=true;try{await sync(++tick%6===0&&!locked)}finally{polling=false}}),1500)
 }
-if(typeof window.navigator!=='undefined'&&window.webkit)setupManager()
+if(typeof window.navigator!=='undefined'&&window.webkit){setupManager();if(browserUI&&$('gestureGrid')?.setAttribute){setupGestures();setupTiming()}}
 
 // HK 3.4 beta 25. The encoder order follows the corresponding synth SDK sources.
 const profiles=new Map(Object.entries({
+ shanti:['timbre','body / drift','vowel','strings / voice'],
  wavetable:['wave','detune','cutoff','resonance'],
  pew:['register','percussion','drive / chorus','leslie'],
  taffy:['wave','distortion','envelope','resonance'],
@@ -1898,7 +2572,7 @@ const profiles=new Map(Object.entries({
  reactor:['cooling','radiation','rods','heat']
 }))
 // Four Q15 defaults and saved selector from the synth SDK manifests.
-const synthDefaults=new Map(Object.entries({"aether": [15671, 11469, 16384, 32767, 21258], "amp": [16384, 0, 16384, 0, 21248], "arc": [12000, 6000, 5000, 9000, 21257], "bellows": [18022, 16384, 14746, 11469, 21248], "bloodmoon": [14000, 20000, 7000, 9000, 0], "blot": [9000, 22000, 18000, 9000, 21248], "brassophone": [19660, 16384, 3932, 7536, 21248], "chimera": [16384, 16384, 2500, 9000, 21248], "cross": [11450, 13000, 19115, 11500, 21248], "dddd": [0, 24000, 20000, 8000, 21248], "drift": [16384, 16384, 16384, 16384, 21248], "elg": [16384, 11000, 13000, 9800, 21255], "eva": [20000, 16384, 12000, 3000, 21248], "fmbell": [10496, 16000, 8000, 0, 21250], "granular": [4000, 8000, 3000, 12000, 21251], "hollowsaint": [16384, 16384, 12000, 12000, 21248], "infekt": [16384, 16384, 16384, 16384, 21248], "iter": [8192, 16384, 4096, 13000, 0], "juni": [18000, 16384, 11000, 9800, 21248], "ludwig": [16384, 16384, 16384, 16384, 21248], "mbira": [14000, 16384, 12000, 0, 21248], "mixtur": [768, 1280, 1792, 2816, 21256], "moai": [1013, 3932, 26213, 21626, 21248], "monolit": [16384, 14745, 11469, 9830, 21248], "outatime": [16549, 6620, 8274, 11584, 21248], "oxbow": [17000, 13653, 19000, 12000, 21248], "pew": [16384, 12000, 8000, 16384, 21254], "pinboard": [8192, 20000, 8192, 0, 21248], "platter": [4096, 14745, 8192, 9830, 21248], "ploc": [16384, 12000, 5000, 0, 21248], "reactor": [16384, 3000, 16384, 9000, 21259], "reedie": [6553, 0, 16384, 22937, 21248], "sid": [6656, 16384, 32136, 8192, 21248], "snap": [3000, 16384, 16384, 16384, 21248], "strum": [0, 0, 4096, 0, 21248], "supersaw": [8000, 0, 12000, 6000, 21249], "taffy": [16384, 8192, 0, 8192, 21253], "tine": [4096, 14745, 16384, 16384, 21248], "vapora": [9000, 26000, 18500, 12500, 21248], "vox": [0, 16384, 16384, 8192, 21248], "wavetable": [16384, 8192, 20000, 8192, 21252], "windwood": [26214, 16384, 16384, 8192, 21248], "yokai": [9000, 6000, 3300, 660, 21248]}))
+const synthDefaults=new Map(Object.entries({"shanti":[16384,23756,5734,13926,21248],"aether": [15671, 11469, 16384, 32767, 21258], "amp": [16384, 0, 16384, 0, 21248], "arc": [12000, 6000, 5000, 9000, 21257], "bellows": [18022, 16384, 14746, 11469, 21248], "bloodmoon": [14000, 20000, 7000, 9000, 0], "blot": [9000, 22000, 18000, 9000, 21248], "brassophone": [19660, 16384, 3932, 7536, 21248], "chimera": [16384, 16384, 2500, 9000, 21248], "cross": [11450, 13000, 19115, 11500, 21248], "dddd": [0, 24000, 20000, 8000, 21248], "drift": [16384, 16384, 16384, 16384, 21248], "elg": [16384, 11000, 13000, 9800, 21255], "eva": [20000, 16384, 12000, 3000, 21248], "fmbell": [10496, 16000, 8000, 0, 21250], "granular": [4000, 8000, 3000, 12000, 21251], "hollowsaint": [16384, 16384, 12000, 12000, 21248], "infekt": [16384, 16384, 16384, 16384, 21248], "iter": [8192, 16384, 4096, 13000, 0], "juni": [18000, 16384, 11000, 9800, 21248], "ludwig": [16384, 16384, 16384, 16384, 21248], "mbira": [14000, 16384, 12000, 0, 21248], "mixtur": [768, 1280, 1792, 2816, 21256], "moai": [1013, 3932, 26213, 21626, 21248], "monolit": [16384, 14745, 11469, 9830, 21248], "outatime": [16549, 6620, 8274, 11584, 21248], "oxbow": [17000, 13653, 19000, 12000, 21248], "pew": [16384, 12000, 8000, 16384, 21254], "pinboard": [8192, 20000, 8192, 0, 21248], "platter": [4096, 14745, 8192, 9830, 21248], "ploc": [16384, 12000, 5000, 0, 21248], "reactor": [16384, 3000, 16384, 9000, 21259], "reedie": [6553, 0, 16384, 22937, 21248], "sid": [6656, 16384, 32136, 8192, 21248], "snap": [3000, 16384, 16384, 16384, 21248], "strum": [0, 0, 4096, 0, 21248], "supersaw": [8000, 0, 12000, 6000, 21249], "taffy": [16384, 8192, 0, 8192, 21253], "tine": [4096, 14745, 16384, 16384, 21248], "vapora": [9000, 26000, 18500, 12500, 21248], "vox": [0, 16384, 16384, 8192, 21248], "wavetable": [16384, 8192, 20000, 8192, 21252], "windwood": [26214, 16384, 16384, 8192, 21248], "yokai": [9000, 6000, 3300, 660, 21248]}))
 function makeSound(engine,name){
  const spec=synthDefaults.get(engine)
  if(!spec&&!/^[a-z0-9_ -]{1,15}$/.test(engine))throw Error('unknown synth id')
@@ -1927,30 +2601,130 @@ function soundRow(patch){
  const {name,type:engine}=patch
  return {id:'generated/'+engine+'/'+name,engine,name,patch,generated:true,size:bytes.length,data:btoa(String.fromCharCode(...bytes))}
 }
+// Read the OP-1 APPL chunk, preserving the original FORM and sample bytes.
+const isAif=name=>/\.aif[fc]?$/i.test(name)
+function importAif(filename,bytes){
+ const check=(ok,why='invalid op-1 preset.')=>requireThat(ok,filename+' · '+why)
+ check(isAif(filename)&&bytes.length>=12&&bytes.length<=2097152,'choose an op-1 .aif up to 2 mib.')
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length)
+ const tag=i=>decoder.decode(bytes.subarray(i,i+4)),u32=i=>view.getUint32(i)
+ const format=tag(8)
+ check(tag(0)==='FORM'&&['AIFC','AIFF'].includes(format)&&u32(4)===bytes.length-8)
+ let patch,comm,sound
+ for(let pos=12;pos<bytes.length;){
+  check(pos+8<=bytes.length)
+  const id=tag(pos),len=u32(pos+4),i=pos+8,end=i+len
+  check(end<=bytes.length,'truncated chunk.')
+  if(id==='COMM'){
+   check(!comm&&len>=(format==='AIFC'?22:18))
+   check(format==='AIFF'||['NONE','sowt'].includes(tag(i+18)),'unsupported compression.')
+   comm={channels:view.getUint16(i),bits:view.getUint16(i+6),frames:u32(i+2)}
+  }else if(id==='SSND'){
+   check(sound===undefined&&len>=8&&u32(i)===0)
+   sound=len-8
+  }else if(id==='APPL'&&len>=4&&tag(i)==='op-1'){
+   check(!patch&&len<=7684)
+   try{patch=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(i+4,end)).replace(/[\s\0]+$/,''))}
+   catch{throw Error(filename+' · invalid op-1 metadata.')}
+  }
+  pos=end+(len&1)
+ }
+ check(comm&&patch&&typeof patch.type==='string','missing op-1 preset metadata.')
+ const drum=Number.isInteger(patch.drum_version)
+ check(drum!==Number.isInteger(patch.synth_version),'expected a synth or drum preset.')
+ const engine=patch.type.toLowerCase(),name=(typeof patch.name==='string'&&patch.name||filename.replace(/\.aif[fc]?$/i,'')).toLowerCase()
+ check(engine!=='drum'||drum)
+ check(engine!=='sampler'||!drum)
+ if(engine==='sampler'||engine==='drum'){
+  check(comm.channels===1&&comm.bits===16&&sound>0&&sound%2===0&&sound<= (drum?1058400:529200)&&comm.frames*2<=sound,'invalid or truncated sample.')
+ }
+ check(!/te[_-]?boot/.test(engine+name))
+ const row={engine,name,drum,size:bytes.length,raw:bytes,filename}
+ row.path=presetFile(row).path
+ return row
+}
+const importsAif=[]
+function queueAif(files){
+ requireThat(!busy&&!sent&&!window.fwLocked&&!$('modal').open,'finish the current operation first.')
+ const next=[...importsAif]
+ let size=next.reduce((n,r)=>n+r.size,0)
+ for(const {name,bytes} of files){
+  const r=importAif(name,bytes)
+  requireThat(!next.some(x=>x.path===r.path),r.path+' already queued.')
+  requireThat(next.length<128&&(size+=r.size)<=33554432,'maximum 128 presets or 32 mib.')
+  next.push(r)
+ }
+ importsAif.splice(0,importsAif.length,...next)
+ if($('presets').hidden)tab('presets','import')
+ drawImports()
+ msg(importsAif.length+(importsAif.length===1?' preset':' presets')+' queued · review before sending.')
+ return true
+}
+function drawImports(){
+ const tray=$('aifTray'),list=$('aifList')
+ const lock=busy||!!sent||!!window.fwLocked
+ $('addAif').disabled=lock
+ tray.hidden=!importsAif.length
+ list.replaceChildren()
+ if(tray.hidden)return
+ for(const r of importsAif){
+  const row=node('div','','line'),remove=node('button','×')
+  remove.title='remove '+r.name+' from queue'
+  remove.disabled=lock
+  remove.onclick=()=>{importsAif.splice(importsAif.indexOf(r),1);drawImports()}
+  row.append(node('span',r.filename,'grow'),node('span',r.path,'mono'),node('span',memorySize(r.size)),remove)
+  list.append(row)
+ }
+ $('clearAif').disabled=lock
+ $('sendAif').disabled=lock||!!plugin||mock
+ $('sendAif').textContent=mock?'exit demo to send':'send to op-1 ('+importsAif.length+')'
+}
+async function dropFiles(files){
+ if(!files.some(f=>isAif(f.name))){tab('plugins');return choose(files)}
+ try{
+  requireThat(files.every(f=>isAif(f.name)),'drop presets separately from plugins.')
+  requireThat(files.length<=128&&files.every(f=>f.size<=2097152)&&files.reduce((n,f)=>n+f.size,0)<=33554432,'select up to 128 presets · 2 mib each · 32 mib total.')
+  const input=[]
+  for(const f of files)input.push({name:f.name,bytes:new Uint8Array(await f.arrayBuffer())})
+  queueAif(input)
+ }catch(e){msg(e.message,true)}
+}
 function presetFile(r){
  const folder=r.engine,name=r.name.toLowerCase()
  requireThat(/^[a-z0-9 _-]{1,24}$/.test(folder)&&folder!=='user'&&folder.trim()===folder&&
    /^[a-z0-9 _-]{1,32}$/.test(name)&&name.trim()===name,'unsupported preset name.')
- const path='presets/synth/'+folder+'/'+name+'.aif'
- const bytes=Uint8Array.from(atob(r.data),c=>c.charCodeAt(0))
- requireThat(bytes.length===r.size&&decoder.decode(bytes.slice(0,4))==='FORM'&&decoder.decode(bytes.slice(8,12))==='AIFC','invalid preset file.')
+ const path=(r.drum?'presets/drum/':'presets/synth/')+folder+'/'+name+'.aif'
+ const bytes=r.raw||Uint8Array.from(atob(r.data),c=>c.charCodeAt(0))
+ requireThat(bytes.length===r.size&&decoder.decode(bytes.slice(0,4))==='FORM'&&['AIFC','AIFF'].includes(decoder.decode(bytes.slice(8,12))),'invalid preset file.')
  const begin=[...word(bytes.length),...word(crc32(bytes)),...encoder.encode(path),0]
  requireThat(pack(begin).length+9<=96,'preset path too long.')
- return {folder,name,path,bytes,begin}
+ return {folder,name,path,bytes,begin,drum:!!r.drum}
 }
 async function presetPage(kind,from=0){
  return expectOK(await ask(14,[kind,...word(from)]),'reading op-1 presets')
 }
 function installedEngines(inv){
- return new Set((inv?.rows||[]).filter(row=>row[0]==='synth').map(row=>row[1].toLowerCase()))
+ return new Set((inv?.rows||[]).filter(row=>row[0]==='synth').map(row=>row[1].trim().toLowerCase()))
+}
+function activeEngines(inv){
+ const disabled=new Set((inv?.off||[]).map(n=>n.trim().toLowerCase()))
+ return new Set((inv?.rows||[]).filter(r=>r[0]==='synth'&&r[8]==='loaded')
+   .map(r=>r[1].trim().toLowerCase()).filter(n=>!disabled.has(n)))
+}
+async function syncPresetDevice(){
+ if(mock)return
+ presetSnapshot=null
+ inventory=null
+ inventory=await scan()
+ await refreshPresetIndex()
 }
 let presetSnapshot=null
-function presetStatus(row,installed,lookup){
+function presetStatus(row,installed,lookup,active=installed){
  if(!lookup)return '—'
  try{
   if(lookup({folder:row.engine,name:row.name.toLowerCase()}))return 'on op-1'
  }catch{return 'conflict'}
- return installed.has(row.engine)?'missing':'no synth'
+ return active.has(row.engine)?'missing':installed.has(row.engine)?'inactive':'no synth'
 }
 async function refreshPresetIndex(){
  presetSnapshot=null
@@ -1960,16 +2734,21 @@ async function refreshPresetIndex(){
  await presetIndex()
  msg('preset inventory refreshed.')
 }
-async function presetIndex(){
+async function transferIndex(files){
+ const synth=files.some(f=>!f.drum)?await presetIndex():null
+ const drums=files.some(f=>f.drum)?await presetIndex(1):null
+ return f=>f.drum?drums(f):synth(f)
+}
+async function presetIndex(kind=0){
  const entries=new Map(),cuts=[]
  let cursor=0
  for(let page=0;page<4096;page++){
-  const data=await presetPage(0,cursor),last=readWord(data)
+  const data=await presetPage(kind,cursor),last=readWord(data)
   const lines=decoder.decode(data.subarray(5)).toLowerCase()
-  requireThat(data[4]<=1&&(!lines||lines.endsWith('\n')),'incomplete preset list.')
+  requireThat(data.length>=5&&data[4]<=1&&(!lines||lines.endsWith('\n')),'incomplete preset list.')
   for(const line of lines.split('\n').filter(Boolean)){
    const [dir,title,type,cut,...rest]=line.split('\t')
-   requireThat(['p','s'].includes(type)&&(!cut||cut==='c')&&!rest.length,'invalid preset list.')
+   requireThat((kind?type==='k':['p','s'].includes(type))&&(!cut||cut==='c')&&!rest.length,'invalid preset list.')
    if(cut)cuts.push([dir,title])
    const key=dir+'/'+title
    if(entries.get(key)!=='s')entries.set(key,type)
@@ -1982,7 +2761,7 @@ async function presetIndex(){
    return entries.has(key)
    }
    requireThat(!offline,'op-1 disconnected.')
-   presetSnapshot={inventory,lookup}
+   if(!kind)presetSnapshot={inventory,lookup}
    return lookup
   }
   requireThat(last>cursor,'incomplete preset list.')
@@ -2002,20 +2781,20 @@ async function sendPresets(records,stillSelected,onSuccess=()=>{},missingOnly=fa
  inventory=await scan()
  const hello=expectOK(await ask(command.hello),'checking live transfer')
  requireThat(hello[4]&32,'live preset transfer requires a compatible hundekraft build.')
- const loaded=new Set(inventory.rows.filter(row=>row[0]==='synth'&&stateOf(row)==='loaded').map(row=>row[1].toLowerCase()))
- const exists=await presetIndex()
+ for(const file of files)file.wire=wireFile(file.bytes,file.begin,hello[5]&2)
+ const loaded=activeEngines(inventory)
+ const exists=await transferIndex(files)
  const replaced=files.filter(exists).length
- const missing=[...new Set(files.map(f=>f.folder).filter(e=>e!=='iter'&&!loaded.has(e)))]
+ const missing=[...new Set(files.filter(f=>!f.drum&&f.folder!=='sampler').map(f=>f.folder).filter(e=>e!=='iter'&&!loaded.has(e)))]
  if(missingOnly){
-  const engines=installedEngines(inventory)
-  requireThat(!replaced&&files.every(f=>engines.has(f.folder)),'inventory changed. select missing again before sending.')
+  requireThat(!replaced&&files.every(f=>loaded.has(f.folder)),'inventory changed. select ready again before sending.')
  }
  const single=files.length===1
  const title=single?(replaced?'replace preset on op-1?':'send to op-1?'):'send '+files.length+' presets to op-1?'
- const prompt=[files.length-replaced+' new · '+replaced+' to replace',missing.length?'not detected as loaded · '+missing.join(', '):'',...files.map(f=>(exists(f)?'replace · ':'add · ')+f.path)].filter(Boolean).join('\n')
+ const prompt=[wireSummary(files),files.length-replaced+' new · '+replaced+' to replace',missing.length?'not detected as loaded · '+missing.join(', '):'',...files.map(f=>(exists(f)?'replace · ':'add · ')+f.path)].filter(Boolean).join('\n')
  requireThat(available()&&!offline,'transfer cancelled.')
  if(!await confirmAction(title,prompt))return msg('transfer cancelled.')
- const total=files.reduce((n,f)=>n+f.bytes.length,0)
+ const total=files.reduce((n,f)=>n+f.wire.bytes.length,0)
  let transferred=0,done=0,updated=0
  try{
   // Keep one complete result vector in the 72-byte PRESET_LIST reply.
@@ -2023,14 +2802,14 @@ async function sendPresets(records,stillSelected,onSuccess=()=>{},missingOnly=fa
    const batch=files.slice(start,start+64)
    const state=await presetPage(2)
    requireThat(state.length>=6&&state[4]===0,'op-1 busy. try again later.')
-   const check=await presetIndex()
+   const check=await transferIndex(batch)
    requireThat(batch.every(f=>check(f)===exists(f)),'preset list changed. please try again.')
    requireThat(available()&&!offline,'transfer cancelled.')
    expectOK(await ask(command.abort,empty,1),'initialising transfer')
    progress.hidden=false;progress.value=transferred/total*100
    try{
-    for(const [i,{bytes,begin,name}] of batch.entries()){
-     msg('sending '+(start+i+1)+' / '+files.length+' · '+name+'…')
+    for(const [i,{wire:{bytes,begin,lz4},name}] of batch.entries()){
+     msg('sending '+(start+i+1)+' / '+files.length+' · '+name+(lz4?' · lz4':'')+'…')
      expectOK(await ask(command.begin,begin,1),'opening '+name)
      for(let offset=0;offset<bytes.length;){
       const chunk=bytes.subarray(offset,offset+64)
@@ -2059,11 +2838,11 @@ async function sendPresets(records,stillSelected,onSuccess=()=>{},missingOnly=fa
     requireThat(results,'timeout.')
    }catch(e){throw Error(e.message+' transfer unconfirmed. check the op-1 before retrying.')}
    const confirmed=new Set()
-   presetSnapshot={inventory,lookup:f=>confirmed.has(f.folder+'/'+f.name)||check(f)}
-   const reasons={16:'invalid preset file',17:'unreadable preset',18:'invalid sample',19:'no room for synth presets',20:'no room for samples',22:'settings refused',23:'write failed',24:'unknown preset limit',26:'invalid preset name'}
+   if(batch.some(f=>!f.drum))presetSnapshot={inventory,lookup:f=>confirmed.has(f.folder+'/'+f.name)||check(f)}
+   const reasons={16:'invalid preset file',17:'unreadable preset',18:'invalid sample',19:'no room for synth presets',20:'no room for samples',21:'no room for drum presets',22:'settings refused',23:'write failed',24:'unknown preset limit',26:'invalid preset name'}
    const errors=[]
    results.forEach((code,i)=>{
-    if(code===1||code===2){confirmed.add(batch[i].folder+'/'+batch[i].name);done++;if(code===2)updated++;onSuccess(records[start+i])}
+    if(code===1||code===2){if(!batch[i].drum)confirmed.add(batch[i].folder+'/'+batch[i].name);done++;if(code===2)updated++;onSuccess(records[start+i])}
     else errors.push(batch[i].name+' · '+(reasons[code]||'preset refused ('+code+')'))
    })
    requireThat(!errors.length,errors[0])
@@ -2072,6 +2851,13 @@ async function sendPresets(records,stillSelected,onSuccess=()=>{},missingOnly=fa
  msg((single?files[0].name+(updated?' replaced':' added'):done-updated+' added · '+updated+' replaced')+' on op-1.')
 }
 async function setupPresets(){
+$('addAif').onclick=()=>bridge('pickPresets').catch(e=>msg(e.message,true))
+$('clearAif').onclick=()=>{importsAif.length=0;drawImports()}
+$('sendAif').onclick=()=>run(async()=>{
+ window.stopAudition?.()
+ await sendPresets([...importsAif],()=>true,r=>importsAif.splice(importsAif.indexOf(r),1))
+})
+
  const [json,saved,local,scopes=["",""]]=await bridge('presetBank'),bank=JSON.parse(json),stars=new Set(saved)
  const made=JSON.parse(local).map(soundRow)
  const filter=$('patchFilter'),search=$('patchSearch'),panel=$('patchPanel'),generate=$('generateSound')
@@ -2163,16 +2949,17 @@ async function setupPresets(){
  }
  let visibleSounds=[],missingOnly=false
  function statusForLibrary(){
-  const installed=installedEngines(inventory)
-  if(mock)return r=>demoSet.has(r.id)?'on op-1':installed.has(r.engine)?'missing':'no synth'
+  const installed=installedEngines(inventory),active=activeEngines(inventory)
   const lookup=!offline&&inventory&&presetSnapshot?.inventory===inventory?presetSnapshot.lookup:null
-  return r=>presetStatus(r,installed,lookup)
+  return r=>presetStatus(r,installed,mock?()=>demoSet.has(r.id):lookup,active)
  }
- async function syncSounds(){
-  if(mock)return
-  presetSnapshot=null
-  inventory=await scan()
-  await refreshPresetIndex()
+ const syncSounds=syncPresetDevice
+ $('readyPresets').onclick=()=>{
+  if(locked())return
+  const toggleOff=scopes[1]==='missing'
+  source=0;filter.value='';search.value=''
+  scopes[0]='';scopes[1]=toggleOff?'':'missing'
+  saveScopes();reset()
  }
  $('syncSounds').onclick=()=>run(syncSounds)
  $('pickMissing').onclick=()=>run(async()=>{
@@ -2182,13 +2969,13 @@ async function setupPresets(){
   const matches=visibleSounds.filter(r=>status(r)==='missing')
   picked.clear();missingOnly=true
   for(const r of matches)picked.add(r)
-  msg(matches.length?matches.length+' missing presets selected.':'no missing presets for installed synths in this view.')
+  msg(matches.length?matches.length+' presets ready to install.':'no new presets for loaded synths in this view.')
  })
  const locked=()=>busy||!!sent||!!plugin||!!window.fwLocked
  function checkbox(label,checked,action){
   const box=node('input','');box.type='checkbox';box.checked=checked;box.disabled=locked()
   box.setAttribute('aria-label',label)
-  box.onchange=()=>{if(box.checked)missingOnly=false;action(box.checked);syncSelection()}
+  box.onchange=()=>{action(box.checked);const status=statusForLibrary();missingOnly=picked.size>0&&[...picked].every(r=>status(r)==='missing');syncSelection()}
   return box
  }
  function syncSelection(){
@@ -2209,9 +2996,11 @@ async function setupPresets(){
  $('pickInstalled').onclick=()=>run(async()=>{
   await syncSounds()
   draw()
-  const installed=installedEngines(inventory)
-  const matches=visibleSounds.filter(r=>installed.has(r.engine))
-  if(!matches.length)return msg('no visible presets for installed synths.')
+  const installed=activeEngines(inventory)
+  const status=statusForLibrary()
+  const matches=visibleSounds.filter(r=>installed.has(r.engine)&&status(r)!=='conflict')
+  picked.clear()
+  if(!matches.length)return msg('no visible presets for loaded synths.')
   missingOnly=false
   for(const r of matches)picked.add(r)
   msg(matches.length+' visible presets for installed synths selected.')
@@ -2237,9 +3026,9 @@ async function setupPresets(){
   const b=button('',fn);b.title=title;b.setAttribute('aria-label',title)
   b.append(glyph,node('span',title),node('span','','num'));$(parent).append(b);return b
  }
- const sources=['all presets','favourites','demo op-1','hk workshop','generated'].map((s,i)=>side('patchSources',s,i===1?node('span','★'):icon(['grid','','cpu','stack','settings-3'][i]),()=>{source=i;if(i===2){scopes[1]='';saveScopes()}filter.value='';search.value='';reset()}))
+ const sources=['all presets','favourites','demo op-1','hk workshop','generated','nfp'].map((s,i)=>side('patchSources',s,i===1?node('span','★'):icon(['grid','','cpu','stack','settings-3','rhythm'][i]),()=>{source=i;if(i===2){scopes[1]='';saveScopes()}filter.value='';search.value='';reset()}))
  function updateEngines(){
-  const installed=(inventory?.rows||[]).filter(r=>r[0]==='synth').map(r=>r[1].toLowerCase()).filter(n=>/^[a-z0-9_ -]{1,15}$/.test(n))
+  const installed=[...installedEngines(inventory)].filter(n=>/^[a-z0-9_ -]{1,24}$/.test(n))
   const next=[...new Set([...synthDefaults.keys(),...bank.map(r=>r.engine),...installed,...made.map(r=>r.engine)])].sort()
   if(next.join()===engines.join())return
   engines=next
@@ -2252,7 +3041,7 @@ async function setupPresets(){
   })
   filter.value=engines.includes(selected)?selected:''
  }
- window.refreshSynths=()=>{updateEngines();draw()}
+ window.refreshSynths=()=>{updateEngines();draw();drawImports()}
  function reset(){close();$('patchTable').scrollTop=0;draw()}
  function close(){if(playing)stopAudio();lastPlayed=null;$('patchRows').querySelector('.auditionCursor')?.classList.remove('auditionCursor');current=null;panel.hidden=true;panel.replaceChildren();$('patchRows').querySelector('.current')?.classList.remove('current')}
  function persist(){return bridge({generatedSounds:JSON.stringify(made.map(r=>r.patch))}).catch(()=>msg('could not save the library. export your preset before closing.',true))}
@@ -2273,16 +3062,25 @@ async function setupPresets(){
   const status=statusForLibrary()
   const synced=mock||!!(!offline&&inventory&&presetSnapshot?.inventory===inventory)
   sources[2].hidden=!synced
-  if(!synced&&source===2)source=0
+  if(!synced&&source===2&&!busy)source=0
   sources[2].children[1].textContent=sources[2].title=mock?'demo op-1':'on op-1'
   const all=[...made,...bank]
-  const pools=[all,all.filter(r=>stars.has(r.id)),all.filter(r=>status(r)==='on op-1'),bank,made]
+  const pools=[all,all.filter(r=>stars.has(r.id)),all.filter(r=>status(r)==='on op-1'),bank.filter(r=>!r.origin),made,bank.filter(r=>r.origin==='nfp')]
   const known=mock||!!(inventory&&!offline)
-  const installed=installedEngines(inventory)
+  const installed=installedEngines(inventory),active=activeEngines(inventory)
+  const ready=synced?all.filter(r=>status(r)==='missing'):[]
+  const readyCount=new Map()
+  for(const r of ready)readyCount.set(r.engine,(readyCount.get(r.engine)||0)+1)
+  const shortcut=$('readyPresets')
+  shortcut.hidden=!synced
+  shortcut.disabled=locked()
+  shortcut.textContent=ready.length+' ready to install'
+  shortcut.title='show all new presets for '+readyCount.size+' loaded synths'
+  shortcut.setAttribute('aria-pressed',String(scopes[1]==='missing'))
   es.disabled=!known;ps.disabled=!synced
   es.value=known?scopes[0]:'';ps.value=synced?scopes[1]:''
   const matches=e=>!es.value||installed.has(e)===(es.value==='installed')
-  if(filter.value&&!matches(filter.value))filter.value=''
+  if(filter.value&&(!matches(filter.value)||(ps.value==='missing'&&!active.has(filter.value))))filter.value=''
   for(const option of filter.options)option.hidden=!!option.value&&!matches(option.value)
   const count=engines.filter(e=>installed.has(e)).length
   const byEngine=pools[source].filter(r=>matches(r.engine))
@@ -2291,11 +3089,16 @@ async function setupPresets(){
    Array.from(select.options).forEach((o,i)=>o.textContent=names[i]+(counts?' · '+counts[i]:''))
   }
   labels(es,['all engines','installed','not installed'],known?[engines.length,count,engines.length-count]:null)
-  labels(ps,['all presets','on op-1','missing'],synced?[subset.length,...['on op-1','missing'].map(k=>subset.filter(r=>status(r)===k).length)]:null)
+  labels(ps,['all presets','on op-1','ready to install'],synced?[subset.length,...['on op-1','missing'].map(k=>subset.filter(r=>status(r)===k).length)]:null)
   ps.options[2].disabled=es.value==='absent'
-  $('scopeHint').textContent=!known?'connect op-1 to filter':!synced?'refresh to check presets':ps.value==='missing'?'installed engines only':mock?'demo op-1':''
+  $('scopeHint').textContent=!known?'connect op-1 to filter':!synced?'refresh to check presets':(mock?'demo · ':'')+active.size+' synths loaded'
   const pool=byEngine.filter(r=>!ps.value||status(r)===(ps.value==='present'?'on op-1':'missing'))
-  buttons.forEach((b,i)=>b.hidden=!matches(engines[i]))
+  buttons.forEach((b,i)=>{
+   const e=engines[i],n=readyCount.get(e)||0
+   b.hidden=!matches(e)||(ps.value==='missing'&&!n)
+   b.title=e+(known?' · '+(active.has(e)?'loaded':installed.has(e)?'inactive':'not installed'):'')+(synced?' · '+n+' ready to install':'')
+   b.setAttribute('aria-label',b.title)
+ })
   sources.forEach((b,i)=>{b.classList.toggle('active',source===i);b.lastChild.textContent=pools[i].length})
   buttons.forEach((b,i)=>{b.classList.toggle('active',filter.value===engines[i]);b.lastChild.textContent=pool.filter(r=>r.engine===engines[i]).length})
   generate.hidden=!filter.value
@@ -2308,6 +3111,9 @@ async function setupPresets(){
   if(!rows.includes(lastPlayed))lastPlayed=null
   $('patchCount').textContent=rows.length
   visibleSounds=rows
+  const readyVisible=rows.filter(r=>status(r)==='missing').length
+  $('pickMissing').textContent='select ready'+(synced?' ('+readyVisible+')':'')
+  if(current&&$('presetHealth'))$('presetHealth').textContent=health(current)
   const master=checkbox('select visible presets',false,on=>{for(const r of rows)on?picked.add(r):picked.delete(r)})
   master.id='allSounds'
   const head=$('patchHead');head.replaceChildren(master,node('span',''))
@@ -2319,7 +3125,7 @@ async function setupPresets(){
   stateHeader.title='matched by synth folder and preset name'
   head.append(stateHeader)
   const list=$('patchRows');list.replaceChildren()
-  if(!rows.length)list.append(node('div',filter.value&&!q&&!ps.value?'no presets here yet. click generate to create one.':'no presets found','empty'))
+  if(!rows.length)list.append(node('div',ps.value==='missing'&&!q?'no new presets for loaded synths in this view.':filter.value&&!q&&!ps.value?'no presets here yet. click generate to create one.':'no presets found','empty'))
   for(const r of rows){
    const row=node('div','','row'+(current===r?' current':''))
    const fav=stars.has(r.id),star=button(fav?'★':'☆',async()=>{
@@ -2332,17 +3138,22 @@ async function setupPresets(){
    if(synthDefaults.has(r.engine))cell.append(audioButton(r,true))
    const check=checkbox('select '+r.engine+' / '+r.name,picked.has(r),on=>on?picked.add(r):picked.delete(r))
    check.sound=r
-   const state=status(r),badge=node('span',state,'deviceState'+(state==='on op-1'?' present':''))
-   badge.title=({'on op-1':'same synth folder and preset name','missing':'not found on the op-1','no synth':'synth not installed','conflict':'sampler or ambiguous name · skipped','—':'refresh to check the op-1'})[state]
-   row.append(check,star,cell,node('span',r.engine),node('span',source===2&&mock?'demo':r.generated?'generated':'workshop'),node('span',r.size<1024?r.size+' b':Math.ceil(r.size/1024)+' kb','mono'),badge);list.append(row)
+   const state=status(r),badge=node('span',state==='missing'?'ready':state,'deviceState'+(state==='missing'?' ready':''))
+   badge.title=({'on op-1':'same synth folder and preset name','missing':'synth loaded · ready to install','inactive':'synth disabled or failed to load','no synth':'synth not installed','conflict':'sampler or ambiguous name · skipped','—':'refresh to check the op-1'})[state]
+   row.append(check,star,cell,node('span',r.engine),node('span',source===2&&mock?'demo':r.generated?'generated':r.origin||'workshop'),node('span',r.size<1024?r.size+' b':Math.ceil(r.size/1024)+' kb','mono'),badge);list.append(row)
   }
   syncSelection();markAudio()
+ }
+ function health(r){
+  const status=statusForLibrary()(r)
+  const engine=offline||!inventory?'requires '+r.engine:r.engine+(activeEngines(inventory).has(r.engine)?' loaded':installedEngines(inventory).has(r.engine)?' inactive':' not installed')
+  return engine+({'missing':' · ready to install','on op-1':' · already on op-1','conflict':' · name conflict'}[status]||'')
  }
  function details(){
   const r=current,p=r.patch,labels=profiles.get(r.engine)
   panel.hidden=false;panel.replaceChildren(line(node('span',r.engine+' / synth','mono'),button('×',close)),node('h2',p.name))
-  if(Object.hasOwn(workshopScreens,r.engine)){
-   const image=node('img','');image.src=workshopScreens[r.engine];image.alt=r.engine+' reference screen';image.title=image.alt;panel.append(image)
+  if(r.engine==='shanti'||Object.hasOwn(workshopScreens,r.engine)){
+   const image=node('img','');image.src=r.engine==='shanti'?'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjE2MCIgdmlld0JveD0iMCAwIDMyMCAxNjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF8xNl85NDYwKSI+CjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTYwIiBmaWxsPSJibGFjayIvPgo8Y2lyY2xlIGN4PSIxMjguMSIgY3k9IjQ4IiByPSIxLjUiIGZpbGw9IiMxOURCOEIiLz4KPGNpcmNsZSBjeD0iMTQ0LjEiIGN5PSI0OCIgcj0iMS41IiBmaWxsPSIjMTlEQjhCIi8+CjxjaXJjbGUgY3g9IjE2MC4xIiBjeT0iNDgiIHI9IjEuNSIgZmlsbD0iIzE5REI4QiIvPgo8Y2lyY2xlIGN4PSIxNzYuMSIgY3k9IjQ4IiByPSIxLjUiIGZpbGw9IiMxOURCOEIiLz4KPGNpcmNsZSBjeD0iMTkyLjEiIGN5PSI0OCIgcj0iMS41IiBmaWxsPSIjMTlEQjhCIi8+CjxjaXJjbGUgY3g9IjEyOC4xIiBjeT0iNjQiIHI9IjEuNSIgZmlsbD0iIzE5REI4QiIvPgo8Y2lyY2xlIGN4PSIxNDQuMSIgY3k9IjY0IiByPSIxLjUiIGZpbGw9IiMxOURCOEIiLz4KPGNpcmNsZSBjeD0iMTYwLjEiIGN5PSI2NCIgcj0iMS41IiBmaWxsPSIjMTlEQjhCIi8+CjxjaXJjbGUgY3g9IjE3Ni4xIiBjeT0iNjQiIHI9IjEuNSIgZmlsbD0iIzE5REI4QiIvPgo8Y2lyY2xlIGN4PSIxOTIuMSIgY3k9IjY0IiByPSIxLjUiIGZpbGw9IiMxOURCOEIiLz4KPGNpcmNsZSBjeD0iMTI4LjEiIGN5PSI4MCIgcj0iMS41IiBmaWxsPSIjMTlEQjhCIi8+CjxjaXJjbGUgY3g9IjE0NC4xIiBjeT0iODAiIHI9IjEuNSIgZmlsbD0iIzE5REI4QiIvPgo8Y2lyY2xlIGN4PSIxNjAuMSIgY3k9IjgwIiByPSIxLjUiIGZpbGw9IiMxOURCOEIiLz4KPGNpcmNsZSBjeD0iMTc2LjEiIGN5PSI4MCIgcj0iMS41IiBmaWxsPSIjMTlEQjhCIi8+CjxjaXJjbGUgY3g9IjE5Mi4xIiBjeT0iODAiIHI9IjEuNSIgZmlsbD0iIzE5REI4QiIvPgo8Y2lyY2xlIGN4PSIxMjguMSIgY3k9Ijk2IiByPSIxLjUiIGZpbGw9IiMxOURCOEIiLz4KPGNpcmNsZSBjeD0iMTQ0LjEiIGN5PSI5NiIgcj0iMS41IiBmaWxsPSIjMTlEQjhCIi8+CjxjaXJjbGUgY3g9IjE2MC4xIiBjeT0iOTYiIHI9IjEuNSIgZmlsbD0iIzE5REI4QiIvPgo8Y2lyY2xlIGN4PSIxNzYuMSIgY3k9Ijk2IiByPSIxLjUiIGZpbGw9IiMxOURCOEIiLz4KPGNpcmNsZSBjeD0iMTkyLjEiIGN5PSI5NiIgcj0iMS41IiBmaWxsPSIjMTlEQjhCIi8+CjxjaXJjbGUgY3g9IjEyOC4xIiBjeT0iMTEyIiByPSIxLjUiIGZpbGw9IiMxOURCOEIiLz4KPGNpcmNsZSBjeD0iMTQ0LjEiIGN5PSIxMTIiIHI9IjEuNSIgZmlsbD0iIzE5REI4QiIvPgo8Y2lyY2xlIGN4PSIxNjAuMSIgY3k9IjExMiIgcj0iMS41IiBmaWxsPSIjMTlEQjhCIi8+CjxjaXJjbGUgY3g9IjE3Ni4xIiBjeT0iMTEyIiByPSIxLjUiIGZpbGw9IiMxOURCOEIiLz4KPGNpcmNsZSBjeD0iMTkyLjEiIGN5PSIxMTIiIHI9IjEuNSIgZmlsbD0iIzE5REI4QiIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNOTYuMSAxNy4xQzk2LjcwNzUgMTcuMSA5Ny4yIDE2LjYwNzUgOTcuMiAxNkM5Ny4yIDE1LjM5MjUgOTYuNzA3NSAxNC45IDk2LjEgMTQuOUM5NS40OTI1IDE0LjkgOTUgMTUuMzkyNSA5NSAxNkM5NSAxNi42MDc1IDk1LjQ5MjUgMTcuMSA5Ni4xIDE3LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xMTIuMSAxNy4xQzExMi43MDggMTcuMSAxMTMuMiAxNi42MDc1IDExMy4yIDE2QzExMy4yIDE1LjM5MjUgMTEyLjcwOCAxNC45IDExMi4xIDE0LjlDMTExLjQ5MiAxNC45IDExMSAxNS4zOTI1IDExMSAxNkMxMTEgMTYuNjA3NSAxMTEuNDkyIDE3LjEgMTEyLjEgMTcuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTEyOC4xIDE3LjFDMTI4LjcwOCAxNy4xIDEyOS4yIDE2LjYwNzUgMTI5LjIgMTZDMTI5LjIgMTUuMzkyNSAxMjguNzA4IDE0LjkgMTI4LjEgMTQuOUMxMjcuNDkyIDE0LjkgMTI3IDE1LjM5MjUgMTI3IDE2QzEyNyAxNi42MDc1IDEyNy40OTIgMTcuMSAxMjguMSAxNy4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMTQ0LjEgMTcuMUMxNDQuNzA4IDE3LjEgMTQ1LjIgMTYuNjA3NSAxNDUuMiAxNkMxNDUuMiAxNS4zOTI1IDE0NC43MDggMTQuOSAxNDQuMSAxNC45QzE0My40OTIgMTQuOSAxNDMgMTUuMzkyNSAxNDMgMTZDMTQzIDE2LjYwNzUgMTQzLjQ5MiAxNy4xIDE0NC4xIDE3LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xNjAuMSAxNy4xQzE2MC43MDggMTcuMSAxNjEuMiAxNi42MDc1IDE2MS4yIDE2QzE2MS4yIDE1LjM5MjUgMTYwLjcwOCAxNC45IDE2MC4xIDE0LjlDMTU5LjQ5MiAxNC45IDE1OSAxNS4zOTI1IDE1OSAxNkMxNTkgMTYuNjA3NSAxNTkuNDkyIDE3LjEgMTYwLjEgMTcuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTE3Ni4xIDE3LjFDMTc2LjcwOCAxNy4xIDE3Ny4yIDE2LjYwNzUgMTc3LjIgMTZDMTc3LjIgMTUuMzkyNSAxNzYuNzA4IDE0LjkgMTc2LjEgMTQuOUMxNzUuNDkyIDE0LjkgMTc1IDE1LjM5MjUgMTc1IDE2QzE3NSAxNi42MDc1IDE3NS40OTIgMTcuMSAxNzYuMSAxNy4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMTkyLjEgMTcuMUMxOTIuNzA4IDE3LjEgMTkzLjIgMTYuNjA3NSAxOTMuMiAxNkMxOTMuMiAxNS4zOTI1IDE5Mi43MDggMTQuOSAxOTIuMSAxNC45QzE5MS40OTIgMTQuOSAxOTEgMTUuMzkyNSAxOTEgMTZDMTkxIDE2LjYwNzUgMTkxLjQ5MiAxNy4xIDE5Mi4xIDE3LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0yMDguMSAxNy4xQzIwOC43MDggMTcuMSAyMDkuMiAxNi42MDc1IDIwOS4yIDE2QzIwOS4yIDE1LjM5MjUgMjA4LjcwOCAxNC45IDIwOC4xIDE0LjlDMjA3LjQ5MiAxNC45IDIwNyAxNS4zOTI1IDIwNyAxNkMyMDcgMTYuNjA3NSAyMDcuNDkyIDE3LjEgMjA4LjEgMTcuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTIyNC4xIDE3LjFDMjI0LjcwOCAxNy4xIDIyNS4yIDE2LjYwNzUgMjI1LjIgMTZDMjI1LjIgMTUuMzkyNSAyMjQuNzA4IDE0LjkgMjI0LjEgMTQuOUMyMjMuNDkyIDE0LjkgMjIzIDE1LjM5MjUgMjIzIDE2QzIyMyAxNi42MDc1IDIyMy40OTIgMTcuMSAyMjQuMSAxNy4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNOTYuMSAzMy4xQzk2LjcwNzUgMzMuMSA5Ny4yIDMyLjYwNzUgOTcuMiAzMkM5Ny4yIDMxLjM5MjUgOTYuNzA3NSAzMC45IDk2LjEgMzAuOUM5NS40OTI1IDMwLjkgOTUgMzEuMzkyNSA5NSAzMkM5NSAzMi42MDc1IDk1LjQ5MjUgMzMuMSA5Ni4xIDMzLjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xMTIuMSAzMy4xQzExMi43MDggMzMuMSAxMTMuMiAzMi42MDc1IDExMy4yIDMyQzExMy4yIDMxLjM5MjUgMTEyLjcwOCAzMC45IDExMi4xIDMwLjlDMTExLjQ5MiAzMC45IDExMSAzMS4zOTI1IDExMSAzMkMxMTEgMzIuNjA3NSAxMTEuNDkyIDMzLjEgMTEyLjEgMzMuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTEyOC4xIDMzLjFDMTI4LjcwOCAzMy4xIDEyOS4yIDMyLjYwNzUgMTI5LjIgMzJDMTI5LjIgMzEuMzkyNSAxMjguNzA4IDMwLjkgMTI4LjEgMzAuOUMxMjcuNDkyIDMwLjkgMTI3IDMxLjM5MjUgMTI3IDMyQzEyNyAzMi42MDc1IDEyNy40OTIgMzMuMSAxMjguMSAzMy4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMTQ0LjEgMzMuMUMxNDQuNzA4IDMzLjEgMTQ1LjIgMzIuNjA3NSAxNDUuMiAzMkMxNDUuMiAzMS4zOTI1IDE0NC43MDggMzAuOSAxNDQuMSAzMC45QzE0My40OTIgMzAuOSAxNDMgMzEuMzkyNSAxNDMgMzJDMTQzIDMyLjYwNzUgMTQzLjQ5MiAzMy4xIDE0NC4xIDMzLjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xNjAuMSAzMy4xQzE2MC43MDggMzMuMSAxNjEuMiAzMi42MDc1IDE2MS4yIDMyQzE2MS4yIDMxLjM5MjUgMTYwLjcwOCAzMC45IDE2MC4xIDMwLjlDMTU5LjQ5MiAzMC45IDE1OSAzMS4zOTI1IDE1OSAzMkMxNTkgMzIuNjA3NSAxNTkuNDkyIDMzLjEgMTYwLjEgMzMuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTE3Ni4xIDMzLjFDMTc2LjcwOCAzMy4xIDE3Ny4yIDMyLjYwNzUgMTc3LjIgMzJDMTc3LjIgMzEuMzkyNSAxNzYuNzA4IDMwLjkgMTc2LjEgMzAuOUMxNzUuNDkyIDMwLjkgMTc1IDMxLjM5MjUgMTc1IDMyQzE3NSAzMi42MDc1IDE3NS40OTIgMzMuMSAxNzYuMSAzMy4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMTkyLjEgMzMuMUMxOTIuNzA4IDMzLjEgMTkzLjIgMzIuNjA3NSAxOTMuMiAzMkMxOTMuMiAzMS4zOTI1IDE5Mi43MDggMzAuOSAxOTIuMSAzMC45QzE5MS40OTIgMzAuOSAxOTEgMzEuMzkyNSAxOTEgMzJDMTkxIDMyLjYwNzUgMTkxLjQ5MiAzMy4xIDE5Mi4xIDMzLjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0yMDguMSAzMy4xQzIwOC43MDggMzMuMSAyMDkuMiAzMi42MDc1IDIwOS4yIDMyQzIwOS4yIDMxLjM5MjUgMjA4LjcwOCAzMC45IDIwOC4xIDMwLjlDMjA3LjQ5MiAzMC45IDIwNyAzMS4zOTI1IDIwNyAzMkMyMDcgMzIuNjA3NSAyMDcuNDkyIDMzLjEgMjA4LjEgMzMuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTIyNC4xIDMzLjFDMjI0LjcwOCAzMy4xIDIyNS4yIDMyLjYwNzUgMjI1LjIgMzJDMjI1LjIgMzEuMzkyNSAyMjQuNzA4IDMwLjkgMjI0LjEgMzAuOUMyMjMuNDkyIDMwLjkgMjIzIDMxLjM5MjUgMjIzIDMyQzIyMyAzMi42MDc1IDIyMy40OTIgMzMuMSAyMjQuMSAzMy4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNOTYuMSA0OS4xQzk2LjcwNzUgNDkuMSA5Ny4yIDQ4LjYwNzUgOTcuMiA0OEM5Ny4yIDQ3LjM5MjUgOTYuNzA3NSA0Ni45IDk2LjEgNDYuOUM5NS40OTI1IDQ2LjkgOTUgNDcuMzkyNSA5NSA0OEM5NSA0OC42MDc1IDk1LjQ5MjUgNDkuMSA5Ni4xIDQ5LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xMTIuMSA0OS4xQzExMi43MDggNDkuMSAxMTMuMiA0OC42MDc1IDExMy4yIDQ4QzExMy4yIDQ3LjM5MjUgMTEyLjcwOCA0Ni45IDExMi4xIDQ2LjlDMTExLjQ5MiA0Ni45IDExMSA0Ny4zOTI1IDExMSA0OEMxMTEgNDguNjA3NSAxMTEuNDkyIDQ5LjEgMTEyLjEgNDkuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTIwOC4xIDQ5LjFDMjA4LjcwOCA0OS4xIDIwOS4yIDQ4LjYwNzUgMjA5LjIgNDhDMjA5LjIgNDcuMzkyNSAyMDguNzA4IDQ2LjkgMjA4LjEgNDYuOUMyMDcuNDkyIDQ2LjkgMjA3IDQ3LjM5MjUgMjA3IDQ4QzIwNyA0OC42MDc1IDIwNy40OTIgNDkuMSAyMDguMSA0OS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMjI0LjEgNDkuMUMyMjQuNzA4IDQ5LjEgMjI1LjIgNDguNjA3NSAyMjUuMiA0OEMyMjUuMiA0Ny4zOTI1IDIyNC43MDggNDYuOSAyMjQuMSA0Ni45QzIyMy40OTIgNDYuOSAyMjMgNDcuMzkyNSAyMjMgNDhDMjIzIDQ4LjYwNzUgMjIzLjQ5MiA0OS4xIDIyNC4xIDQ5LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik05Ni4xIDY1LjFDOTYuNzA3NSA2NS4xIDk3LjIgNjQuNjA3NSA5Ny4yIDY0Qzk3LjIgNjMuMzkyNSA5Ni43MDc1IDYyLjkgOTYuMSA2Mi45Qzk1LjQ5MjUgNjIuOSA5NSA2My4zOTI1IDk1IDY0Qzk1IDY0LjYwNzUgOTUuNDkyNSA2NS4xIDk2LjEgNjUuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTExMi4xIDY1LjFDMTEyLjcwOCA2NS4xIDExMy4yIDY0LjYwNzUgMTEzLjIgNjRDMTEzLjIgNjMuMzkyNSAxMTIuNzA4IDYyLjkgMTEyLjEgNjIuOUMxMTEuNDkyIDYyLjkgMTExIDYzLjM5MjUgMTExIDY0QzExMSA2NC42MDc1IDExMS40OTIgNjUuMSAxMTIuMSA2NS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMjA4LjEgNjUuMUMyMDguNzA4IDY1LjEgMjA5LjIgNjQuNjA3NSAyMDkuMiA2NEMyMDkuMiA2My4zOTI1IDIwOC43MDggNjIuOSAyMDguMSA2Mi45QzIwNy40OTIgNjIuOSAyMDcgNjMuMzkyNSAyMDcgNjRDMjA3IDY0LjYwNzUgMjA3LjQ5MiA2NS4xIDIwOC4xIDY1LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0yMjQuMSA2NS4xQzIyNC43MDggNjUuMSAyMjUuMiA2NC42MDc1IDIyNS4yIDY0QzIyNS4yIDYzLjM5MjUgMjI0LjcwOCA2Mi45IDIyNC4xIDYyLjlDMjIzLjQ5MiA2Mi45IDIyMyA2My4zOTI1IDIyMyA2NEMyMjMgNjQuNjA3NSAyMjMuNDkyIDY1LjEgMjI0LjEgNjUuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTk2LjEgODEuMUM5Ni43MDc1IDgxLjEgOTcuMiA4MC42MDc1IDk3LjIgODBDOTcuMiA3OS4zOTI1IDk2LjcwNzUgNzguOSA5Ni4xIDc4LjlDOTUuNDkyNSA3OC45IDk1IDc5LjM5MjUgOTUgODBDOTUgODAuNjA3NSA5NS40OTI1IDgxLjEgOTYuMSA4MS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMTEyLjEgODEuMUMxMTIuNzA4IDgxLjEgMTEzLjIgODAuNjA3NSAxMTMuMiA4MEMxMTMuMiA3OS4zOTI1IDExMi43MDggNzguOSAxMTIuMSA3OC45QzExMS40OTIgNzguOSAxMTEgNzkuMzkyNSAxMTEgODBDMTExIDgwLjYwNzUgMTExLjQ5MiA4MS4xIDExMi4xIDgxLjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0yMDguMSA4MS4xQzIwOC43MDggODEuMSAyMDkuMiA4MC42MDc1IDIwOS4yIDgwQzIwOS4yIDc5LjM5MjUgMjA4LjcwOCA3OC45IDIwOC4xIDc4LjlDMjA3LjQ5MiA3OC45IDIwNyA3OS4zOTI1IDIwNyA4MEMyMDcgODAuNjA3NSAyMDcuNDkyIDgxLjEgMjA4LjEgODEuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTIyNC4xIDgxLjFDMjI0LjcwOCA4MS4xIDIyNS4yIDgwLjYwNzUgMjI1LjIgODBDMjI1LjIgNzkuMzkyNSAyMjQuNzA4IDc4LjkgMjI0LjEgNzguOUMyMjMuNDkyIDc4LjkgMjIzIDc5LjM5MjUgMjIzIDgwQzIyMyA4MC42MDc1IDIyMy40OTIgODEuMSAyMjQuMSA4MS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNOTYuMSA5Ny4xQzk2LjcwNzUgOTcuMSA5Ny4yIDk2LjYwNzUgOTcuMiA5NkM5Ny4yIDk1LjM5MjUgOTYuNzA3NSA5NC45IDk2LjEgOTQuOUM5NS40OTI1IDk0LjkgOTUgOTUuMzkyNSA5NSA5NkM5NSA5Ni42MDc1IDk1LjQ5MjUgOTcuMSA5Ni4xIDk3LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xMTIuMSA5Ny4xQzExMi43MDggOTcuMSAxMTMuMiA5Ni42MDc1IDExMy4yIDk2QzExMy4yIDk1LjM5MjUgMTEyLjcwOCA5NC45IDExMi4xIDk0LjlDMTExLjQ5MiA5NC45IDExMSA5NS4zOTI1IDExMSA5NkMxMTEgOTYuNjA3NSAxMTEuNDkyIDk3LjEgMTEyLjEgOTcuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTIwOC4xIDk3LjFDMjA4LjcwOCA5Ny4xIDIwOS4yIDk2LjYwNzUgMjA5LjIgOTZDMjA5LjIgOTUuMzkyNSAyMDguNzA4IDk0LjkgMjA4LjEgOTQuOUMyMDcuNDkyIDk0LjkgMjA3IDk1LjM5MjUgMjA3IDk2QzIwNyA5Ni42MDc1IDIwNy40OTIgOTcuMSAyMDguMSA5Ny4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMjI0LjEgOTcuMUMyMjQuNzA4IDk3LjEgMjI1LjIgOTYuNjA3NSAyMjUuMiA5NkMyMjUuMiA5NS4zOTI1IDIyNC43MDggOTQuOSAyMjQuMSA5NC45QzIyMy40OTIgOTQuOSAyMjMgOTUuMzkyNSAyMjMgOTZDMjIzIDk2LjYwNzUgMjIzLjQ5MiA5Ny4xIDIyNC4xIDk3LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik05Ni4xIDExMy4xQzk2LjcwNzUgMTEzLjEgOTcuMiAxMTIuNjA4IDk3LjIgMTEyQzk3LjIgMTExLjM5MyA5Ni43MDc1IDExMC45IDk2LjEgMTEwLjlDOTUuNDkyNSAxMTAuOSA5NSAxMTEuMzkzIDk1IDExMkM5NSAxMTIuNjA4IDk1LjQ5MjUgMTEzLjEgOTYuMSAxMTMuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTExMi4xIDExMy4xQzExMi43MDggMTEzLjEgMTEzLjIgMTEyLjYwOCAxMTMuMiAxMTJDMTEzLjIgMTExLjM5MyAxMTIuNzA4IDExMC45IDExMi4xIDExMC45QzExMS40OTIgMTEwLjkgMTExIDExMS4zOTMgMTExIDExMkMxMTEgMTEyLjYwOCAxMTEuNDkyIDExMy4xIDExMi4xIDExMy4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMjA4LjEgMTEzLjFDMjA4LjcwOCAxMTMuMSAyMDkuMiAxMTIuNjA4IDIwOS4yIDExMkMyMDkuMiAxMTEuMzkzIDIwOC43MDggMTEwLjkgMjA4LjEgMTEwLjlDMjA3LjQ5MiAxMTAuOSAyMDcgMTExLjM5MyAyMDcgMTEyQzIwNyAxMTIuNjA4IDIwNy40OTIgMTEzLjEgMjA4LjEgMTEzLjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0yMjQuMSAxMTMuMUMyMjQuNzA4IDExMy4xIDIyNS4yIDExMi42MDggMjI1LjIgMTEyQzIyNS4yIDExMS4zOTMgMjI0LjcwOCAxMTAuOSAyMjQuMSAxMTAuOUMyMjMuNDkyIDExMC45IDIyMyAxMTEuMzkzIDIyMyAxMTJDMjIzIDExMi42MDggMjIzLjQ5MiAxMTMuMSAyMjQuMSAxMTMuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTk2LjEgMTI5LjFDOTYuNzA3NSAxMjkuMSA5Ny4yIDEyOC42MDggOTcuMiAxMjhDOTcuMiAxMjcuMzkzIDk2LjcwNzUgMTI2LjkgOTYuMSAxMjYuOUM5NS40OTI1IDEyNi45IDk1IDEyNy4zOTMgOTUgMTI4Qzk1IDEyOC42MDggOTUuNDkyNSAxMjkuMSA5Ni4xIDEyOS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMTEyLjEgMTI5LjFDMTEyLjcwOCAxMjkuMSAxMTMuMiAxMjguNjA4IDExMy4yIDEyOEMxMTMuMiAxMjcuMzkzIDExMi43MDggMTI2LjkgMTEyLjEgMTI2LjlDMTExLjQ5MiAxMjYuOSAxMTEgMTI3LjM5MyAxMTEgMTI4QzExMSAxMjguNjA4IDExMS40OTIgMTI5LjEgMTEyLjEgMTI5LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xMjguMSAxMjkuMUMxMjguNzA4IDEyOS4xIDEyOS4yIDEyOC42MDggMTI5LjIgMTI4QzEyOS4yIDEyNy4zOTMgMTI4LjcwOCAxMjYuOSAxMjguMSAxMjYuOUMxMjcuNDkyIDEyNi45IDEyNyAxMjcuMzkzIDEyNyAxMjhDMTI3IDEyOC42MDggMTI3LjQ5MiAxMjkuMSAxMjguMSAxMjkuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTE0NC4xIDEyOS4xQzE0NC43MDggMTI5LjEgMTQ1LjIgMTI4LjYwOCAxNDUuMiAxMjhDMTQ1LjIgMTI3LjM5MyAxNDQuNzA4IDEyNi45IDE0NC4xIDEyNi45QzE0My40OTIgMTI2LjkgMTQzIDEyNy4zOTMgMTQzIDEyOEMxNDMgMTI4LjYwOCAxNDMuNDkyIDEyOS4xIDE0NC4xIDEyOS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMTYwLjEgMTI5LjFDMTYwLjcwOCAxMjkuMSAxNjEuMiAxMjguNjA4IDE2MS4yIDEyOEMxNjEuMiAxMjcuMzkzIDE2MC43MDggMTI2LjkgMTYwLjEgMTI2LjlDMTU5LjQ5MiAxMjYuOSAxNTkgMTI3LjM5MyAxNTkgMTI4QzE1OSAxMjguNjA4IDE1OS40OTIgMTI5LjEgMTYwLjEgMTI5LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xNzYuMSAxMjkuMUMxNzYuNzA4IDEyOS4xIDE3Ny4yIDEyOC42MDggMTc3LjIgMTI4QzE3Ny4yIDEyNy4zOTMgMTc2LjcwOCAxMjYuOSAxNzYuMSAxMjYuOUMxNzUuNDkyIDEyNi45IDE3NSAxMjcuMzkzIDE3NSAxMjhDMTc1IDEyOC42MDggMTc1LjQ5MiAxMjkuMSAxNzYuMSAxMjkuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTE5Mi4xIDEyOS4xQzE5Mi43MDggMTI5LjEgMTkzLjIgMTI4LjYwOCAxOTMuMiAxMjhDMTkzLjIgMTI3LjM5MyAxOTIuNzA4IDEyNi45IDE5Mi4xIDEyNi45QzE5MS40OTIgMTI2LjkgMTkxIDEyNy4zOTMgMTkxIDEyOEMxOTEgMTI4LjYwOCAxOTEuNDkyIDEyOS4xIDE5Mi4xIDEyOS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMjA4LjEgMTI5LjFDMjA4LjcwOCAxMjkuMSAyMDkuMiAxMjguNjA4IDIwOS4yIDEyOEMyMDkuMiAxMjcuMzkzIDIwOC43MDggMTI2LjkgMjA4LjEgMTI2LjlDMjA3LjQ5MiAxMjYuOSAyMDcgMTI3LjM5MyAyMDcgMTI4QzIwNyAxMjguNjA4IDIwNy40OTIgMTI5LjEgMjA4LjEgMTI5LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0yMjQuMSAxMjkuMUMyMjQuNzA4IDEyOS4xIDIyNS4yIDEyOC42MDggMjI1LjIgMTI4QzIyNS4yIDEyNy4zOTMgMjI0LjcwOCAxMjYuOSAyMjQuMSAxMjYuOUMyMjMuNDkyIDEyNi45IDIyMyAxMjcuMzkzIDIyMyAxMjhDMjIzIDEyOC42MDggMjIzLjQ5MiAxMjkuMSAyMjQuMSAxMjkuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTk2LjEgMTQ1LjFDOTYuNzA3NSAxNDUuMSA5Ny4yIDE0NC42MDggOTcuMiAxNDRDOTcuMiAxNDMuMzkzIDk2LjcwNzUgMTQyLjkgOTYuMSAxNDIuOUM5NS40OTI1IDE0Mi45IDk1IDE0My4zOTMgOTUgMTQ0Qzk1IDE0NC42MDggOTUuNDkyNSAxNDUuMSA5Ni4xIDE0NS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMTEyLjEgMTQ1LjFDMTEyLjcwOCAxNDUuMSAxMTMuMiAxNDQuNjA4IDExMy4yIDE0NEMxMTMuMiAxNDMuMzkzIDExMi43MDggMTQyLjkgMTEyLjEgMTQyLjlDMTExLjQ5MiAxNDIuOSAxMTEgMTQzLjM5MyAxMTEgMTQ0QzExMSAxNDQuNjA4IDExMS40OTIgMTQ1LjEgMTEyLjEgMTQ1LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xMjguMSAxNDUuMUMxMjguNzA4IDE0NS4xIDEyOS4yIDE0NC42MDggMTI5LjIgMTQ0QzEyOS4yIDE0My4zOTMgMTI4LjcwOCAxNDIuOSAxMjguMSAxNDIuOUMxMjcuNDkyIDE0Mi45IDEyNyAxNDMuMzkzIDEyNyAxNDRDMTI3IDE0NC42MDggMTI3LjQ5MiAxNDUuMSAxMjguMSAxNDUuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTE0NC4xIDE0NS4xQzE0NC43MDggMTQ1LjEgMTQ1LjIgMTQ0LjYwOCAxNDUuMiAxNDRDMTQ1LjIgMTQzLjM5MyAxNDQuNzA4IDE0Mi45IDE0NC4xIDE0Mi45QzE0My40OTIgMTQyLjkgMTQzIDE0My4zOTMgMTQzIDE0NEMxNDMgMTQ0LjYwOCAxNDMuNDkyIDE0NS4xIDE0NC4xIDE0NS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMTYwLjEgMTQ1LjFDMTYwLjcwOCAxNDUuMSAxNjEuMiAxNDQuNjA4IDE2MS4yIDE0NEMxNjEuMiAxNDMuMzkzIDE2MC43MDggMTQyLjkgMTYwLjEgMTQyLjlDMTU5LjQ5MiAxNDIuOSAxNTkgMTQzLjM5MyAxNTkgMTQ0QzE1OSAxNDQuNjA4IDE1OS40OTIgMTQ1LjEgMTYwLjEgMTQ1LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0xNzYuMSAxNDUuMUMxNzYuNzA4IDE0NS4xIDE3Ny4yIDE0NC42MDggMTc3LjIgMTQ0QzE3Ny4yIDE0My4zOTMgMTc2LjcwOCAxNDIuOSAxNzYuMSAxNDIuOUMxNzUuNDkyIDE0Mi45IDE3NSAxNDMuMzkzIDE3NSAxNDRDMTc1IDE0NC42MDggMTc1LjQ5MiAxNDUuMSAxNzYuMSAxNDUuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggb3BhY2l0eT0iMC42NSIgZD0iTTE5Mi4xIDE0NS4xQzE5Mi43MDggMTQ1LjEgMTkzLjIgMTQ0LjYwOCAxOTMuMiAxNDRDMTkzLjIgMTQzLjM5MyAxOTIuNzA4IDE0Mi45IDE5Mi4xIDE0Mi45QzE5MS40OTIgMTQyLjkgMTkxIDE0My4zOTMgMTkxIDE0NEMxOTEgMTQ0LjYwOCAxOTEuNDkyIDE0NS4xIDE5Mi4xIDE0NS4xWiIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBvcGFjaXR5PSIwLjY1IiBkPSJNMjA4LjEgMTQ1LjFDMjA4LjcwOCAxNDUuMSAyMDkuMiAxNDQuNjA4IDIwOS4yIDE0NEMyMDkuMiAxNDMuMzkzIDIwOC43MDggMTQyLjkgMjA4LjEgMTQyLjlDMjA3LjQ5MiAxNDIuOSAyMDcgMTQzLjM5MyAyMDcgMTQ0QzIwNyAxNDQuNjA4IDIwNy40OTIgMTQ1LjEgMjA4LjEgMTQ1LjFaIiBmaWxsPSIjNTQ4NEQxIi8+CjxwYXRoIG9wYWNpdHk9IjAuNjUiIGQ9Ik0yMjQuMSAxNDUuMUMyMjQuNzA4IDE0NS4xIDIyNS4yIDE0NC42MDggMjI1LjIgMTQ0QzIyNS4yIDE0My4zOTMgMjI0LjcwOCAxNDIuOSAyMjQuMSAxNDIuOUMyMjMuNDkyIDE0Mi45IDIyMyAxNDMuMzkzIDIyMyAxNDRDMjIzIDE0NC42MDggMjIzLjQ5MiAxNDUuMSAyMjQuMSAxNDUuMVoiIGZpbGw9IiM1NDg0RDEiLz4KPHBhdGggZD0iTTE2NC4xIDQ0QzE2Ni4zNSA0Ni4yNSAxNjYuMzUgNDkuNzUgMTY0LjEgNTJMMTU2LjEgNjBDMTUzLjg1IDYyLjI1IDE1My44NSA2NS43NSAxNTYuMSA2OEMxNTguMzUgNzAuMjUgMTYxLjg1IDcwLjI1IDE2NC4xIDY4QzE2Ni4zNSA2NS43NSAxNjYuMzUgNjIuMjUgMTY0LjEgNjBMMTU2LjEgNTJDMTUzLjg1IDQ5Ljc1IDE1My44NSA0Ni4yNSAxNTYuMSA0NEMxNTguMzUgNDEuNzUgMTYxLjg1IDQxLjc1IDE2NC4xIDQ0WiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0YxRjJGMCIvPgo8cGF0aCBkPSJNMTMyLjEgNDRMMTQwLjEgNTJMMTQ4LjEgNjBDMTUwLjM1IDYyLjI1IDE1MC4zNSA2NS43NSAxNDguMSA2OEwxNDAuMSA3NkwxMzIuMSA4NEMxMjkuODUgODYuMjUgMTI2LjM1IDg2LjI1IDEyNC4xIDg0QzEyMS44NSA4MS43NSAxMjEuODUgNzguMjUgMTI0LjEgNzZDMTI2LjM1IDczLjc1IDEyOS44NSA3My43NSAxMzIuMSA3NkwxNDAuMSA4NEwxNDguMSA5MkMxNTAuMzUgOTQuMjUgMTUwLjM1IDk3Ljc1IDE0OC4xIDEwMEwxNDAuMSAxMDhMMTMyLjEgMTE2QzEyOS44NSAxMTguMjUgMTI2LjM1IDExOC4yNSAxMjQuMSAxMTZDMTIxLjg1IDExMy43NSAxMjEuODUgMTEwLjI1IDEyNC4xIDEwOEwxMzIuMSAxMDBMMTQwLjEgOTJMMTQ4LjEgODRMMTU2LjEgNzZDMTU4LjM1IDczLjc1IDE2MS44NSA3My43NSAxNjQuMSA3NkwxNzIuMSA4NEwxODAuMSA5MkwxODguMSAxMDBMMTk2LjEgMTA4QzE5OC4zNSAxMTAuMjUgMTk4LjM1IDExMy43NSAxOTYuMSAxMTZDMTkzLjg1IDExOC4yNSAxOTAuMzUgMTE4LjI1IDE4OC4xIDExNkwxODAuMSAxMDhMMTcyLjEgMTAwQzE2OS44NSA5Ny43NSAxNjkuODUgOTQuMjUgMTcyLjEgOTJMMTgwLjEgODRMMTg4LjEgNzZDMTkwLjM1IDczLjc1IDE5My44NSA3My43NSAxOTYuMSA3NkMxOTguMzUgNzguMjUgMTk4LjM1IDgxLjc1IDE5Ni4xIDg0QzE5My44NSA4Ni4yNSAxOTAuMzUgODYuMjUgMTg4LjEgODRMMTgwLjEgNzZMMTcyLjEgNjhDMTY5Ljg1IDY1Ljc1IDE2OS44NSA2Mi4yNSAxNzIuMSA2MEwxODAuMSA1MkwxODguMSA0NEMxOTAuMzUgNDEuNzUgMTkzLjg1IDQxLjc1IDE5Ni4xIDQ0QzE5OC4zNSA0Ni4yNSAxOTguMzUgNDkuNzUgMTk2LjEgNTJMMTg4LjEgNjBMMTgwLjEgNjhMMTcyLjEgNzZMMTY0LjEgODRDMTYxLjg1IDg2LjI1IDE1OC4zNSA4Ni4yNSAxNTYuMSA4NEwxNDguMSA3NkwxNDAuMSA2OEwxMzIuMSA2MEwxMjQuMSA1MkMxMjEuODUgNDkuNzUgMTIxLjg1IDQ2LjI1IDEyNC4xIDQ0QzEyNi4zNSA0MS43NSAxMjkuODUgNDEuNzUgMTMyLjEgNDRaIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjRjFGMkYwIi8+CjxwYXRoIGQ9Ik0xMzIuMSA1MkwxMjQuMSA2MEMxMjEuODUgNjIuMjUgMTIxLjg1IDY1Ljc1IDEyNC4xIDY4QzEyNi4zNSA3MC4yNSAxMjkuODUgNzAuMjUgMTMyLjEgNjhMMTQwLjEgNjBMMTQ4LjEgNTJDMTUwLjM1IDQ5Ljc1IDE1MC4zNSA0Ni4yNSAxNDguMSA0NEMxNDUuODUgNDEuNzUgMTQyLjM1IDQxLjc1IDE0MC4xIDQ0TDEzMi4xIDUyWiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0YxRjJGMCIvPgo8cGF0aCBkPSJNMTY0LjEgOTJDMTY2LjM1IDk0LjI1IDE2Ni4zNSA5Ny43NSAxNjQuMSAxMDBMMTU2LjEgMTA4QzE1My44NSAxMTAuMjUgMTUzLjg1IDExMy43NSAxNTYuMSAxMTZDMTU4LjM1IDExOC4yNSAxNjEuODUgMTE4LjI1IDE2NC4xIDExNkMxNjYuMzUgMTEzLjc1IDE2Ni4zNSAxMTAuMjUgMTY0LjEgMTA4TDE1Ni4xIDEwMEMxNTMuODUgOTcuNzUgMTUzLjg1IDk0LjI1IDE1Ni4xIDkyQzE1OC4zNSA4OS43NSAxNjEuODUgODkuNzUgMTY0LjEgOTJaIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjRjFGMkYwIi8+CjxwYXRoIGQ9Ik0xODAuMSA0NEwxODguMSA1MkwxOTYuMSA2MEMxOTguMzUgNjIuMjUgMTk4LjM1IDY1Ljc1IDE5Ni4xIDY4QzE5My44NSA3MC4yNSAxOTAuMzUgNzAuMjUgMTg4LjEgNjhMMTgwLjEgNjBMMTcyLjEgNTJDMTY5Ljg1IDQ5Ljc1IDE2OS44NSA0Ni4yNSAxNzIuMSA0NEMxNzQuMzUgNDEuNzUgMTc3Ljg1IDQxLjc1IDE4MC4xIDQ0WiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iI0YxRjJGMCIvPgo8cGF0aCBkPSJNMTMyLjEgOTJMMTQwLjEgMTAwTDE0OC4xIDEwOEMxNTAuMzUgMTEwLjI1IDE1MC4zNSAxMTMuNzUgMTQ4LjEgMTE2QzE0NS44NSAxMTguMjUgMTQyLjM1IDExOC4yNSAxNDAuMSAxMTZMMTMyLjEgMTA4TDEyNC4xIDEwMEMxMjEuODUgOTcuNzUgMTIxLjg1IDk0LjI1IDEyNC4xIDkyQzEyNi4zNSA4OS43NSAxMjkuODUgODkuNzUgMTMyLjEgOTJaIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjRjFGMkYwIi8+CjxwYXRoIGQ9Ik0xODAuMSAxMDBMMTcyLjEgMTA4QzE2OS44NSAxMTAuMjUgMTY5Ljg1IDExMy43NSAxNzIuMSAxMTZDMTc0LjM1IDExOC4yNSAxNzcuODUgMTE4LjI1IDE4MC4xIDExNkwxODguMSAxMDhMMTk2LjEgMTAwQzE5OC4zNSA5Ny43NSAxOTguMzUgOTQuMjUgMTk2LjEgOTJDMTkzLjg1IDg5Ljc1IDE5MC4zNSA4OS43NSAxODguMSA5MkwxODAuMSAxMDBaIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjRjFGMkYwIi8+CjxwYXRoIGQ9Ik00My44MDg0IDY4LjMzMDNDNDUuNzM2IDY0LjYxOTcgNDcuOTA0NiA2NS4wODM1IDUwLjMxNDIgNjkuNzIxOEM1MS43NTk5IDY2LjAxMTIgNTMuNjg3NSA2Ni4yNDMxIDU2LjA5NzEgNzAuNDE3NUM1OC4wMjQ3IDY2LjI0MzEgNjAuMTkzMyA2Ni4wMTEyIDYyLjYwMjggNjkuNzIxOEM2NC41MzA1IDY2LjQ3NSA2Ni40NTgxIDY2LjAxMTIgNjguMzg1NyA2OC4zMzAzTTQwLjE5NDEgNjQuMTU1OUg3MkM2OS41OTA1IDcwLjY0OTQgNjQuMjg5NSA3My44OTYyIDU2LjA5NzEgNzMuODk2MkM0OC4zODY1IDczLjg5NjIgNDMuMDg1NSA3MC42NDk0IDQwLjE5NDEgNjQuMTU1OVoiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2U9IiNGMUYyRjAiLz4KPGVsbGlwc2UgY3g9IjQ2LjQwNjIiIGN5PSI1OC45OTM2IiByeD0iMC42OTU3NTUiIHJ5PSIwLjY4MTgxOSIgZmlsbD0iIzU0ODREMSIvPgo8ZWxsaXBzZSBjeD0iNTAuMjgyNCIgY3k9IjU4Ljk5MzYiIHJ4PSIwLjY5NTc1NSIgcnk9IjAuNjgxODE5IiBmaWxsPSIjNTQ4NEQxIi8+CjxlbGxpcHNlIGN4PSI1NC4xNTg5IiBjeT0iNTguOTkzNiIgcng9IjAuNjk1NzU1IiByeT0iMC42ODE4MTkiIGZpbGw9IiM1NDg0RDEiLz4KPGVsbGlwc2UgY3g9IjU4LjAzNTIiIGN5PSI1OC45OTM2IiByeD0iMC42OTU3NTUiIHJ5PSIwLjY4MTgxOSIgZmlsbD0iIzU0ODREMSIvPgo8ZWxsaXBzZSBjeD0iNjEuOTExNiIgY3k9IjU4Ljk5MzYiIHJ4PSIwLjY5NTc1NSIgcnk9IjAuNjgxODE5IiBmaWxsPSIjNTQ4NEQxIi8+CjxlbGxpcHNlIGN4PSI2NS43ODgiIGN5PSI1OC45OTM2IiByeD0iMC42OTU3NTUiIHJ5PSIwLjY4MTgxOSIgZmlsbD0iIzU0ODREMSIvPgo8ZWxsaXBzZSBjeD0iNDguMzQ0NCIgY3k9IjU2LjI2NjIiIHJ4PSIwLjY5NTc1NSIgcnk9IjAuNjgxODE5IiBmaWxsPSIjNTQ4NEQxIi8+CjxlbGxpcHNlIGN4PSI1Mi4yMjA4IiBjeT0iNTYuMjY2MiIgcng9IjAuNjk1NzU1IiByeT0iMC42ODE4MTkiIGZpbGw9IiM1NDg0RDEiLz4KPGVsbGlwc2UgY3g9IjU2LjA5NzEiIGN5PSI1Ni4yNjYyIiByeD0iMC42OTU3NTUiIHJ5PSIwLjY4MTgxOSIgZmlsbD0iIzU0ODREMSIvPgo8ZWxsaXBzZSBjeD0iNTkuOTczMyIgY3k9IjU2LjI2NjIiIHJ4PSIwLjY5NTc1NSIgcnk9IjAuNjgxODE5IiBmaWxsPSIjNTQ4NEQxIi8+CjxlbGxpcHNlIGN4PSI2My44NDk3IiBjeT0iNTYuMjY2MiIgcng9IjAuNjk1NzU1IiByeT0iMC42ODE4MTkiIGZpbGw9IiM1NDg0RDEiLz4KPGVsbGlwc2UgY3g9IjUwLjI4MjQiIGN5PSI1My41Mzg5IiByeD0iMC42OTU3NTUiIHJ5PSIwLjY4MTgxOSIgZmlsbD0iIzU0ODREMSIvPgo8ZWxsaXBzZSBjeD0iNTQuMTU4OSIgY3k9IjUzLjUzODkiIHJ4PSIwLjY5NTc1NSIgcnk9IjAuNjgxODE5IiBmaWxsPSIjNTQ4NEQxIi8+CjxlbGxpcHNlIGN4PSI1OC4wMzUyIiBjeT0iNTMuNTM4OSIgcng9IjAuNjk1NzU1IiByeT0iMC42ODE4MTkiIGZpbGw9IiM1NDg0RDEiLz4KPGVsbGlwc2UgY3g9IjYxLjkxMTYiIGN5PSI1My41Mzg5IiByeD0iMC42OTU3NTUiIHJ5PSIwLjY4MTgxOSIgZmlsbD0iIzU0ODREMSIvPgo8ZWxsaXBzZSBjeD0iNTIuMjIwOCIgY3k9IjUwLjgxMTciIHJ4PSIwLjY5NTc1NSIgcnk9IjAuNjgxODE5IiBmaWxsPSIjNTQ4NEQxIi8+CjxlbGxpcHNlIGN4PSI1Ni4wOTcxIiBjeT0iNTAuODExNyIgcng9IjAuNjk1NzU1IiByeT0iMC42ODE4MTkiIGZpbGw9IiM1NDg0RDEiLz4KPGVsbGlwc2UgY3g9IjU5Ljk3MzMiIGN5PSI1MC44MTE3IiByeD0iMC42OTU3NTUiIHJ5PSIwLjY4MTgxOSIgZmlsbD0iIzU0ODREMSIvPgo8ZWxsaXBzZSBjeD0iNTQuMTU4OSIgY3k9IjQ4LjA4NDUiIHJ4PSIwLjY5NTc1NSIgcnk9IjAuNjgxODE5IiBmaWxsPSIjNTQ4NEQxIi8+CjxlbGxpcHNlIGN4PSI1OC4wMzUyIiBjeT0iNDguMDg0NSIgcng9IjAuNjk1NzU1IiByeT0iMC42ODE4MTkiIGZpbGw9IiM1NDg0RDEiLz4KPGVsbGlwc2UgY3g9IjU2LjA5NzEiIGN5PSI0NS4zNTcyIiByeD0iMC42OTU3NTUiIHJ5PSIwLjY4MTgxOSIgZmlsbD0iIzU0ODREMSIvPgo8cGF0aCBkPSJNMjIuODkyOSAyNS44MDM2TDMxLjE1ODcgMjUuMDc1Mkw0NC42ODcgMjAuMjMwN0M0Ni4zNzgxIDE5Ljc2OTMgNDguMDY5MSAyMCA0OS43NjAyIDIwLjkyMjhMNTkuOTA2NCAyNS43NjczQzYxLjAzMzggMjYuMjI4NiA2MS41OTc0IDI3LjE1MTQgNjEuNTk3NCAyOC41MzU1TDY1LjgyNSAzNS40NTYzQzY2LjM4ODcgMzYuODQwNCA2NS44MjUgMzcuNTMyNSA2NC4xMzQgMzcuNTMyNUM2My4wMDY2IDM3LjUzMjUgNjIuMTYxMSAzNy4wNzExIDYxLjU5NzQgMzYuMTQ4M0w1Ni41MjQzIDMxLjMwMzhMNDkuNzYwMiAyOC41MzU1TDQ3LjIyMzYgMzAuNjExOEw1My45ODc4IDM0LjA3MjFDNTUuNjc4OCAzNS40NTYzIDU1Ljk2MDYgMzYuNjA5NyA1NC44MzMzIDM3LjUzMjVMNDMuODQxNSAzNi44NDA0TDMzLjY5NTMgMzQuNzY0MkwyMiAzNS40NTYzIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlPSIjRjFGMkYwIi8+CjxwYXRoIGQ9Ik00MC40MTU0IDEwMy4yNjlINDMuOTE0MVYxMzIuMTA1SDQ5LjgxMDlWMTMzLjQ3OUg0My45MTQxVjE0NS44NTJINDIuNTUyNFYxMzMuNDc5SDI0LjExNDNWMTMwLjQwNkw0MC40MTU0IDEwMy4yNjlaTTQyLjU1MjQgMTMyLjEwNVYxMDQuNjQySDQxLjE4MjVMMjUuNDc1OSAxMzAuNzlWMTMyLjEwNUg0Mi41NTI0WiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiM2MzhCRkYiLz4KPHBhdGggZD0iTTUzLjQ4MTkgMTAzLjI2OUg3NS41MDc2VjEwNC42MjhINTQuODYxN1YxMjkuMjRDNTUuMTcwMyAxMjguNjQ4IDU1LjUzODIgMTI4LjA2MiA1NS45NzMgMTI3LjUwMkM1Ny43MjI0IDEyNS4yNTMgNjAuNTM0OSAxMjMuNDc1IDY0LjgwMjMgMTIzLjQ3NUM3MC43MTQ3IDEyMy40NzUgNzUuNTA3NiAxMjguMTk3IDc1LjUwNzYgMTM0LjAyMVYxMzQuNjYzQzc1LjUwNzYgMTQwLjg0MyA3MC40MjI2IDE0NS44NTIgNjQuMTQ5OCAxNDUuODUySDU0LjE3MThWMTQ0LjQ5M0g2NC4xNDk4QzY5LjY2MDUgMTQ0LjQ5MyA3NC4xMjc4IDE0MC4wOTIgNzQuMTI3OCAxMzQuNjYzVjEzNC4wMjFDNzQuMTI3OCAxMjguOTQ3IDY5Ljk1MjYgMTI0LjgzNCA2NC44MDIzIDEyNC44MzRDNjAuOTg0NiAxMjQuODM0IDU4LjU2OTIgMTI2LjM5OSA1Ny4wNjgzIDEyOC4zMjlDNTUuNTQ0NCAxMzAuMjg4IDU0Ljk0MjUgMTMyLjY1NiA1NC44NjA4IDEzNC4yMTlMNTMuNDgxOSAxMzQuMTg0VjEwMy4yNjlaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzYzOEJGRiIvPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDFfMTZfOTQ2MCkiPgo8cGF0aCBkPSJNMjU4LjIxOSA4My44NTI3QzI1OC45IDgzLjc4NDYgMjU5LjYzMiA4My42NTI3IDI2MC40MTUgODMuNDU2OUMyNjEuMTk4IDgzLjI2MTEgMjYxLjkyNiA4Mi45OTMgMjYyLjU5OCA4Mi42NTI0QzI2My4yNzEgODIuMzEyIDI2My44MjggODEuODkwNiAyNjQuMjcxIDgxLjM4ODRDMjY0LjcxNCA4MC44ODYyIDI2NC45MzUgODAuMjk0NiAyNjQuOTM1IDc5LjYxMzZDMjY0LjkzNSA3OS4wNjg4IDI2NC44NTQgNzguNjEzNCAyNjQuNjkyIDc4LjI0NzRDMjY0LjUzMSA3Ny44ODEzIDI2NC4zMzEgNzcuNTgzNCAyNjQuMDkyIDc3LjM1MzZDMjYzLjg1NCA3Ny4xMjM3IDI2My42MDcgNzYuOTU3NyAyNjMuMzUyIDc2Ljg1NTZDMjYzLjA5NiA3Ni43NTM1IDI2Mi44NjcgNzYuNzAyNCAyNjIuNjYyIDc2LjcwMjRDMjYyLjM3MyA3Ni43MDI0IDI2Mi4wNjIgNzYuNzQwNyAyNjEuNzMgNzYuODE3M0MyNjEuMzk4IDc2Ljg5MzkgMjYxLjA0MSA3Ny4wNzI2IDI2MC42NTggNzcuMzUzNkMyNjAuMjc1IDc3LjYzNDUgMjU5Ljg2NiA3OC4wNDczIDI1OS40MzIgNzguNTkyMUMyNTguOTk4IDc5LjEzNjkgMjU4LjUzNCA3OS44Nzc1IDI1OC4wNCA4MC44MTM4TDI1My4yNjUgNzguNTkyMUMyNTMuNTU0IDc3Ljk3OTIgMjUzLjk1NCA3Ny4zMTUzIDI1NC40NjUgNzYuNjAwMkMyNTQuOTc2IDc1Ljg4NTIgMjU1LjYwNiA3NS4yMjEyIDI1Ni4zNTUgNzQuNjA4NEMyNTcuMTA0IDczLjk5NTUgMjU3Ljk4OSA3My40ODQ3IDI1OS4wMSA3My4wNzYyQzI2MC4wMzIgNzIuNjY3NiAyNjEuMTk4IDcyLjQ2MzMgMjYyLjUwOSA3Mi40NjMzQzI2My41NDcgNzIuNDYzMyAyNjQuNTU2IDcyLjYxMjIgMjY1LjUzNSA3Mi45MTAyQzI2Ni41MTQgNzMuMjA4MSAyNjcuMzc4IDczLjY1OTIgMjY4LjEyNyA3NC4yNjM2QzI2OC44NzYgNzQuODY4IDI2OS40NzYgNzUuNjEyOCAyNjkuOTI3IDc2LjQ5ODFDMjcwLjM3OSA3Ny4zODM0IDI3MC42MDQgNzguNDEzMyAyNzAuNjA0IDc5LjU4ODFDMjcwLjYwNCA4MC41NzU1IDI3MC4zODcgODEuNDc3OCAyNjkuOTUzIDgyLjI5NUMyNjkuNTE5IDgzLjExMjEgMjY4LjkxIDgzLjg0NDIgMjY4LjEyNyA4NC40OTExQzI2OS4xNjYgODQuNzEyNCAyNzAuMDEzIDg0Ljk4OTEgMjcwLjY2OCA4NS4zMjExQzI3MS4zMjMgODUuNjUzIDI3MS44OTggODUuOTgwOCAyNzIuMzkyIDg2LjMwNDNDMjcyLjgxNyA4Ni41OTM2IDI3My4xOTIgODYuODIzNSAyNzMuNTE1IDg2Ljk5MzdDMjczLjgzOSA4Ny4xNjQgMjc0LjE0NSA4Ny4yNDkxIDI3NC40MzUgODcuMjQ5MUMyNzQuNzU4IDg3LjI0OTEgMjc1LjAyNiA4Ny4wMDIyIDI3NS4yMzkgODYuNTA4NUMyNzUuNDUyIDg2LjAxNDggMjc1LjY3MyA4NS40MDIgMjc1LjkwMyA4NC42Njk5QzI3Ni4xMzMgODMuOTM3OCAyNzYuNDE0IDgzLjEzNzcgMjc2Ljc0NiA4Mi4yNjk0QzI3Ny4wNzggODEuNDAxMiAyNzcuNTIgODAuNjAxIDI3OC4wNzQgNzkuODY5QzI3OC42MjcgNzkuMTM2OSAyNzkuMzI5IDc4LjUyNCAyODAuMTggNzguMDMwM0MyODEuMDMyIDc3LjUzNjYgMjgyLjEwNCA3Ny4yODk3IDI4My4zOTggNzcuMjg5N0MyODQuNTIyIDc3LjI4OTcgMjg1LjUzOSA3Ny40Mzg3IDI4Ni40NSA3Ny43MzY2QzI4Ny4zNjEgNzguMDM0NSAyODguMTY5IDc4LjQzODkgMjg4Ljg3NiA3OC45NDk2QzI4OS41ODIgNzkuNDYwNCAyOTAuMTk1IDgwLjA1NjIgMjkwLjcxNCA4MC43MzcyQzI5MS4yMzQgODEuNDE4MiAyOTEuNjY0IDgyLjEzMzIgMjkyLjAwNCA4Mi44ODIzQzI5Mi4zNDUgODMuNjMxNCAyOTIuNTk2IDg0LjM5NzUgMjkyLjc1NyA4NS4xODA2QzI5Mi45MTkgODUuOTYzNyAyOTMgODYuNzIxMyAyOTMgODcuNDUzNEMyOTMgODkuMDE5NiAyOTIuNzk2IDkwLjQxMTQgMjkyLjM4NyA5MS42Mjg3QzI5MS45NzkgOTIuODQ1OSAyOTEuNDI1IDkzLjg3MTYgMjkwLjcyNyA5NC43MDU5QzI5MC4wMjkgOTUuNTQwMSAyODkuMjI1IDk2LjE3NDIgMjg4LjMxNCA5Ni42MDg0QzI4Ny40MDMgOTcuMDQyNSAyODYuNDU0IDk3LjI1OTUgMjg1LjQ2NyA5Ny4yNTk1QzI4NC42MTUgOTcuMjU5NSAyODMuODI4IDk3LjE1MzEgMjgzLjEwNCA5Ni45NDAzQzI4Mi4zODEgOTYuNzI3NSAyODEuNzIxIDk2LjQzMzggMjgxLjEyNSA5Ni4wNTkzQzI4MC41MyA5NS42ODQ4IDI3OS45OTcgOTUuMjU5MiAyNzkuNTI5IDk0Ljc4MjVDMjc5LjA2MSA5NC4zMDU4IDI3OC42NTcgOTMuNzk1IDI3OC4zMTYgOTMuMjUwM0wyODEuMjI4IDg5LjcyNjJDMjgxLjQ0OSA5MC4wNjY3IDI4MS43MDggOTAuNDMyNyAyODIuMDA2IDkwLjgyNDJDMjgyLjMwNCA5MS4yMTU4IDI4Mi42MTUgOTEuNTczMyAyODIuOTM4IDkxLjg5NjhDMjgzLjI2MiA5Mi4yMjAzIDI4My41ODEgOTIuNDg4NCAyODMuODk2IDkyLjcwMTJDMjg0LjIxMSA5Mi45MTQgMjg0LjUwNSA5My4wMjA1IDI4NC43NzcgOTMuMDIwNUMyODUuMTUyIDkzLjAyMDUgMjg1LjQ5MiA5Mi44NzU3IDI4NS43OTkgOTIuNTg2M0MyODYuMTA1IDkyLjI5NjkgMjg2LjM3MyA5MS44OTY4IDI4Ni42MDMgOTEuMzg2MUMyODYuODMzIDkwLjg3NTMgMjg3LjAxMiA5MC4yNzEgMjg3LjEzOSA4OS41NzNDMjg3LjI2NyA4OC44NzUgMjg3LjMzMSA4OC4xMTc0IDI4Ny4zMzEgODcuMzAwMkMyODcuMzMxIDg2LjQ2NiAyODcuMjM3IDg1LjY5NTYgMjg3LjA1IDg0Ljk4OTFDMjg2Ljg2MyA4NC4yODI2IDI4Ni41OTUgODMuNjc0IDI4Ni4yNDUgODMuMTYzMkMyODUuODk2IDgyLjY1MjUgMjg1LjQ4NCA4Mi4yNTI0IDI4NS4wMDcgODEuOTYzQzI4NC41MyA4MS42NzM2IDI4NC4wMDMgODEuNTI4OCAyODMuNDI0IDgxLjUyODhDMjgyLjk4MSA4MS41Mjg4IDI4Mi42MDcgODEuNjY5MyAyODIuMyA4MS45NTAyQzI4MS45OTQgODIuMjMxMSAyODEuNzM0IDgyLjU5MjkgMjgxLjUyMSA4My4wMzU1QzI4MS4zMDggODMuNDc4MiAyODEuMTMgODMuOTc2MSAyODAuOTg1IDg0LjUyOTRDMjgwLjg0IDg1LjA4MjcgMjgwLjcxNyA4NS42MjMyIDI4MC42MTUgODYuMTUxQzI4MC40NzggODYuODE1IDI4MC4zMjEgODcuNDc0NyAyODAuMTQyIDg4LjEzMDFDMjc5Ljk2MyA4OC43ODU2IDI3OS42OTEgODkuMzY4NyAyNzkuMzI1IDg5Ljg3OTRDMjc4Ljk1OSA5MC4zOTAyIDI3OC40NjUgOTAuODAzIDI3Ny44NDQgOTEuMTE4QzI3Ny4yMjIgOTEuNDMyOSAyNzYuMzkzIDkxLjU5MDQgMjc1LjM1NCA5MS41OTA0QzI3NS4wMzEgOTEuNTkwNCAyNzQuNzUgOTEuNTczMyAyNzQuNTExIDkxLjUzOTNDMjc0LjI3MyA5MS41MDUyIDI3NC4wNTIgOTEuNDU0MiAyNzMuODQ3IDkxLjM4NjFDMjczLjg4MSA5MS42NzU1IDI3My45MTUgOTEuOTczNCAyNzMuOTUgOTIuMjc5OUMyNzMuOTg0IDkyLjU4NjMgMjc0LjAwMSA5Mi44OTI4IDI3NC4wMDEgOTMuMTk5MkMyNzQuMDAxIDk0LjI3MTcgMjczLjc5NiA5NS4zNCAyNzMuMzg4IDk2LjQwNDFDMjcyLjk3OSA5Ny40NjgxIDI3Mi4zNjIgOTguNDIxNSAyNzEuNTM2IDk5LjI2NDJDMjcwLjcxMSAxMDAuMTA3IDI2OS42NzYgMTAwLjc5MiAyNjguNDM0IDEwMS4zMkMyNjcuMTkxIDEwMS44NDggMjY1Ljc0NCAxMDIuMTEyIDI2NC4wOTIgMTAyLjExMkMyNjIuNjYyIDEwMi4xMTIgMjYxLjMzIDEwMS44OTkgMjYwLjA5NiAxMDEuNDczQzI1OC44NjEgMTAxLjA0OCAyNTcuNzI1IDEwMC40ODEgMjU2LjY4NyA5OS43NzQ5QzI1NS42NDggOTkuMDY4NCAyNTQuNzEyIDk4LjI1NTUgMjUzLjg3OCA5Ny4zMzYyQzI1My4wNDMgOTYuNDE2OCAyNTIuMzA3IDk1LjQ1OTIgMjUxLjY2OSA5NC40NjMzQzI1MS4wMyA5My40NjczIDI1MC40OSA5Mi40NjcxIDI1MC4wNDcgOTEuNDYyN0MyNDkuNjA0IDkwLjQ1ODIgMjQ5LjI1NSA4OS41MjE5IDI0OSA4OC42NTM3TDI1My41NzEgODUuODk1NkMyNTQuMjM1IDg3LjY0OTIgMjU0Ljk0NiA4OS4yNTggMjU1LjcwMyA5MC43MjIxQzI1Ni40NjEgOTIuMTg2MiAyNTcuMjc4IDkzLjQ1MDMgMjU4LjE1NSA5NC41MTQzQzI1OS4wMzIgOTUuNTc4NCAyNTkuOTY4IDk2LjQwNDEgMjYwLjk2NCA5Ni45OTE0QzI2MS45NiA5Ny41Nzg4IDI2My4wMTEgOTcuODcyNCAyNjQuMTE4IDk3Ljg3MjRDMjY0LjgzMyA5Ny44NzI0IDI2NS40NTQgOTcuNzIzNSAyNjUuOTgyIDk3LjQyNTVDMjY2LjUxIDk3LjEyNzYgMjY2Ljk0OCA5Ni43MzYgMjY3LjI5NyA5Ni4yNTA4QzI2Ny42NDYgOTUuNzY1NiAyNjcuOTA2IDk1LjIyMDggMjY4LjA3NiA5NC42MTY1QzI2OC4yNDYgOTQuMDEyMSAyNjguMzMxIDkzLjQwMzUgMjY4LjMzMSA5Mi43OTA2QzI2OC4zMzEgOTEuNzUyMSAyNjguMTUzIDkwLjg3NTMgMjY3Ljc5NSA5MC4xNjAzQzI2Ny40MzggODkuNDQ1MyAyNjYuOTc0IDg4Ljg3NDkgMjY2LjQwMyA4OC40NDkzQzI2NS44MzMgODguMDIzNyAyNjUuMTgyIDg3LjcxNzMgMjY0LjQ1IDg3LjUzQzI2My43MTggODcuMzQyNyAyNjIuOTg2IDg3LjI0OTEgMjYyLjI1NCA4Ny4yNDkxQzI2MS43MDkgODcuMjQ5MSAyNjAuNjg3IDg3LjM3NjggMjU5LjE4OSA4Ny42MzIxTDI1OC4yMTkgODMuODUyN1pNMjc1LjU4NCA3My44Njc4QzI3NC4zMDcgNzMuODY3OCAyNzMuMTMyIDczLjcyNzMgMjcyLjA2IDczLjQ0NjRDMjcwLjk4NyA3My4xNjU1IDI2OS45OTYgNzIuNzYxMiAyNjkuMDg1IDcyLjIzMzRDMjY4LjE3NCA3MS43MDU3IDI2Ny4zMjcgNzEuMDY3MyAyNjYuNTQ0IDcwLjMxODJDMjY1Ljc2MSA2OS41NjkxIDI2NS4wMTIgNjguNzI2NCAyNjQuMjk3IDY3Ljc5TDI2Ny43MTkgNjMuOTU5NUMyNjcuODM4IDY0LjE0NjggMjY4LjAyNSA2NC40MTQ5IDI2OC4yOCA2NC43NjM5QzI2OC41MzYgNjUuMTEyOSAyNjguODQyIDY1LjQ5NiAyNjkuMiA2NS45MTMxQzI2OS41NTcgNjYuMzMwMiAyNjkuOTcgNjYuNzYgMjcwLjQzOCA2Ny4yMDI3QzI3MC45MDYgNjcuNjQ1MyAyNzEuNDA5IDY4LjA0NTQgMjcxLjk0NSA2OC40MDI5QzI3Mi40ODEgNjguNzYwNCAyNzMuMDU2IDY5LjA1NDEgMjczLjY2OSA2OS4yODM5QzI3NC4yODEgNjkuNTEzOCAyNzQuOTIgNjkuNjI4NyAyNzUuNTg0IDY5LjYyODdDMjc2LjI0OCA2OS42Mjg3IDI3Ni44ODYgNjkuNTEzOCAyNzcuNDk5IDY5LjI4MzlDMjc4LjExMiA2OS4wNTQxIDI3OC42OTEgNjguNzYwNCAyNzkuMjM2IDY4LjQwMjlDMjc5Ljc4IDY4LjA0NTQgMjgwLjI4MyA2Ny42NDUzIDI4MC43NDIgNjcuMjAyN0MyODEuMjAyIDY2Ljc2IDI4MS42MTUgNjYuMzMwMiAyODEuOTgxIDY1LjkxMzFDMjgyLjM0NyA2NS40OTYgMjgyLjY1OCA2NS4xMTI5IDI4Mi45MTMgNjQuNzYzOUMyODMuMTY4IDY0LjQxNDkgMjgzLjM2NCA2NC4xNDY4IDI4My41IDYzLjk1OTVMMjg2LjkyMiA2Ny43OUMyODYuMjA3IDY4LjcyNjQgMjg1LjQ1OCA2OS41NjkxIDI4NC42NzUgNzAuMzE4MkMyODMuODkyIDcxLjA2NzMgMjgzLjA0MSA3MS43MDU3IDI4Mi4xMjEgNzIuMjMzNEMyODEuMjAyIDcyLjc2MTIgMjgwLjIwNiA3My4xNjU1IDI3OS4xMzMgNzMuNDQ2NEMyNzguMDYxIDczLjcyNzMgMjc2Ljg3OCA3My44Njc4IDI3NS41ODQgNzMuODY3OFpNMjcxLjUyNCA2My4zMjExQzI3MS41MjQgNjIuODYxNCAyNzEuNjMgNjIuNDMxNSAyNzEuODQzIDYyLjAzMTRDMjcyLjA1NiA2MS42MzE0IDI3Mi4zNDEgNjEuMjgyNCAyNzIuNjk4IDYwLjk4NDVDMjczLjA1NiA2MC42ODY1IDI3My40NzcgNjAuNDQ4MiAyNzMuOTYyIDYwLjI2OTRDMjc0LjQ0NyA2MC4wOTA3IDI3NC45NzEgNjAuMDAxMyAyNzUuNTMzIDYwLjAwMTNDMjc2LjA3OCA2MC4wMDEzIDI3Ni41OTcgNjAuMDkwNyAyNzcuMDkxIDYwLjI2OTRDMjc3LjU4NCA2MC40NDgyIDI3OC4wMTQgNjAuNjg2NSAyNzguMzggNjAuOTg0NUMyNzguNzQ2IDYxLjI4MjQgMjc5LjAzNiA2MS42MzE0IDI3OS4yNDggNjIuMDMxNEMyNzkuNDYxIDYyLjQzMTUgMjc5LjU2OCA2Mi44NjE0IDI3OS41NjggNjMuMzIxMUMyNzkuNTY4IDYzLjc2MzcgMjc5LjQ2MSA2NC4xODUxIDI3OS4yNDggNjQuNTg1MUMyNzkuMDM2IDY0Ljk4NTIgMjc4Ljc0NiA2NS4zMzQyIDI3OC4zOCA2NS42MzIyQzI3OC4wMTQgNjUuOTMwMSAyNzcuNTg0IDY2LjE2ODQgMjc3LjA5MSA2Ni4zNDcyQzI3Ni41OTcgNjYuNTI2IDI3Ni4wNzggNjYuNjE1MyAyNzUuNTMzIDY2LjYxNTNDMjc0Ljk3MSA2Ni42MTUzIDI3NC40NDcgNjYuNTI2IDI3My45NjIgNjYuMzQ3MkMyNzMuNDc3IDY2LjE2ODQgMjczLjA1NiA2NS45MzAxIDI3Mi42OTggNjUuNjMyMkMyNzIuMzQxIDY1LjMzNDIgMjcyLjA1NiA2NC45ODUyIDI3MS44NDMgNjQuNTg1MUMyNzEuNjMgNjQuMTg1MSAyNzEuNTI0IDYzLjc2MzcgMjcxLjUyNCA2My4zMjExWiIgZmlsbD0iI0ZGNDIzRiIvPgo8L2c+CjxyZWN0IHg9IjI0NCIgeT0iMjIiIHdpZHRoPSI1NC4wNjU4IiBoZWlnaHQ9IjE4LjAyMTkiIGZpbGw9IiMxOURCOEIiLz4KPGcgYXJpYS1sYWJlbD0iUEVBQ0UiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1My43OSAyNS43NSkgc2NhbGUoMC41MjkyMyAwLjUyOTIzKSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjY1IiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwIDApIiBkPSJNMC4wIDE5Ljg0Vi0wLjBIMy45N0M2LjcxIC0wLjAgOC45NCAyLjIyIDguOTQgNC45NkM4Ljk0IDcuNyA2LjcxIDkuOTIgMy45NyA5LjkySDAuMCIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzLjA0IDApIiBkPSJNOC45MyAxOS44NEgwLjBWLTAuMEg4LjkzTTAuMCA5LjkySDcuOTQiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNi4wNyAwKSIgZD0iTTAuMCAxOS44NCAwLjAgMTkuMzUgNS40NiAtMC4wSDYuNDVMMTEuOTEgMTkuMzVWMTkuODRNMS45OCAxMi45SDkuOTIiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0Mi4wOCAwKSIgZD0iTTkuOTIgMTQuODhDOS45MiAxNy42MiA3LjcgMTkuODQgNC45NiAxOS44NEMyLjIyIDE5Ljg0IDAuMCAxNy42MiAwLjAgMTQuODhWNC45NkMwLjAgMi4yMiAyLjIyIC0wLjAgNC45NiAtMC4wQzcuNyAtMC4wIDkuOTIgMi4yMiA5LjkyIDQuOTYiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1Ni4xMCAwKSIgZD0iTTguOTMgMTkuODRIMC4wVi0wLjBIOC45M00wLjAgOS45Mkg3Ljk0Ii8+PC9nPgo8ZyBhcmlhLWxhYmVsPSJIQVJNT05ZIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNC41NiA4NS4zNSkgc2NhbGUoMC41MTkxNSAwLjUxOTE1KSIgc3Ryb2tlPSIjMTlEQjhCIiBzdHJva2Utd2lkdGg9IjEuNjUiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAgMCkiIGQ9Ik0wLjAgLTAuMFYxOS44NE05LjkyIC0wLjBWMTkuODRNMC4wIDkuOTJIOS45MiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0LjAyIDApIiBkPSJNMC4wIDE5Ljg0IDAuMCAxOS4zNSA1LjQ2IC0wLjBINi40NUwxMS45MSAxOS4zNVYxOS44NE0xLjk4IDEyLjlIOS45MiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMwLjAzIDApIiBkPSJNMC4wIDE5Ljg0Vi0wLjBIMy45N0M2LjcxIC0wLjAgOC45MyAyLjIyIDguOTMgNC45NkM4LjkzIDcuNyA2LjcxIDkuOTIgMy45NyA5LjkySDAuOTlMNy45NCAxOS4zNVYxOS44NCIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQzLjA2IDApIiBkPSJNMC4wIDE5Ljg0Vi0wLjBIMC45OUw1LjQ2IDExLjlINi40NUwxMC45MSAtMC4wSDExLjlWMTkuODQiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OS4wNiAwKSIgZD0iTTAuMCA1LjQ1VjE0LjM5QzAuMCAxNy40IDIuNDQgMTkuODQgNS40NiAxOS44NEM4LjQ3IDE5Ljg0IDEwLjkyIDE3LjQgMTAuOTIgMTQuMzlWMTQuMzlWMTQuMzlWNS40NUMxMC45MiAyLjQ0IDguNDcgLTAuMCA1LjQ2IC0wLjBDMi40NCAtMC4wIDAuMCAyLjQ0IDAuMCA1LjQ1WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0LjA4IDApIiBkPSJNMC4wIDE5Ljg0Vi0wLjBIMC45OUw4LjkzIDE5Ljg0SDkuOTJWLTAuMCIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg4LjEwIDApIiBkPSJNMC4wIC0wLjBWMC45OUw0Ljk2IDEwLjkxTDkuOTIgMC45OVYtMC4wTTQuOTYgMTAuOTFWMTkuODQiLz48L2c+CjxwYXRoIGQ9Ik0yNjkgMTQwTDI2Ny41IDE0Mi45SDI3OUwyNzcuNSAxNDAiIHN0cm9rZS13aWR0aD0iMS4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggZD0iTTI1OC44IDEzMUMyNjYgMTMyLjUgMjc3IDEzMi41IDI4MiAxMzAuNUwyODkuMiAxMjguNUwyODYgMTMzLjVDMjgzIDEzOCAyNzkgMTQwIDI3MyAxNDBDMjY2IDE0MCAyNjEgMTM3IDI1OC44IDEzMVoiIHN0cm9rZS13aWR0aD0iMS4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggZD0iTTI1OC44IDEzMUMyNjYgMTM1IDI3OSAxMzUuNSAyODYgMTMzLjUiIHN0cm9rZS13aWR0aD0iMS4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggZD0iTTI4NS41IDEzMEwyODYgMTI3LjUiIHN0cm9rZS13aWR0aD0iMS4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZT0id2hpdGUiLz4KPHBhdGggZD0iTTI4NSAxMTJDMjg0LjggMTE3IDI4OSAxMTkuNSAyODguNSAxMjNDMjg4LjIgMTI1LjIgMjg3IDEyNi4zIDI4NS4zIDEyNi4zQzI4Mi45IDEyNi4zIDI4MS41IDEyNC42IDI4MS44IDEyMi4yQzI4Mi4xIDExOC44IDI4NC4yIDExNi41IDI4NSAxMTJaIiBmaWxsPSIjRkYwMDAwIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfMTZfOTQ2MCI+CjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMTYwIiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8Y2xpcFBhdGggaWQ9ImNsaXAxXzE2Xzk0NjAiPgo8cmVjdCB3aWR0aD0iNDQiIGhlaWdodD0iNDIuMTEyOSIgZmlsbD0id2hpdGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0OSA2MCkiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K':workshopScreens[r.engine];image.alt=r.engine+' reference screen';image.title=image.alt;panel.append(image)
   }
   if(synthDefaults.has(r.engine))panel.append(audioButton(r,false),node('small',previewHint(r)))
   markAudio()
@@ -2357,13 +3168,19 @@ async function setupPresets(){
   guide.href='https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/#ref-presets-install'
   guide.onclick=e=>{e.preventDefault();tab('guide','ref-presets-install')}
   links.append(guide)
-  if(labels){
+  if(r.engine==='shanti'){
+   const shanti=node('a','shanti ↗')
+   shanti.href='https://nicolasfpauly.github.io/Qennel/knl/#shanti'
+   shanti.onclick=e=>{e.preventDefault();tab('guide','knl-shanti')}
+   links.append(shanti)
+  }else if(labels){
    const manual=node('a','engine manual ↗')
    manual.href='https://hundekraft.github.io/op1-workshop/beta/manual.html#'+r.engine
    links.append(manual)
   }
   panel.append(links)
-  panel.append(node('hr',''),node('small','hk 3.4 β25 / requires '+r.engine))
+  const healthLine=node('small',health(r));healthLine.id='presetHealth'
+  panel.append(node('hr',''),healthLine)
   if(!mock){
    const transfer=button('send to op-1',()=>{
     window.stopAudition?.()

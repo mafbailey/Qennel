@@ -1,7 +1,7 @@
 import json,subprocess,random,array,collections,concurrent.futures,sys,hashlib
 from pathlib import Path
 out=Path(sys.argv[1]) if len(sys.argv)>1 else Path('build/synth')
-bank=json.load(open('presets.json'))
+bank=json.load(open('presets.json'))+json.load(open('shanti.json'))
 html=Path('Qennel.html').read_text()
 js=html[html.index('const synthDefaults='):html.index('function soundRow(')]
 js+='let seed=119;Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);console.log(JSON.stringify([...synthDefaults.keys()].flatMap(e=>Array.from({length:8},(_,i)=>makeSound(e,"gen"+i)))))'

@@ -188,3 +188,144 @@ nav button.active:hover:enabled{text-decoration:none}
 #guideBar button:hover{color:var(--blue)}
 #guideBar svg{fill:none;stroke:currentColor;stroke-width:1.35;width:18px;height:18px}
 #guideFind{margin-left:auto}
+
+#presets #readyPresets{margin-left:auto;color:var(--blue);background:none;padding:0;height:28px;white-space:nowrap}
+#presets #readyPresets:is(:hover,[aria-pressed=true]){text-decoration:underline;text-underline-offset:4px}
+#presets .deviceState.ready{color:var(--blue)}
+
+/* Plugin memory and inventory */
+#memory button{background:none;font-weight:400;padding:0;height:auto}
+.memoryLine,.pool{display:flex;align-items:baseline;gap:12px}
+#memory h2{font-size:32px;line-height:1.22;margin:0}
+#memoryClose{margin-left:auto;font-size:26px;width:28px}
+.memoryLine>span,.memoryHint,.pool span:nth-child(2),#fileGroups small{color:var(--grey)}
+#memoryPools{margin:18px 0 26px;display:grid;gap:12px}
+.pool{display:grid;grid-template-columns:1fr auto 107px;gap:5px;font-variant-numeric:tabular-nums}
+.pool span:nth-child(3),.fileLine span:nth-child(4){text-align:right}
+.poolBar{grid-column:1/-1;background:var(--line);height:5px;border-radius:2px;overflow:hidden}
+.pool:first-child .poolBar{height:14px}
+.poolBar div{height:100%;background:var(--blue)}
+.memoryLine strong{font-size:20px;font-weight:400}
+#fileTotal{margin-left:auto}
+#fileBar{display:flex;gap:2px;margin:10px 0 12px;overflow:hidden;border-radius:4px}
+#fileBar button{min-width:3px;height:25px;border-radius:0}
+#fileBar:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.3}
+#fileGroups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 22px}
+#fileGroups button{display:flex;align-items:center;gap:6px;font-size:14px}
+#fileGroups i{width:9px;height:9px;border-radius:50%}
+#fileGroups small{margin-left:auto;font:13px te,inter,sans-serif}
+#fileGroups button[aria-pressed=true] span,#fileGroups button:hover span{text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
+.memoryHint{font-size:13px;margin:18px 0 12px}
+#memory .fileLine{display:grid;align-items:center;grid-template-columns:minmax(0,2fr) 1fr 1fr 90px 105px 12px;gap:12px;width:100%;height:37px;text-align:left;border-radius:0;border-bottom:1px solid var(--fine)}
+#memory>.memoryRow .fileLine{color:var(--grey);font-size:13px;height:30px;border-color:var(--line)}
+.fileLine span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fileLine svg{width:18px;height:18px;margin-right:12px;vertical-align:middle}
+.fileLine .mono{font-size:13px}
+.fileLine>span:nth-child(n+5){justify-self:end}
+#memory .fileLine:hover:enabled,#memoryClear:hover{color:var(--blue);background:var(--focus)}
+#memory #fileRows{flex:1 1 auto;overflow:auto;min-height:90px;height:25vh;max-height:290px}
+.memoryRow{display:grid;align-items:center;grid-template-columns:28px minmax(0,1fr)}
+.memoryRow:has(input:checked){background:var(--focus)}
+.memoryRow input:disabled{opacity:.25;cursor:default}
+#memoryActions{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:15px}
+#memoryActions>div{flex:1}
+#memoryDetail{font-size:13px;color:var(--grey);margin-top:5px}
+#memory #memoryDisable{background:var(--ink);color:var(--paper);height:35px;padding:0 16px}
+#memory #memoryDisable:hover:enabled{background:var(--blue)}
+#memoryClear:hover{color:var(--blue)}
+#modal #question{max-height:55vh;overflow:auto}
+@media(max-height:770px){
+
+ #memoryPools{margin:10px 0;gap:7px}
+ #fileBar{margin:6px 0}
+ .memoryHint{margin:9px 0 5px}
+ #memoryActions{padding-top:9px}
+}
+#memory button.fileLine>span:first-child{display:flex;align-items:center;min-width:0}
+#memory button.fileLine>span:first-child>span{display:inline-flex;flex:none;align-items:center}
+#rows{-webkit-user-select:none;user-select:none}
+#rows.selecting,#rows.selecting *{cursor:default}
+#rows.selecting .name:hover span:last-child{text-decoration:none}
+/* Shared storage overview */
+#plugins aside{padding-bottom:0}
+#link{position:sticky;bottom:0;z-index:2;background:var(--paper);margin:auto 0 0;padding:12px 14px 17px;flex:none}
+#link small{margin:0 0 4px}
+#link button{display:grid;grid-template-columns:1fr auto;gap:6px;text-align:left;font-size:13px;height:auto;padding:7px 0;margin:0;font-variant-numeric:tabular-nums}
+#link button:hover{background:none;color:var(--blue)}
+#link button i{grid-column:1/-1;height:3px;background:var(--line)}
+#link button i:before{display:block;content:"";width:var(--used,0%);height:100%;background:var(--blue)}
+#link #diskPeek i:before{background:#118d79}
+#storage{padding:28px var(--pad) 24px;font-size:15px}
+#storage .spaceHead{display:flex;align-items:baseline;gap:18px}
+#storage h1{margin:0;font-size:38px}
+#storage h2,.memoryLine strong{font-size:21px;font-weight:400;letter-spacing:-.035em;margin:0}
+#refreshSpace,#spaceFree{margin-left:auto}
+#memoryDevice,#spaceState,#spaceTotal,#spaceHint{font-size:13px;color:var(--grey)}
+#spaceHint{line-height:1.4;margin-top:9px}
+#storage .spaceGrid{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:19px 0 22px}
+#storage .spaceGrid>div,#memory{padding-top:15px;border-top:1px solid var(--line)}
+#storage .spaceRow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--fine);font-variant-numeric:tabular-nums}
+#storage .spaceRow i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:10px}
+#storage #diskBar{display:flex;height:18px;gap:1px;border-radius:3px;overflow:hidden;margin:14px 0 6px}
+#spaceTotal{margin-bottom:8px}
+#spaceState:not(:empty){margin-top:10px}
+#storage #memoryPools{font-size:14px;margin:12px 0 20px;gap:10px}
+#spaceTimes{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;margin-top:4px}
+#memory #fileRows{height:auto;min-height:0;max-height:none;overflow:visible}
+#memoryActions{position:sticky;bottom:-24px;background:var(--paper);padding:14px 0 18px;z-index:2}
+#memory .memoryHint{margin:12px 0 6px}
+#storage #fileGroups{display:flex;gap:12px 26px;flex-wrap:wrap}
+#storage #fileGroups small{margin-left:3px}
+#storage #fileBar button{height:18px}
+#storage .memoryRow:has(input:checked){background:var(--focus)}
+@media(max-width:1030px){
+ #storage .spaceGrid{grid-template-columns:1fr;gap:20px}
+ #storage .pool{grid-template-columns:1fr auto 110px}
+}
+@media(max-width:910px){
+ #link{display:block;padding:10px 2px}
+ #link button{display:block;text-align:center}
+ #link button i{display:block}
+ #link button span:last-of-type{display:block;font-size:11px;margin-bottom:4px}
+}
+
+.storageHint{position:fixed;z-index:10000;pointer-events:none;white-space:pre-line;max-width:calc(100vw - 16px);padding:8px 12px;border-radius:5px;background:var(--ink);color:var(--paper);font:13px/1.45 te,inter,-apple-system,sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums;box-shadow:0 3px 12px #0002}
+.storageHint::first-line{font-weight:600}
+#storage :is(#diskBar>span,#fileBar>button,.poolBar):is(:hover,:focus-visible){outline:2px solid var(--ink);outline-offset:-2px;opacity:1}
+
+/* Storage 2.0 */
+#storage .poolNote{color:var(--grey);font-size:13px;line-height:1.4;max-width:58ch}
+#storage #memory .fileLine{grid-template-columns:minmax(135px,2fr) 1fr 1fr 84px 100px 66px 90px 70px 12px;gap:10px}
+#storage #memory .fileLine>:nth-child(n+4){justify-self:end;white-space:nowrap}
+#storage #memory .fileLine>button{background:none;font:inherit;color:inherit;padding:0;height:auto}
+#storage #memory .fileLine>button:hover{color:var(--blue)}
+#storage .fileLine>span:nth-child(6),#storage .fileLine>span:nth-child(8){color:var(--grey);font-size:13px}
+#storage #memoryEstimate{overflow-wrap:anywhere}
+@media(max-width:995px){
+ #storage #memory .fileLine{grid-template-columns:minmax(125px,2fr) 1fr 78px 94px 55px 82px 56px 10px;gap:6px}
+ #storage #memory .fileLine>:nth-child(2){display:none}
+}
+#storage .ramChange{color:var(--blue);font-size:13px;font-variant-numeric:tabular-nums}
+
+#gesturePanel{margin:30px 0;padding:22px 0;border-block:1px solid var(--line);font-size:15px}
+#gesturePanel :is(small,p){color:var(--grey);font-size:14px;line-height:1.4}
+.gTop,.gOpen{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.gTop h2{font-size:32px;letter-spacing:-.05em;font-weight:400;margin:0}
+#gestureMatch{margin-right:auto}
+.gOpen{margin:20px 0}
+#gestureGrid,.gInfo{display:grid;align-items:center;gap:0 12px}
+#gestureGrid{grid-template-columns:110px repeat(4,minmax(0,1fr))}
+#gestureGrid>span{padding:10px 0}
+#gestureGrid select{width:100%;min-width:0;margin:3px 0}
+.knob:before{display:inline-block;content:'';width:12px;height:12px;border-radius:50%;margin-right:8px;background:#2054be;box-shadow:0 0 0 1px #7775}
+.knob.white:before{background:white}.knob.green:before{background:#088564}.knob.orange:before{background:#ed6029}
+#gesturePanel summary{cursor:pointer;padding:12px 0;border-top:1px solid var(--line)}
+.gInfo{grid-template-columns:145px 88px 1fr}
+.gInfo>*{padding:6px 0}
+#gesturePanel #gestureStatus{color:var(--blue);margin:14px 0 20px}
+#holdTiming{padding:20px 0 4px;border-top:1px solid var(--line)}
+#holdTiming .gTop small{margin-right:auto}
+.holdRow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 14px}
+.holdRow label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;border-block:1px solid var(--fine);padding:10px 0}
+.holdRow input{width:92px;background:var(--focus);color:var(--ink);border:none;border-radius:3px;padding:7px 9px;font:15px plex,monospace}
+#gesturePanel #holdNote{color:var(--blue);overflow-wrap:anywhere}

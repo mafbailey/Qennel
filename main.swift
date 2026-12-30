@@ -137,6 +137,7 @@ final class HeaderDragArea:NSView {
     }
 }
 final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKScriptMessageHandlerWithReply,WKNavigationDelegate {
+    var timingBusy=false
     let presetPlayer=PresetPlayer()
     let lib=Library()
     var armed:(String,Double)?
@@ -168,8 +169,9 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
         let url = finderURLs.removeFirst()
         DispatchQueue.global(qos:.userInitiated).async {
             let payload: String?
-            let limit=url.pathExtension.lowercased()=="opmod" ? 8*1048576 : 1048576
-            if url.isFileURL && ["knl","opmod"].contains(url.pathExtension.lowercased()),
+            let ext=url.pathExtension.lowercased()
+            let limit=ext=="opmod" ? 8*1048576 : ext=="knl" ? 1048576 : 2*1048576
+            if url.isFileURL && ["knl","opmod","aif","aiff","aifc"].contains(ext),
                let data=try? regular(url,limit), data.count<=limit {
                 payload=data.base64EncodedString()
             } else { payload=nil }
@@ -285,6 +287,32 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
         if let req=body as? Obj,req["op"] != nil{
             do{return reply(try dev(req),nil)}catch{return reply(nil,error.localizedDescription)}
         }
+        if !server,body as? String == "saveTiming" {
+            return reply(UserDefaults.standard.array(forKey:"saveTiming30") ?? [],nil)
+        }
+        if !server,let req=body as? Obj,let ms=req["buildTiming"] as? [Int] {
+            guard !timingBusy else {return reply(nil,"build in progress")}
+            timingBusy=true
+            Task { @MainActor in
+                defer { self.timingBusy=false }
+                do {
+                    let files=try await Task.detached(priority:.userInitiated) {
+                        try TimingCompiler.compile(ms)
+                    }.value
+                    UserDefaults.standard.set(ms,forKey:"saveTiming30")
+                    reply(files,nil)
+                } catch { reply(nil,error.localizedDescription) }
+            }
+            return
+        }
+        if !server,body as? String == "gestureMap" {
+            return reply(UserDefaults.standard.array(forKey:"gestureMapV2") ?? [],nil)
+        }
+        if !server,let req=body as? Obj,let map=req["gestureMap"] as? [Int],
+           map.count==20,map.allSatisfy({ (0...13).contains($0) }) {
+            UserDefaults.standard.set(map,forKey:"gestureMapV2")
+            return reply(true,nil)
+        }
         if !server,let req=body as? Obj,let mode=req["oplugView"] as? String,["cards","list"].contains(mode) {
             UserDefaults.standard.set(mode,forKey:"oplugView")
             return reply(true,nil)
@@ -330,6 +358,20 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
                 let result=version
                 DispatchQueue.main.async{reply(result,nil)}
             }.resume()
+            return
+        }
+        if !server, body as? String == "pickPresets" {
+            let panel=NSOpenPanel()
+            panel.title="import op-1 presets"
+            panel.allowsMultipleSelection=true
+            panel.allowedContentTypes=["aif","aiff","aifc"].compactMap { UTType(filenameExtension:$0) }
+            panel.beginSheetModal(for:win){ result in
+                guard result == .OK else { return reply(false,nil) }
+                guard panel.urls.count<=128 else { return reply(nil,"select up to 128 presets.") }
+                self.finderURLs.append(contentsOf:panel.urls)
+                reply(true,nil)
+                self.deliverNextFile()
+            }
             return
         }
         if !server, body as? String == "presetBank" {

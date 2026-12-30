@@ -1,0 +1,35 @@
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const src=fs.readFileSync('Qennel.html','utf8')
+const range=eval('('+src.slice(src.indexOf('function pluginRange('),src.indexOf('function setupPluginSelection('))+')')
+const order=['a','b','c','d','e'],base=new Set(['b','d','hidden'])
+const check=(a,b,mods,expected,toggle=false)=>assert.deepEqual(range(order,base,a,b,mods,toggle),new Set(expected))
+check('a','a',{},['a'])
+check('e','b',{shiftKey:true},['b','c','d','e'])
+check('d','b',{},['b','c','d'])
+check('a','b',{metaKey:true},['a','d','hidden'])
+check('a','b',{metaKey:true,shiftKey:true},['a','b','d','hidden'])
+check('a','b',{altKey:true},['d','hidden'])
+check('b','b',{},['d','hidden'],true)
+check('b','b',{metaKey:true},['d','hidden'])
+check('c','c',{altKey:true},base)
+check('unknown','a',{},base)
+assert.deepEqual([...base],['b','d','hidden'])
+console.log('plugin range selection OK')
+const listeners={},window={addEventListener(){}},document={querySelector:()=>null}
+const $=()=>({addEventListener(k,f){listeners[k]=f}})
+const inventory={},offline=false,busy=false,sent=false,visible=order,selected=new Set(base),render=()=>{}
+let pluginAnchor='b'
+eval(src.slice(src.indexOf('function pluginRange('),src.indexOf("$('clear').onclick"))+';setupPluginSelection()')
+function click(path,checkbox=false,mods={}){
+ const target={closest:selector=>selector==='.row'?{dataset:{path}}:null,matches:()=>checkbox}
+ listeners.click({target,preventDefault(){},stopPropagation(){},...mods})
+}
+click('a')
+click('d')
+assert.deepEqual(selected,base)
+assert.equal(pluginAnchor,'b')
+click('c',true)
+assert.deepEqual(selected,new Set([...base,'c']))
+click('c',false,{altKey:true})
+assert.deepEqual(selected,base)
+console.log('ordinary row clicks preserve checked and hidden plugins')
