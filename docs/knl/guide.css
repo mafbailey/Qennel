@@ -81,10 +81,6 @@ footer{padding:1.2em 0 3em;border-top:1px solid var(--line);margin-top:6em}
  #save-rename .chapter a{white-space:nowrap}
 }
 
-/* Keep the original hardware pixels visible as the animated demo scales up. */
-:is(#jackpot,#carlton) picture img{image-rendering:pixelated}
-@media(prefers-reduced-motion:reduce){:is(#jackpot,#carlton) picture img{image-rendering:auto}}
-
 .sources{display:grid;gap:.75em;margin:1.25em 0}
 .sources strong{font-weight:500;color:var(--ink)}
 .sources p{margin:0;line-height:1.6;text-wrap:pretty}

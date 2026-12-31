@@ -20,19 +20,18 @@ const knls=fs.readFileSync('docs/knl/index.html','utf8')
  .replace(/((?:src|srcset)="[^"?]+)\?v=[a-z0-9._-]+"/gi,'$1"')
 const screens=[...knls.matchAll(/(?:src|srcset)="(screens\/[^"]+\.svg)"/g)].map(m=>m[1])
 assert(screens.includes('screens/shanti.svg') && screens.includes('screens/capture.svg'))
-// The app screenshot and the reduced-motion frame paired with Carlton's GIF are raster.
-const reducedFrame='<source media="(prefers-reduced-motion: reduce)" srcset="screens/carlton.png">'
-assert(knls.includes(reducedFrame+'<img src="carlton.gif"'))
-const still=fs.readFileSync('docs/knl/screens/carlton.png')
-const animation=fs.readFileSync('docs/knl/carlton.gif')
-assert.equal(still.toString('ascii',1,4),'PNG')
-assert.equal(animation.toString('ascii',0,3),'GIF')
-assert.deepEqual([still.readUInt32BE(16),still.readUInt32BE(20)],[320,160])
-assert.deepEqual([animation.readUInt16LE(6),animation.readUInt16LE(8)],[320,160])
+for(const id of ['jackpot','carlton','clipeditor']){
+ const figure=knls.split('<article id="'+id+'">')[1].split('</figure>')[0]
+ const src=figure.match(/<figure><img src="(screens\/[^"]+\.svg)"/)?.[1]
+ assert(src,id+' needs a direct SVG preview')
+ const svg=fs.readFileSync('docs/knl/'+src,'utf8')
+ assert.match(svg,/viewBox="0 0 320 160"/)
+ assert.doesNotMatch(svg,/crispEdges|pixelated/)
+}
 const inspectorImage='src="../plugins.png"'
 assert(knls.split('<section id="qennel">')[1].split('</section>')[0].includes(inspectorImage))
 assert(fs.existsSync('docs/plugins.png'))
-assert.doesNotMatch(knls.replace(inspectorImage,'').replace(reducedFrame,''),/(?:src|href|srcset)="[^"]+\.(?:png|jpe?g|webp)\b/i)
+assert.doesNotMatch(knls.replace(inspectorImage,''),/(?:src|href|srcset)="[^"]+\.(?:png|jpe?g|webp)\b/i)
 for(const file of screens){
  const svg=fs.readFileSync('docs/knl/'+file,'utf8')
  assert.doesNotMatch(svg,/<(?:text|image|foreignObject)\b|font-family|data:image/i,file)
