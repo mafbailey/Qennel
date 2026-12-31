@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>qennel · hundekraft for the original op-1</title>
-<meta name="description" content="Manage plugins, audition presets, browse audio and capture the screen of an original OP-1 running Hundekraft. Download Qennel for Apple Silicon Macs.">
+<meta name="description" content="Manage plugins and presets, play four tape tracks, capture the original OP-1 screen and connect to Codex via local MCP. Qennel for Apple Silicon Macs.">
 <meta property="og:image" content="https://nicolasfpauly.github.io/Qennel/capture.png">
 <link rel="stylesheet" href="field-guide.css">
 <style>
@@ -131,7 +131,7 @@ footer{flex-wrap:wrap;gap:1em}
 <div class="row"><h2><a class="download" href="https://github.com/nicolasfpauly/Qennel/releases/download/v2.5.1/Qennel-2.5.1-macOS-arm64.zip">download for mac<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v16M4 9l8 8 8-8M2 22h20"/></svg></a></h2>
 <p class="meta">v2.5.1 · 8.08 mb <br>apple silicon · macos 13+</p></div>
 <img class="hardware" src="op-1.svg" width="8283" height="3083" alt="original op-1 from the hundekraft field guide">
-<p class="intro">manage plugins and presets, listen to all four tape tracks and browse your op-1 library from your mac.</p>
+<p class="intro">manage plugins and presets, play all four tape tracks and capture the screen of your original op-1. connect qennel to codex via <a href="#developer">local mcp</a>.</p>
 <div class="grid" id="contents"><article><h3><span class="num">1.</span><a href="#screens">plugins, presets and audio</a></h3>
 <a class="line" href="#plugins"><span class="num">1.1</span>plugin library</a>
 <a class="line" href="#presets"><span class="num">1.2</span>synth presets</a>
@@ -143,7 +143,7 @@ footer{flex-wrap:wrap;gap:1em}
 <a class="line" href="#capture"><span class="num">2.1</span>screen capture</a>
 <a class="line" href="#guide"><span class="num">2.2</span>field guide</a>
 <a class="line" href="#keyboard"><span class="num">2.3</span>illustrated guide</a>
-</article><article><h3><span class="num">3.</span><a href="#tools">firmware and developer</a></h3>
+</article><article><h3><span class="num">3.</span><a href="#tools">firmware and mcp</a></h3>
 <a class="line" href="#firmware"><span class="num">3.1</span>firmware library</a>
 <a class="line" href="#developer"><span class="num">3.2</span>local mcp</a>
 </article><article><h3><span class="num">4.</span><a href="#start">getting started</a></h3><a class="line" href="#install"><span class="num">4.1</span>install qennel</a><a class="line" href="#demo"><span class="num">4.2</span>demo mode</a><a class="line" href="#usb"><span class="num">4.3</span>connect your op-1</a><a class="line" href="#sync"><span class="num">4.4</span>send presets</a></article></div><section id="screens"><div class="row"><h2>1. plugins, presets and audio</h2><a class="tools" href="#top">back to top</a></div><div class="gallery">
@@ -168,7 +168,7 @@ footer{flex-wrap:wrap;gap:1em}
 <figure id="keyboard" class=""><figcaption><h3><span class="num">2.3</span><span>illustrated guide</span><button class="enlarge" aria-label="enlarge illustrated guide">enlarge ↗</button></h3><p>follow each gesture on the illustrated op-1. try <a href="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/#tape-4" style="text-decoration:underline;text-underline-offset:.18em">chop and punch</a> to see how one bar maps to sixteen slices.</p></figcaption>
 <button class="shot" aria-label="enlarge illustrated guide" data-title="illustrated guide"><img loading="lazy" width="2560" height="1640" src="keyboard.png" alt="illustrated scale, chord and tuner controls in the field guide"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
 </div></section>
-<section id="tools"><div class="row"><h2>3. firmware and developer</h2><a class="tools" href="#top">back to top</a></div><div class="gallery">
+<section id="tools"><div class="row"><h2>3. firmware and mcp</h2><a class="tools" href="#top">back to top</a></div><div class="gallery">
 <figure id="firmware" class=""><figcaption><h3><span class="num">3.1</span><span>firmware library</span><button class="enlarge" aria-label="enlarge firmware library">enlarge ↗</button></h3><p>choose a builds folder and review the plugin migration plan before flashing. the optional rebuild profile targets hk 3.4 beta 25.</p></figcaption>
 <button class="shot" aria-label="enlarge firmware library" data-title="firmware library"><img loading="lazy" width="2560" height="1640" src="firmware.png" alt="official firmware, patches, build library and migration controls"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></button></figure>
 <figure id="developer" class=""><figcaption><h3><span class="num">3.2</span><span>local mcp</span><button class="enlarge" aria-label="enlarge local mcp">enlarge ↗</button></h3><p>choose connect mcp to link codex locally. try asking “which plugins are loaded on my op-1?” or “capture the current screen”. flashing requires your confirmation in qennel.</p></figcaption>
