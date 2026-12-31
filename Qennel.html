@@ -309,22 +309,7 @@ button.name:hover{box-shadow:none}
 <div class=gOpen>start renaming <select id=gestureOpen aria-label="start renaming"><option value=shift>shift + green</option><option value=plain>green</option></select><small>changing an action swaps its assignment. hold orange to delete stays fixed.</small></div>
 <div id=gestureGrid></div>
 <p id=gestureStatus role=status>one shared map · stored on this mac · installation requires t1 on the op-1</p>
-<section id=holdTiming>
-<div class=gTop><h2>hold to save</h2><small>hk 3.4 β30 · milliseconds from key down</small><button id=holdReset>reset timings</button><button class=black disabled id=holdBuild>build &amp; queue 3</button></div>
-<div class=holdRow>
-<label>cancel on release<input id=holdCancel type=number min=400 max=4900 step=100 value=1000></label>
-<label>save<input id=holdSave type=number min=1500 max=5000 step=100 value=2000></label>
-<label>open rename<input id=holdRename type=number min=1800 max=8000 step=100 value=3000></label>
-</div>
-<small>browser 0.6.6 · fxpresets 0.4.2 · library 0.6.4<br>fx and library show the clock at 300 ms. synth and drum wait for the firmware’s save signal.</small>
-<p id=holdNote role=status></p></section>
-<details open><summary>plugin controls</summary>
-<div class=gInfo><span>gestures.knl</span><small id=g_gestures></small><span>shared rename controls · template 0.4.0</span>
-<span>browser.knl</span><small id=g_browser></small><span>synth and drum presets · hold 1–8 to save</span>
-<span>fxpresets.knl</span><small id=g_fxpresets></small><span>fx, lfo and sequencer presets · hold t3, t4 or seq</span>
-<span>library.knl</span><small id=g_library></small><span>clips and loops · tape list keeps its own shortcuts</span>
-<span>naming.knl</span><small id=g_naming></small><span>legacy · replaced by browser.knl</span></div>
-</details></section><small>qennel 2.5.0 · apple silicon</small></section>
+</section><small>qennel 2.5.1 · apple silicon</small></section>
 <section id=guide hidden>
 <div id=guideBar role=group aria-label="guides">
 <button id=chooseField aria-pressed=true>field guide</button><button id=chooseKnls aria-pressed=false>nfp’s knls</button>
@@ -610,6 +595,9 @@ function storageHover(el,label,amount,total,detail=''){
  el.onmouseenter=el.onmousemove=el.onfocus=show
  el.onmouseleave=el.onblur=el.onmousedown=hideStorageHint
 }
+// HK 3.4 beta 32 KN_ARENA_MAX. The boot reservation varies with installed files.
+const pluginRamLimit=6*1024*1024
+function pluginUsage(bytes){return +(100*bytes/pluginRamLimit).toFixed(1)}
 function drawStorage(locked){
  hideStorageHint()
  const s=offline?null:inventory?.space
@@ -621,10 +609,10 @@ function drawStorage(locked){
   el.style.setProperty('--used',total?100*used/total+'%':'0%')
   el.title=label+' · '+(total?pc+' used':'unavailable')
  }
- peek('ram','memory',arena?.used,arena?.total)
+ peek('ram','memory',arena?.used,arena?pluginRamLimit:0)
  if(arena){
-  $('ramPercent').textContent=memorySize(arena.used)
-  $('ramPeek').title='plugin ram · '+memorySize(arena.used)+' used · '+memorySize(arena.total)+' reserved at boot'
+  $('ramPercent').textContent=pluginUsage(arena.used)+'%'
+  $('ramPeek').title='plugin ram · '+memorySize(arena.used)+' / '+memorySize(pluginRamLimit)+' · '+memorySize(arena.total)+' reserved at boot · '+memorySize(arena.total-arena.used)+' free now'
  }
  peek('disk','storage',s?.ready?s.total-s.free:0,s?.ready?s.total:0)
  $('memoryDevice').textContent=mock?'demo':connected?'op-1 original':'offline'
@@ -704,7 +692,7 @@ async function readInventory() {
   const core = head.match(/^kennel-inventory 1\tcore [\da-f]+ [\da-f]+ ([\da-f]+)/i)?.[1];
   requireThat(core, 'missing firmware information.');
   const pools=memoryPools(head),arena=pools.find(p=>p.name==='arena')
-  const usage=arena?Math.round(100*arena.used/arena.total):null
+  const usage=arena?pluginUsage(arena.used):null
   return {core,usage,pools,lz4:!!(hello[5]&2),space:parseSpace(head),foreign:!!(hello[4]&128),rows: lines.filter(Boolean).map(line => line.split('\t'))};
 }
 let mock=false,offline=false
@@ -1090,7 +1078,7 @@ const cols=['name','category','version','origin','size','status']
 function resetFilters(){origin=-1;category=0;$('search').value='';$('filter').selectedIndex=0}
 function sample(){
  let list=['clipeditor','drumplus','expression','keyvel','qatsi','quadlfo','reel','scale','settings','transfer','washer','wavetable','yokai','taffy','pew','elg','reactor','drumtrim','reverb','snowglobe','sequencer','stepper','vibrato lfo','tapeedit','trigguard','samplerplus','naming','undo','sysmon','file','usb','mixer','shanti','tape','quad','grids','hits']
- return {core:'demo',space:parseSpace('space 1 0 1f000000 9500000 3000000 7000000 4600000 1c00000 0'),usage:68,pools:memoryPools('memory arena 15c000 200000 decl 3300 10000 cold 38000 80000'),off:['keyvel'],rows:list.map((n,i)=>{
+ return {core:'demo',space:parseSpace('space 1 0 1f000000 9500000 3000000 7000000 4600000 1c00000 0'),usage:pluginUsage(0x15c000),pools:memoryPools('memory arena 15c000 200000 decl 3300 10000 cold 38000 80000'),off:['keyvel'],rows:list.map((n,i)=>{
  const built=[8,28,30,31].includes(i),user=[0,2,3,4,5,9,12,17,20,22,24,27,32].includes(i)
  return [[11,12,13,14,15,16,32].includes(i)?'synth':[10,18,19,33].includes(i)?'fx':'feature',n.toLowerCase(),built?'builtin':'knl',built?'':(user?'plugins/':'content/')+n.toLowerCase()+'.knl',built?'':i===32?'0.8.0-beta2':['0.1.5','1.0.0','1.2.0','1.4.0','1.0.0','0.6.2','1.0.2','1.0.0','','1.0.3'][i]||'1.0.0','',built?'':String((i===32?107:[84,56,46,23,300,42,81,29,0,37,38,126][i]||42)*1024),'',i===3?'off':'loaded','','',i===4?'00001234 00005200 l':i===11?'00000500 00003800 e':'']
  })}
@@ -1388,14 +1376,16 @@ function showMemory(){
 
  for(const {name,used,total} of pools){
   const line=node('div','','pool'),meter=node('div','','poolBar'),fill=node('div','')
-  const percent=100*used/total
+  const limit=name==='arena'?pluginRamLimit:total
+  const percent=Math.min(100,100*used/limit)
   fill.style.width=percent+'%';meter.append(fill)
   const label={arena:'plugin ram',decl:'declarations',cold:'cold memory'}[name]
-  line.append(node('span',label),node('span',memorySize(used)+' / '+memorySize(total)+(name==='arena'?' reserved':'')),node('span',memorySize(total-used)+' free'),meter)
-  storageHover(meter,label+' · '+memorySize(used)+' used',used,total,memorySize(total-used)+' free of '+memorySize(total))
+  line.append(node('span',label),node('span',memorySize(used)+' / '+memorySize(limit)),node('span',name==='arena'?pluginUsage(used)+'%':memorySize(total-used)+' free'),meter)
+  storageHover(meter,label+' · '+memorySize(used)+' used',used,limit,memorySize(total-used)+' free of '+memorySize(total)+(name==='arena'?' reserved':''))
   summary.append(line)
  }
- if(pools.some(p=>p.name==='arena'))summary.append(node('div','the plugin pool is sized at boot. free space here is only the unused part of that reservation.','poolNote'))
+ const boot=pools.find(p=>p.name==='arena')
+ if(boot)summary.append(node('div','plugin ram · '+memorySize(boot.total)+' reserved at boot · '+memorySize(boot.total-boot.used)+' free now. the 6 mb limit applies across restarts.','poolNote'))
  if(!mock&&lastRamChange?.core===inv.core&&lastRamChange?.label)summary.append(node('div','last verified change · '+lastRamChange.label,'ramChange'))
  if(!pools.length)summary.append(node('span','memory usage unavailable'))
  $('fileTotal').textContent=files.length+' files · '+memorySize(total)
@@ -1617,7 +1607,7 @@ function render(){
 
  const locked=busy||!!sent||!!window.fwLocked
  if(browserUI)drawStorage(locked)
- window.refreshGestures?.();window.refreshTiming?.()
+ window.refreshGestures?.()
  if(browserUI&&$('sendSound'))$('sendSound').disabled=locked||!!plugin
  $('shot').disabled=locked||mock||!inventory||offline
  captureControls()
@@ -1830,8 +1820,6 @@ function action(type,r,label,targets=[r],fromMemory=false){return run(async()=>{
    if(!await confirmAction(label+' '+targets.length+' plugins?',affected.join('\n')+'\n\n'+warning))return
  }else if(put){
    const lines=batch.map(p=>(inventory.rows.some(x=>x[3]===p.path)?'replace':'install')+' · '+p.path+(p.mod?'   opus '+p.core:'   API '+p.api)+(inventory.off?.includes(p.name)?' (disabled)':''))
-   const timing=batch.find(p=>p.hold)?.hold
-   if(timing)lines.push('','hk 3.4 beta 30 · cancel / save / rename · '+timing+' ms')
    if(wireSummary(uploads))lines.push('',wireSummary(uploads))
    if(kept.length)lines.push('','inactive copies retained',...kept)
    if(paths.length)lines.push('','remove ('+paths.length+')',...paths)
@@ -2170,7 +2158,7 @@ async function rpc(line){
  if(req.id===undefined)return ''
  id=req.id
  const {method,params}=req
- if(method==='initialize')return result({protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params?.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Qennel',version:'2.5.0'}})
+ if(method==='initialize')return result({protocolVersion:['2024-11-05','2025-03-26','2025-06-18','2025-11-25'].includes(params?.protocolVersion)?params.protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'Qennel',version:'2.5.1'}})
  if(method==='ping')return result({})
  const tools=Object.keys(operations).map(name=>({name,description:operations[name],inputSchema:{type:'object',properties:byId.includes(name)?{id:{type:'string',pattern:'^[0-9a-f]{64}$'}}:{},required:byId.includes(name)?['id']:[],additionalProperties:false},annotations:{readOnlyHint:!['prepare_flash','install_plugin','register_firmware_build'].includes(name)}}))
  if(method==='tools/list')return result({tools})
@@ -2290,59 +2278,6 @@ function gestureFile(a){
  v.setUint32(12,crc32(b,12),true)
  return b
 }
-const holdDefaults=[1000,2000,3000],holdNames=['browser','fxpresets','library']
-function validHolds(v){
- return Array.isArray(v)&&v.length===3&&v.every(Number.isInteger)&&v[0]>=400&&v[0]+100<=v[1]&&v[1]>=1500&&v[1]<=5000&&v[1]+300<=v[2]&&v[2]<=8000
-}
-function timingQueue(files,ms,existing){
- requireThat(validHolds(ms)&&Array.isArray(files)&&files.length===3,'incomplete timing build')
- requireThat(existing.length<=125&&!existing.some(p=>p.overlay||holdNames.includes(p.name)||holdNames.some(n=>p.path==='plugins/'+n+'.knl')),'clear conflicting files from the queue first')
- const items=holdNames.map((name,i)=>{
-  const p=describePlugin(name+'.knl',Uint8Array.from(atob(files[i]),c=>c.charCodeAt(0)))
-  requireThat(p.name===name&&p.api===1&&p.path==='plugins/'+name+'.knl','unexpected timing build')
-  return {...p,hold:ms.join(' / ')}
- })
- return [...existing,...items]
-}
-function setupTiming(){
- const fields=['holdCancel','holdSave','holdRename'].map($),go=$('holdBuild'),note=$('holdNote')
- let ready=false,building=false,feedback=''
- const values=()=>fields.map(f=>Number(f.value))
- const set=v=>fields.forEach((f,i)=>f.value=v[i])
- function reason(){
-  if(!validHolds(values()))return 'cancel ≥ 400 ms · save 1500–5000 ms, at least 100 ms later · rename at least 300 ms after save, up to 8000 ms'
-  if(selected.size)return 'clear the plugin selection first'
-  if(!mock&&inventory?.rows.some(r=>r[1]==='naming'&&r[8]==='loaded'))return 'legacy naming loaded · review plugins first'
-  if(plugin?.some(p=>p.overlay||holdNames.includes(p.name))||plugin?.length>125)return 'check the queue before rebuilding · clear conflicting files first'
-  return ''
- }
- function refresh(){
-  const why=reason()
-  for(const f of [...fields,$('holdReset')])f.disabled=!ready||building
-  go.disabled=!ready||building||busy||!!sent||!!window.fwLocked||!!why
-  go.textContent=building?'building…':'build & queue 3'
-  note.textContent=building?'compiling browser, fxpresets and library…':feedback||why||'build all three with the same timings · check the queue before sending'
- }
- window.refreshTiming=refresh
- fields.forEach(f=>f.oninput=()=>{feedback='';refresh()})
- $('holdReset').onclick=()=>{set(holdDefaults);feedback='';refresh()}
- go.onclick=async()=>{
-  refresh();if(go.disabled)return
-  const ms=values(),mode=mock,prior=plugin
-  building=true;feedback='';refresh()
-  try{
-   const files=await bridge({buildTiming:ms})
-   requireThat(mode===mock&&plugin===prior&&!busy&&!sent&&!window.fwLocked&&!reason(),'session changed · queue unchanged')
-   plugin=timingQueue(files,ms,prior||[])
-   tab('plugins');render()
-   msg('3 built · '+ms.join(' / ')+' ms · '+plugin.length+' queued'+(mock?' · demo only':''))
-  }catch(e){feedback='queue unchanged · '+(e.message||e)}
-  finally{building=false;refresh()}
- }
- set(holdDefaults);refresh()
- bridge('saveTiming').then(v=>{if(validHolds(v))set(v)}).catch(()=>{feedback='could not read previous build'}).finally(()=>{ready=true;refresh()})
-}
-
 function setupGestures(){
  let map=gestureDefault.slice(),ready=false
  const names=['off','rename','next','confirm','backspace','clear','cancel','cursor','character','trim left']
@@ -2350,8 +2285,6 @@ function setupGestures(){
  const grid=$('gestureGrid'),status=$('gestureStatus')
  const row=id=>!offline&&inventory?.rows.find(r=>r[1]===id&&r[8]==='loaded')
  function refresh(){
-  const modules=['gestures','browser','fxpresets','library','naming']
-  for(const id of modules)$('g_'+id).textContent=mock?'demo':offline||!inventory?'offline':row(id)?'loaded':inventory.rows.some(r=>r[1]===id)?'inactive':'absent'
   const blocked=!!row('naming')&&!mock
   const same=row('gestures')&&parseInt(row('gestures')[7],16)===readWord(gestureFile(map),12)
   $('gestureMatch').textContent=blocked?'legacy naming loaded · review plugins first':mock?'demo only':same?'matches op-1':row('gestures')?'differs from op-1':'local map'
@@ -2562,7 +2495,7 @@ function setupManager(){
  let tick=0,polling=false
  setInterval(guarded(async()=>{if(polling)return;polling=true;try{await sync(++tick%6===0&&!locked)}finally{polling=false}}),1500)
 }
-if(typeof window.navigator!=='undefined'&&window.webkit){setupManager();if(browserUI&&$('gestureGrid')?.setAttribute){setupGestures();setupTiming()}}
+if(typeof window.navigator!=='undefined'&&window.webkit){setupManager();if(browserUI&&$('gestureGrid')?.setAttribute){setupGestures()}}
 
 // HK 3.4 beta 25. The encoder order follows the corresponding synth SDK sources.
 const profiles=new Map(Object.entries({

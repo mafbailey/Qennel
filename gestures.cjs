@@ -41,3 +41,7 @@ eval(html.split('<script>')[1].split('</script>')[0]+'\n;('+async function(){
  console.log('save, restore and reset OK')
 }.toString()+')()')
 })()
+
+const ui82=require('fs').readFileSync('Qennel.html','utf8')
+assert.doesNotMatch(ui82,/holdTiming|buildTiming|plugin controls|refreshTiming|setupTiming/)
+assert.match(ui82,/id=gestureGrid/)

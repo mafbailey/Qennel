@@ -137,7 +137,6 @@ final class HeaderDragArea:NSView {
     }
 }
 final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKScriptMessageHandlerWithReply,WKNavigationDelegate {
-    var timingBusy=false
     let presetPlayer=PresetPlayer()
     let lib=Library()
     var armed:(String,Double)?
@@ -286,24 +285,6 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
     func send(_ body:Any,reply:@escaping (Any?,String?)->Void){
         if let req=body as? Obj,req["op"] != nil{
             do{return reply(try dev(req),nil)}catch{return reply(nil,error.localizedDescription)}
-        }
-        if !server,body as? String == "saveTiming" {
-            return reply(UserDefaults.standard.array(forKey:"saveTiming30") ?? [],nil)
-        }
-        if !server,let req=body as? Obj,let ms=req["buildTiming"] as? [Int] {
-            guard !timingBusy else {return reply(nil,"build in progress")}
-            timingBusy=true
-            Task { @MainActor in
-                defer { self.timingBusy=false }
-                do {
-                    let files=try await Task.detached(priority:.userInitiated) {
-                        try TimingCompiler.compile(ms)
-                    }.value
-                    UserDefaults.standard.set(ms,forKey:"saveTiming30")
-                    reply(files,nil)
-                } catch { reply(nil,error.localizedDescription) }
-            }
-            return
         }
         if !server,body as? String == "gestureMap" {
             return reply(UserDefaults.standard.array(forKey:"gestureMapV2") ?? [],nil)
