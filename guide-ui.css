@@ -434,3 +434,16 @@ header nav{gap:clamp(13px,calc(5vw - 39px),38px)}
 #audio:has(.dmSplit[data-drag]),#audio:has(.dmSplit[data-drag]) *{-webkit-user-select:none!important;user-select:none!important}
 #audio:has(.dmSplit[data-drag]) *{cursor:col-resize!important}
 #audio:has(.dmSplit2[data-drag]) *{cursor:row-resize!important}
+
+/* The sounding strip follows playback independently of the selection outline. */
+#audio{--wave-surface:#f2f3f4;--wave-lit:#c9dfff;--wave-edge:#1458cf;--playing-strip:#1458cf}
+@media(prefers-color-scheme:dark){
+ #audio{--wave-surface:#010101;--wave-lit:#102b49;--wave-edge:#4d9eff;--playing-strip:#9bceff}
+}
+#audio .dmWave,#audio button.dmClip:not(.compact){background:var(--wave-surface)}
+#audio button.dmClip:not(.compact).on{border-color:var(--wave-edge);box-shadow:inset 0 0 0 1px var(--wave-edge)}
+#audio button.dmClip:not(.compact).sounding{background:var(--wave-lit)}
+#audio button.dmClip.sounding:after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:3px;background:var(--playing-strip);pointer-events:none}
+#audio button.dmClip.compact.sounding{background:#ff6377;--playing-strip:white}
+#audio button.dmClip.compact.sounding.on{background:#2679eb;--playing-strip:white}
+#audio button.dmClip.compact.sounding:after{bottom:4px;left:4px;right:4px}

@@ -14,13 +14,24 @@ class Element{
 }
 const $=id=>byId[id]??=new Element()
 const context={window,btoa,AudioContext:class{async decodeAudioData(){return {duration:1,numberOfChannels:1,sampleRate:44100,getChannelData:()=>new Float32Array(44100)}}},document:{createElement:()=>new Element(),querySelector:()=>null},$,mock:true,inventory:null,matchMedia:()=>({addEventListener(){}}),getComputedStyle:()=>({color:'black'}),setInterval(){},bridge(){throw Error('demo hit native bridge')},confirmAction:async()=>true}
-vm.runInNewContext(fs.readFileSync('media.js','utf8').replace(' window.diskActive=', ' window.splitters=splitters;window.compactClip=compactClip;window.dimensions=dimensions;window.bins=peakCache;window.testContour=contour;window.diskActive='),context)
+vm.runInNewContext(fs.readFileSync('media.js','utf8').replace(' window.diskActive=', ' window.lights=tapeLights;window.ink=audioInk;window.splitters=splitters;window.compactClip=compactClip;window.dimensions=dimensions;window.bins=peakCache;window.testContour=contour;window.diskActive='),context)
 const flatten=e=>[e,...e.children.flatMap(flatten)]
 const find=(name,c)=>flatten($(name)).filter(e=>e.className===c)
 async function test(){
  assert.equal(window.compactClip(43.99),true)
  assert.equal(window.compactClip(44),false)
  assert.equal(window.compactClip(45),false)
+ assert.equal(window.ink(false,true),'#1458cf')
+ assert.equal(window.ink(true,true),'#4d9eff')
+ const active=new Set()
+ const lights=window.lights([[0,10],[4,7],[5,20],[5,15],[10,16]].map(([start,end],i)=>({
+  start,end,lane:i%4,lit:false,button:{classList:{toggle(name,on){assert.equal(name,'sounding');if(on)active.add(i);else active.delete(i)}}}
+ })))
+ lights(5);assert.deepEqual([...active],[0,1,2,3])
+ lights(7);assert.deepEqual([...active],[0,2,3])
+ lights(10);assert.deepEqual([...active],[2,3,4])
+ lights(0);assert.deepEqual([...active],[0])
+ lights(-1,true);assert.equal(active.size,0)
  const edges=window.testContour([0,0,0,0,0,1,0,0,0,0],0,2560,10)
  assert.deepEqual(Array.from(edges),[0,0,0,0,0,0,12/256,244/256,1,1])
  assert.deepEqual(Array.from(window.testContour([.0625,-1],0,512,4)),[.5,.5,null,null])
