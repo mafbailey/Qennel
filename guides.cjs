@@ -20,13 +20,18 @@ const knls=fs.readFileSync('docs/knl/index.html','utf8')
  .replace(/((?:src|srcset)="[^"?]+)\?v=[a-z0-9._-]+"/gi,'$1"')
 const screens=[...knls.matchAll(/(?:src|srcset)="(screens\/[^"]+\.svg)"/g)].map(m=>m[1])
 assert(screens.includes('screens/shanti.svg') && screens.includes('screens/capture.svg'))
-for(const id of ['jackpot','carlton','clipeditor']){
+for(const id of ['jackpot','carlton','clipeditor','expression-drum','ploc','transfer']){
  const figure=knls.split('<article id="'+id+'">')[1].split('</figure>')[0]
  const src=figure.match(/<figure><img src="(screens\/[^"]+\.svg)"/)?.[1]
  assert(src,id+' needs a direct SVG preview')
  const svg=fs.readFileSync('docs/knl/'+src,'utf8')
  assert.match(svg,/viewBox="0 0 320 160"/)
- assert.doesNotMatch(svg,/crispEdges|pixelated/)
+ assert.doesNotMatch(svg,/crispEdges|pixelated|<script/)
+ assert.match(svg,/@media \(prefers-reduced-motion: no-preference\)\s*\{[\s\S]*@keyframes/)
+ for(const [,name] of svg.matchAll(/animation:([a-z0-9]+)/gi)){
+  assert(svg.includes('@keyframes '+name+'{'),name)
+  assert(svg.includes('class="'+name+'"'),name)
+ }
 }
 const inspectorImage='src="../plugins.png"'
 assert(knls.split('<section id="qennel">')[1].split('</section>')[0].includes(inspectorImage))

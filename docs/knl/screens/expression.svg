@@ -1,13 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" fill="none">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+.cursor{animation:cursor 6s steps(1,end) infinite}
+@keyframes cursor{0%,12%,88%,100%{transform:translateX(0)}17%,22%,78%,83%{transform:translateX(21.5px)}27%,40%,69%,73%{transform:translateX(43px)}45%,63%{transform:translateX(64.5px)}}
+.pad6{animation:pad6 6s linear infinite}
+@keyframes pad6{0%,32%,72%,100%{stroke:#59586a;stroke-width:1.25}33%,71%{stroke:#00ed95;stroke-width:2}}
+.pad8{animation:pad8 6s linear infinite}
+@keyframes pad8{0%,50%,62%,100%{stroke:#59586a;stroke-width:1.25}51%,61%{stroke:#00ed95;stroke-width:2}}
+}
+</style>
 <path fill="#000" d="M0 0h320v160H0Z"/>
-<rect x="9.375" y="69.625" width="21.75" height="50.75" rx="2.375" stroke="#59586a" stroke-width="1.25" fill="none"/>
+<rect class="cursor" x="9.375" y="69.625" width="21.75" height="50.75" rx="2.375" stroke="#59586a" stroke-width="1.25" fill="none"/>
 <rect x="13.25" y="74" width="14" height="42" rx="7" stroke="#4d9eff" stroke-width="2" fill="none"/>
 <rect x="23.625" y="49.625" width="14.75" height="14.75" rx="7.375" stroke="#59586a" stroke-width="1.25" fill="none"/>
 <rect x="34.75" y="74" width="14" height="42" rx="7" stroke="#4d9eff" stroke-width="2" fill="none"/>
 <rect x="45.5" y="50" width="14" height="14" rx="7" stroke="#00ed95" stroke-width="2" fill="none"/>
-<rect x="55.875" y="73.625" width="14.75" height="42.75" rx="7.375" stroke="#59586a" stroke-width="1.25" fill="none"/>
+<rect class="pad6" x="55.875" y="73.625" width="14.75" height="42.75" rx="7.375" stroke="#59586a" stroke-width="1.25" fill="none"/>
 <rect x="66.625" y="49.625" width="14.75" height="14.75" rx="7.375" stroke="#59586a" stroke-width="1.25" fill="none"/>
-<rect x="77.375" y="73.625" width="14.75" height="42.75" rx="7.375" stroke="#59586a" stroke-width="1.25" fill="none"/>
+<rect class="pad8" x="77.375" y="73.625" width="14.75" height="42.75" rx="7.375" stroke="#59586a" stroke-width="1.25" fill="none"/>
 <rect x="99.25" y="74" width="14" height="42" rx="7" stroke="#00ed95" stroke-width="2" fill="none"/>
 <rect x="109.625" y="49.625" width="14.75" height="14.75" rx="7.375" stroke="#59586a" stroke-width="1.25" fill="none"/>
 <rect x="120.75" y="74" width="14" height="42" rx="7" stroke="#ececec" stroke-width="2" fill="none"/>
