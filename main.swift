@@ -281,6 +281,10 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
             return reply(nil,nil)
         }
         if !server, message.name=="midi",let req=message.body as? Obj,req["diskMedia"] != nil {
+            if req["diskMedia"] as? String == "drag" {
+                do{try AudioDrag.shared.begin(req,view);reply(true,nil)}catch{reply(nil,error.localizedDescription)}
+                return
+            }
             DiskMedia.shared.handle(req,reply)
             return
         }
@@ -432,8 +436,10 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
     func webView(_ webView:WKWebView,runOpenPanelWith parameters:WKOpenPanelParameters,initiatedByFrame frame:WKFrameInfo,completionHandler:@escaping ([URL]?)->Void){
         let p=NSOpenPanel()
         p.allowsMultipleSelection = parameters.allowsMultipleSelection
-        p.allowedContentTypes=["knl","opmod"].compactMap { UTType(filenameExtension:$0) }
-        p.beginSheetModal(for:win){r in completionHandler(r == .OK ? p.urls:nil)}
+        webView.evaluateJavaScript("!document.getElementById('audio').hidden"){value,_ in
+            p.allowedContentTypes=(value as? Bool == true ? ["wav","aif","aiff"]:["knl","opmod"]).compactMap { UTType(filenameExtension:$0) }
+            p.beginSheetModal(for:self.win){r in completionHandler(r == .OK ? p.urls:nil)}
+        }
     }
     func webView(_ webView:WKWebView,decidePolicyFor action:WKNavigationAction,decisionHandler:@escaping(WKNavigationActionPolicy)->Void){
         if action.navigationType == .linkActivated,let url=action.request.url {
@@ -519,6 +525,7 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
         view.frame=shell.bounds
         view.autoresizingMask=[.width,.height]
         shell.addSubview(view)
+        AudioDrag.shared.watch(view)
         let drag=HeaderDragArea(frame:NSRect(x:0,y:shell.bounds.height-55,width:198,height:55))
         drag.autoresizingMask=[.minYMargin,.maxXMargin]
         shell.addSubview(drag)

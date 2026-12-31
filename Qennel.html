@@ -225,7 +225,7 @@ button.name:hover{box-shadow:none}
 
 @media(max-width:1060px){nav{gap:12px}.brand{width:122px}}
 </style>
-<header><div class=brand><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</div><nav><button class=active data-tab=plugins>plugins</button><button data-tab=presets>presets</button><button data-tab=tape>tape</button><button data-tab=library>library</button><button data-tab=storage>storage</button><button data-tab=firmware>firmware</button><button data-tab=capture>capture</button><button data-tab=developer>developer</button><button data-tab=guide>guide</button></nav>
+<header><div class=brand><svg viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</div><nav><button class=active data-tab=plugins>plugins</button><button data-tab=presets>presets</button><button data-tab=audio>audio</button><button data-tab=storage>storage</button><button data-tab=firmware>firmware</button><button data-tab=capture>capture</button><button data-tab=developer>developer</button><button data-tab=guide>guide</button></nav>
 <div class=connection><button id=demo hidden>demo</button><button id=connect class=plain></button><span id=mode></span><div class=dots><i></i><i></i><i></i><i></i></div></div></header>
 <section id=plugins><aside><button id=oplug title="browse oplug"><span>oplug</span>→</button><small>library</small><div id=categories></div><div><hr><small>origin</small><div id=origins></div></div><div id=link><small id=usb>op-1 / usb midi</small>
 <button id=ramPeek><span>plugin ram</span><span id=ramPercent></span><i></i></button>
@@ -286,8 +286,7 @@ button.name:hover{box-shadow:none}
 </div>
 <div id=capHelp><span id=capHint></span><button id=addCapture>queue capture.knl 0.2.0</button><button id=saveGif class=black hidden>save gif…</button><button id=clearGif hidden>discard gif</button></div></section>
 
-<section id=tape class="page diskPage" hidden></section>
-<section id=library class="page diskPage" hidden></section>
+<section id=audio class="page diskPage" hidden></section>
 <section id=storage class=page hidden>
 <div class=spaceHead><h1>storage</h1><span id=memoryDevice></span><button id=refreshSpace class=black>refresh</button></div>
 <div class=spaceGrid>

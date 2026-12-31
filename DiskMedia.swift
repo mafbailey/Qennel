@@ -102,8 +102,9 @@ final class DiskMedia {
     static let shared=DiskMedia()
     private let work=DispatchQueue(label:"qennel.disk")
     private var key:UInt64?, items=[String:DiskAudio](), tracks=[String](), index:TapeIndex?
+    private var folders=Set<String>()
     private let types=["clips","loops","recordings","files"]
-    private func clear(){key=nil;items.removeAll();tracks=[];index=nil}
+    private func clear(){key=nil;folders.removeAll();items.removeAll();tracks=[];index=nil}
     private func drive()->Volume? {
         let all=Volume.all().filter{$0.id.opusCandidate}
         return all.count==1 ? all.first : nil
@@ -114,7 +115,7 @@ final class DiskMedia {
     }
     func scan(_ root:URL)throws -> Obj {
         clear()
-        var rows=[Obj](),folders=[String](),skipped=0
+        var rows=[Obj](),skipped=0
         func add(_ url:URL,_ group:String)throws -> String {
             try safe(url,root)
             let f=try DiskAudio(url,group),id=UUID().uuidString
@@ -131,15 +132,20 @@ final class DiskMedia {
             try safe(dir,root)
             guard let list=fm.enumerator(at:dir,includingPropertiesForKeys:[.isSymbolicLinkKey],options:group=="files" ? [.skipsHiddenFiles]:[.skipsHiddenFiles,.skipsSubdirectoryDescendants]) else{continue}
             guard (try? dir.resourceValues(forKeys:[.isDirectoryKey]).isDirectory)==true else{continue}
-            folders.append(group)
+            folders.insert(group)
             for case let u as URL in list {
                 if rows.count>=4096 {break}
                 if (try? u.resourceValues(forKeys:[.isSymbolicLinkKey]).isSymbolicLink) != false {list.skipDescendants();continue}
+                if group=="files",u.hasDirectoryPath {
+                    try safe(u,root)
+                    folders.insert(String(u.standardizedFileURL.path.dropFirst(root.path.count+9)))
+                    continue
+                }
                 if !(group=="loops" ? ["loop"]:["wav","aif","aiff","aifc"]).contains(u.pathExtension.lowercased()){continue}
                 do {_ = try add(u.standardizedFileURL,group)}catch{skipped+=1}
             }
         }
-        return ["rows":rows,"folders":folders,"skipped":skipped,"indexed":index != nil,"clips":index?.clips ?? [],"markers":index?.markers ?? []]
+        return ["rows":rows,"folders":folders.sorted(),"skipped":skipped,"indexed":index != nil,"clips":index?.clips ?? [],"markers":index?.markers ?? []]
     }
     private func archive(_ root:URL,_ files:[URL],_ title:String)throws -> URL {
         let dir=fm.homeDirectoryForCurrentUser.appendingPathComponent("Music/Qennel/"+title+" "+ISO8601DateFormatter().string(from:Date()).replacingOccurrences(of:":",with:"-")+" "+UUID().uuidString.prefix(5))
@@ -175,22 +181,19 @@ final class DiskMedia {
             let dir=try archive(root,files,"tape")
             reveal(dir);return true
         }
-        if action=="import" {
-            let source:URL?=DispatchQueue.main.sync {
-                let panel=NSOpenPanel();panel.allowedContentTypes=[.wav,.aiff];panel.prompt="add to library/files"
-                return panel.runModal() == .OK ? panel.url:nil
+        if action=="drop" || action=="folder" {
+            guard let folder=req["folder"] as? String,folders.contains(folder),folder != "loops" else{throw Problem("choose a library folder")}
+            let dir=root.appendingPathComponent("library/"+folder,isDirectory:true)
+            try safe(dir,root)
+            let name=req["name"] as? String ?? ""
+            if action=="folder" {
+                try ensure((folder=="files" || folder.hasPrefix("files/")) && Self.valid(name) && folder.split(separator:"/").count<=23 && folder.utf8.count+name.utf8.count<99,"invalid folder name or depth")
+                try current()
+                try fm.createDirectory(at:dir.appendingPathComponent(name),withIntermediateDirectories:false)
+                return true
             }
-            guard let u=source else{return false}
-            let f=try DiskAudio(u,"files")
-            try ensure(f.frames<=Int(f.rate)*90 && ["wav","aif","aiff"].contains(u.pathExtension.lowercased()),"choose wav or aiff up to 90 seconds")
-            let to=root.appendingPathComponent("library/files/"+u.lastPathComponent)
-            try safe(to,root)
-            try ensure(Self.valid(u.deletingPathExtension().lastPathComponent),"use 1–14 letters, digits, spaces, dots, underscores or hyphens")
-            let bytes=try Data(contentsOf:u)
-            try current()
-            try bytes.write(to:to,options:.withoutOverwriting)
-            let verify=try Data(contentsOf:to)
-            try ensure(verify==bytes,"import verification failed")
+            guard let b64=req["bytes"] as? String,b64.count<=90_000_000,let bytes=Data(base64Encoded:b64) else{throw Problem("audio file too large")}
+            try receive(bytes,name,dir,root,current)
             return true
         }
         guard let id=req["id"] as? String,let f=items[id] else{throw Problem("select a file again")}
@@ -210,7 +213,7 @@ final class DiskMedia {
         if action=="delete" {try fm.removeItem(at:f.url)}
         else {
             let name=req["name"] as? String ?? ""
-            try ensure(Self.valid(name),"use 1–14 letters, digits, spaces, dots, underscores or hyphens")
+            try ensure(Self.valid(name,limit:["clips","loops"].contains(f.group) ? 14:42),"use a short file name")
             let to=f.url.deletingLastPathComponent().appendingPathComponent(name).appendingPathExtension(f.url.pathExtension)
             try safe(to,root)
             try ensure(!fm.fileExists(atPath:to.path),"name already taken")
@@ -218,8 +221,28 @@ final class DiskMedia {
         }
         items[id]=nil;return true
     }
-    static func valid(_ s:String)->Bool {
-        s.range(of:"^[a-zA-Z0-9_-][a-zA-Z0-9_. -]{0,13}$",options:.regularExpression) != nil && !s.hasSuffix(" ") && !s.hasSuffix(".")
+    private func receive(_ bytes:Data,_ name:String,_ dir:URL,_ root:URL,_ current:()throws->Void)throws {
+        try safe(dir,root)
+        let ext=(name as NSString).pathExtension.lowercased(),stem=(name as NSString).deletingPathExtension
+        try ensure(Self.valid(stem,limit:dir.lastPathComponent=="clips" ? 14:42) && ["wav","aif","aiff"].contains(ext) && !name.contains("/") && dir.path.utf8.count-root.path.utf8.count+name.utf8.count<108,"choose wav or aiff with a shorter name")
+        let temp=fm.temporaryDirectory.appendingPathComponent(UUID().uuidString).appendingPathExtension(ext)
+        defer{try? fm.removeItem(at:temp)}
+        try bytes.write(to:temp,options:.withoutOverwriting)
+        let f=try DiskAudio(temp,"files")
+        let source=try AVAudioFile(forReading:temp)
+        let fmt=source.fileFormat.streamDescription.pointee
+        defer{withExtendedLifetime(source){}}
+        try ensure(f.frames<=Int(f.rate)*90 && f.rate<=96000 && fmt.mFormatID==kAudioFormatLinearPCM && fmt.mFormatFlags & kAudioFormatFlagIsFloat==0 && [16,24,32].contains(fmt.mBitsPerChannel),"use integer pcm wav or aiff, 16–32 bit, 8–96 khz, up to 90 seconds")
+        let to=dir.appendingPathComponent(name)
+        try current();try safe(to,root)
+        let names=try fm.contentsOfDirectory(atPath:dir.path)
+        try ensure(!names.contains{($0 as NSString).deletingPathExtension.lowercased()==stem.lowercased()},"name already taken")
+        try bytes.write(to:to,options:.withoutOverwriting)
+        let verify=try Data(contentsOf:to)
+        try ensure(verify==bytes,"import verification failed")
+    }
+    static func valid(_ s:String,limit:Int=14)->Bool {
+        s.utf8.count<=limit && s.range(of:"^[a-zA-Z0-9_-][a-zA-Z0-9_. -]*$",options:.regularExpression) != nil && !s.hasSuffix(" ") && !s.hasSuffix(".")
     }
     func exportClip(_ f:DiskAudio,_ start:Int,_ stop:Int,_ url:URL)throws {
         let input=try AVAudioFile(forReading:f.url)
@@ -278,7 +301,74 @@ extension DiskMedia {
         try ensure(audio.frames==2048,"clip export")
         try fm.removeItem(at:file)
         _=try disk.scan(root)
+        try ensure(disk.folders.contains("files/sub"),"nested folder scan")
+        let target=wav.deletingLastPathComponent(),bytes=try Data(contentsOf:wav)
+        try disk.receive(bytes,"copy.wav",target,root,{})
+        for invalid in ["copy.wav","../escape.wav","x/y.wav"] {
+            do {try disk.receive(bytes,invalid,target,root,{});throw Problem("unsafe write allowed")}
+            catch let error as Problem where error.text != "unsafe write allowed" {}
+        }
         try ensure(disk.items.count==6 && disk.index==nil && !valid("../tape") && !valid("hello/world"),"safe fallback")
         print("Disk mode, tape index, clip export, library and loops OK")
+    }
+}
+
+// Native file promises let Finder choose the destination before any USB read.
+final class AudioDrag:NSObject,NSDraggingSource,NSFilePromiseProviderDelegate {
+    static let shared=AudioDrag()
+    private var mouse:NSEvent?
+    private var monitor:Any?
+    private let queue:OperationQueue={let q=OperationQueue();q.maxConcurrentOperationCount=1;return q}()
+    func watch(_ view:NSView){
+        monitor=NSEvent.addLocalMonitorForEvents(matching:[.leftMouseDown,.leftMouseDragged,.leftMouseUp]){[weak view] event in
+            self.mouse=event.window===view?.window && event.type == .leftMouseDragged ? event:nil
+            return event
+        }
+    }
+    func begin(_ req:Obj,_ view:NSView)throws{
+        guard let event=mouse,event.window===view.window,NSEvent.pressedMouseButtons&1==1,
+              let name=req["name"] as? String,!name.hasPrefix("."),!name.contains("/"),!name.contains(":"),
+              ["wav","aif","aiff","aifc","loop"].contains((name as NSString).pathExtension.lowercased()) else{throw Problem("drag the file again")}
+        mouse=nil
+        let type=UTType(filenameExtension:(name as NSString).pathExtension) ?? .data
+        let provider=NSFilePromiseProvider(fileType:type.identifier,delegate:self)
+        provider.userInfo=req
+        let item=NSDraggingItem(pasteboardWriter:provider)
+        let point=view.convert(event.locationInWindow,from:nil)
+        item.setDraggingFrame(NSRect(x:point.x-16,y:point.y-16,width:32,height:32),contents:NSWorkspace.shared.icon(for:type))
+        view.beginDraggingSession(with:[item],event:event,source:self)
+    }
+    func draggingSession(_ session:NSDraggingSession,sourceOperationMaskFor context:NSDraggingContext)->NSDragOperation {context == .outsideApplication ? .copy:[]}
+    func filePromiseProvider(_ provider:NSFilePromiseProvider,fileNameForType fileType:String)->String{(provider.userInfo as? Obj)?["name"] as? String ?? "audio.wav"}
+    func operationQueue(for provider:NSFilePromiseProvider)->OperationQueue{queue}
+    func filePromiseProvider(_ provider:NSFilePromiseProvider,writePromiseTo url:URL,completionHandler finish:@escaping(Error?)->Void){
+        guard let req=provider.userInfo as? Obj else{return finish(Problem("missing audio"))}
+        DiskMedia.shared.fulfil(req,url,finish)
+    }
+}
+
+extension DiskMedia {
+    func fulfil(_ req:Obj,_ to:URL,_ finish:@escaping(Error?)->Void){
+        work.async{
+            do{
+                let dir=to.deletingLastPathComponent().resolvingSymlinksInPath()
+                try ensure(!fm.fileExists(atPath:to.path) && !Volume.all().contains{dir.path==$0.url.path || dir.path.hasPrefix($0.url.path+"/")},"choose a new destination outside the op-1")
+                if let demo=req["demoWav"] as? String {
+                    guard demo.count<=26000000,let bytes=Data(base64Encoded:demo),bytes.prefix(4)==Data("RIFF".utf8),bytes.count>=44,bytes[8..<12]==Data("WAVE".utf8),to.pathExtension.lowercased()=="wav" else{throw Problem("invalid demo audio")}
+                    try bytes.write(to:to,options:.withoutOverwriting)
+                }else{
+                    guard let v=self.drive(),v.key==self.key,let id=req["id"] as? String,let f=self.items[id] else{throw Problem("disk changed")}
+                    try self.safe(f.url,v.url);try f.check()
+                    if f.group=="tape" {
+                        guard let i=req["clip"] as? Int,let clips=self.index?.clips,clips.indices.contains(i),self.tracks[clips[i][1]]==id else{throw Problem("select a clip")}
+                        let c=clips[i],tmp=fm.temporaryDirectory.appendingPathComponent(UUID().uuidString+".wav")
+                        defer{try? fm.removeItem(at:tmp)}
+                        try self.exportClip(f,c[2],c[3],tmp)
+                        try fm.copyItem(at:tmp,to:to)
+                    }else{try fm.copyItem(at:f.url,to:to)}
+                }
+                finish(nil)
+            }catch{finish(error)}
+        }
     }
 }

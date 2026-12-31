@@ -360,3 +360,44 @@ header nav{gap:clamp(13px,calc(5vw - 39px),38px)}
 .dmEntry span{font-size:14px;color:var(--grey)}
 .dmWave{height:clamp(70px,12vh,140px);position:relative;background:#010101;border-radius:5px;cursor:crosshair;margin:18px 0;overflow:hidden}
 .diskPage input{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);width:170px}
+
+/* One active tape above the library. Keep all four tracks visible. */
+#audio{padding:14px clamp(18px,3vw,52px) 6px;--dm-track:clamp(36px,7.2vh,90px);--dm-side:clamp(150px,15vw,265px)}
+#audio .dmBar{margin:0 0 14px;gap:12px}
+#audio h1{font-size:clamp(30px,3vw,46px);margin-right:6px!important}
+#audio .dmBar span{white-space:nowrap}
+#audio .dmTrack{height:var(--dm-track);grid-template-columns:110px 1fr}
+#audio .dmControls strong{font-size:19px;width:25px}
+#audio button{height:28px;font-size:14px;padding:0 9px}
+#audio .dmFlat{padding:0 3px}
+#audio .dmClip{height:95%;top:2.5%;padding:0}
+#audio .dmRuler{margin:9px 0 6px 110px}
+#audio .dmBrowser{display:grid;grid-template-columns:var(--dm-side) minmax(255px,1.1fr) minmax(298px,1fr);height:clamp(224px,calc(100vh - 4 * var(--dm-track) - 224px),560px);margin:16px 0 0;border-block:1px solid var(--line)}
+.dmTree,.dmMiddle,.dmInspect{min-width:0;overflow:auto}
+.dmTree{padding-right:12px}
+.dmMiddle{border-inline:1px solid var(--line);padding:0 16px;display:flex;flex-direction:column}
+.dmInspect{padding-left:18px;display:flex;flex-direction:column}
+.dmTools,.dmTitle,.dmBranch{display:flex;align-items:center;gap:8px;min-height:42px;position:relative}
+.dmTools strong,.dmTitle strong{font-size:18px;font-weight:400;letter-spacing:-.025em}
+.dmTools input:not([hidden]){min-width:0;flex:1;width:100%;font-size:14px}
+.dmTree .dmTools input{position:absolute;inset:0;background:var(--paper);z-index:1}
+.dmBranch{min-height:32px;gap:4px}
+#audio .dmBranch button{background:none}
+#audio .dmBranch .dmFlat{width:16px}
+#audio .dmFolder{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;padding:0}
+.dmBranch.on .dmFolder{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.dmBranch span,.dmTitle span,.dmQuiet,.dmLabels span{color:var(--grey);font-size:13px;white-space:nowrap}
+.dmTitle strong{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:grab}
+#audio .dmList{flex:1;max-height:none;min-height:0}
+#audio .dmLabels,#audio .dmEntry{display:grid;grid-template-columns:28px minmax(60px,1fr) 17% 19%;align-items:center;height:34px;padding:0 4px;cursor:grab;font-size:14px}
+#audio .dmLabels{position:sticky;top:0;background:var(--paper);height:27px;border-block:1px solid var(--line);cursor:default}
+#audio .dmEntry.on div{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#audio .dmEntry span{font-size:12px}
+.dmEntry span:last-child,.dmLabels span:last-child{text-align:right}
+#audio .dmWave{margin:0 0 5px;flex:1;min-height:70px}
+#audio .dmTime{font-size:12px}
+#audio .dmNote{margin:7px 0 0;font-size:13px}
+#audio .dmTarget{outline:2px dashed var(--blue);outline-offset:-2px;background:var(--focus)}
+#audio .dmEntry,#audio .dmClip,#audio .dmTitle{-webkit-user-select:none;user-select:none}
+@media(max-width:1050px){#audio .dmBar>span:first-of-type{display:none}#audio .dmBar{gap:6px}#audio .dmMiddle{padding-inline:8px}#audio .dmInspect{padding-left:9px}#audio .dmTools{gap:4px}#audio button{font-size:13px}}
+@media(max-height:720px){#audio{padding-top:6px;--dm-track:clamp(32px,6.4vh,48px)}#audio .dmBar{margin-bottom:6px}#audio .dmBrowser{margin-top:7px;height:max(206px,calc(100vh - 4 * var(--dm-track) - 188px))}#audio .dmTools,#audio .dmTitle{min-height:35px}#audio h1{font-size:28px}}
