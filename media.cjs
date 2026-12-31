@@ -14,10 +14,13 @@ class Element{
 }
 const $=id=>byId[id]??=new Element()
 const context={window,btoa,AudioContext:class{async decodeAudioData(){return {duration:1,numberOfChannels:1,sampleRate:44100,getChannelData:()=>new Float32Array(44100)}}},document:{createElement:()=>new Element(),querySelector:()=>null},$,mock:true,inventory:null,matchMedia:()=>({addEventListener(){}}),getComputedStyle:()=>({color:'black'}),setInterval(){},bridge(){throw Error('demo hit native bridge')},confirmAction:async()=>true}
-vm.runInNewContext(fs.readFileSync('media.js','utf8').replace(' window.diskActive=', ' window.bins=peakCache;window.testContour=contour;window.diskActive='),context)
+vm.runInNewContext(fs.readFileSync('media.js','utf8').replace(' window.diskActive=', ' window.compactClip=compactClip;window.dimensions=dimensions;window.bins=peakCache;window.testContour=contour;window.diskActive='),context)
 const flatten=e=>[e,...e.children.flatMap(flatten)]
 const find=(name,c)=>flatten($(name)).filter(e=>e.className===c)
 async function test(){
+ assert.equal(window.compactClip(43.99),true)
+ assert.equal(window.compactClip(44),false)
+ assert.equal(window.compactClip(45),false)
  const edges=window.testContour([0,0,0,0,0,1,0,0,0,0],0,2560,10)
  assert.deepEqual(Array.from(edges),[0,0,0,0,0,0,12/256,244/256,1,1])
  assert.deepEqual(Array.from(window.testContour([.0625,-1],0,512,4)),[.5,.5,null,null])
@@ -27,6 +30,13 @@ async function test(){
  find('audio','dmClip')[1].onclick({stopPropagation(){}})
  assert.equal($('tapeClock').textContent,'0:09 / 1:00')
  assert.equal($('libraryClock').textContent,'0:00 / 0:07')
+ const root=()=>flatten($('audio')).find(e=>e.textContent==='library').onclick()
+ assert.equal(find('audio','dmEntry').length,15)
+ assert.ok(find('audio','dmEntry').some(r=>r.dataset.path==='files/field/london'))
+ for(const w of [742,940,1440])for(const h of [550,810,1080])for(const ratio of [[0,0,0],[.95,.9,.99],[.1,.01,.01]]){
+  const d=window.dimensions(w,h,ratio)
+  assert.ok(d.side>=130&&d.preview>=270&&w-d.preview-d.side>=245&&d.space-4*d.track>=206)
+ }
  const folder=name=>find('audio','dmFolder').find(e=>e.textContent===name).onclick()
  folder('clips')
  assert.equal(find('audio','dmEntry').length,5)
@@ -34,6 +44,14 @@ async function test(){
  assert.equal(find('audio','dmEntry').length,4)
  folder('files')
  assert.equal(find('audio','dmEntry').length,4)
+ const search=flatten($('audio')).find(e=>e.type==='search')
+ search.value='barbican';search.oninput()
+ assert.equal(find('audio','dmEntry').length,0)
+ root()
+ assert.equal(find('audio','dmEntry').length,14)
+ search.value='london';search.oninput()
+ assert.equal(find('audio','dmEntry').length,1)
+ folder('files')
  folder('field')
  folder('london')
  assert.equal(find('audio','dmEntry').length,1)

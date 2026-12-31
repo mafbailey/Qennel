@@ -280,6 +280,11 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
                                    width:max(0,floor(rect[1])-left),height:rect[2])
             return reply(nil,nil)
         }
+        if !server, message.name=="midi",let req=message.body as? Obj,
+           let sizes=req["audioLayout"] as? [Double],sizes.count==3,sizes.allSatisfy({(0...1).contains($0)}) {
+            UserDefaults.standard.set(sizes,forKey:"audioLayout")
+            return reply(true,nil)
+        }
         if !server, message.name=="midi",let req=message.body as? Obj,req["diskMedia"] != nil {
             if req["diskMedia"] as? String == "drag" {
                 do{try AudioDrag.shared.begin(req,view);reply(true,nil)}catch{reply(nil,error.localizedDescription)}
@@ -543,7 +548,9 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
         let faces=try! String(contentsOf:resources.appendingPathComponent("field-guide.css"),encoding:.utf8)
         let guide=try! String(contentsOf:resources.appendingPathComponent("guide-ui.css"),encoding:.utf8)
         let hardware=try! Data(contentsOf:resources.appendingPathComponent("op-1.svg"))
+        let layout=UserDefaults.standard.array(forKey:"audioLayout") as? [Double] ?? []
         let media=try! String(contentsOf:resources.appendingPathComponent("media.js"),encoding:.utf8)
+            .replacingOccurrences(of:"/*audio-layout*/",with:layout.map{String($0)}.joined(separator:","))
         let artwork=":root{--op1-art:url(data:image/svg+xml;base64,\(hardware.base64EncodedString()))}"
         view.loadHTMLString(html.replacingOccurrences(of:"/*fonts*/",with:css+faces)
             .replacingOccurrences(of:"/*disk-media*/",with:media)

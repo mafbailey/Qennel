@@ -1,7 +1,7 @@
 ;(()=>{
  const groups=['clips','loops','recordings','files'],rate=44100
  let page='',data={},demo=null,epoch=0,working=false,ctx,token=0,sources=[],playing=false,offset=0,origin=0,limit=0
- let group='clips',chosen=null,clip=-1,muted=new Set(),solo=-1,filter='',peakCache=new Map(),waveID=0
+ let group='',chosen=null,clip=-1,muted=new Set(),solo=-1,filter='',peakCache=new Map(),waveID=0
  const sec=f=>f.frames/f.rate,tracks=()=>data.rows.filter(r=>r.group==='tape')
  const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')
  let deckNow='tape',saved={tape:0,library:0}
@@ -79,8 +79,15 @@
   }
   return edge
  }
+ const compactClip=height=>height<44
  function wave(canvas,f,start,end){
   canvas._wave=[f,start,end]
+  if(f.group==='tape'){
+   const clip=canvas.parentElement
+   const compact=compactClip(clip.getBoundingClientRect?.().height??canvas.clientHeight)
+   clip.classList.toggle('compact',compact)
+   if(compact)return
+  }
   const w=canvas.clientWidth,h=canvas.clientHeight
   if(!w||!h)return
   const scale=window.devicePixelRatio||1
@@ -91,14 +98,15 @@
   const cols=Math.max(2,Math.round(w-2*pad)),x=i=>pad+i*(w-2*pad)/(cols-1),y=v=>base-v*span
   const dim='#265e6e'
   g.fillStyle=dim;g.fillRect(pad,base,w-2*pad,1)
-  if(mock&&!f.source&&!peakCache.has(f.id)){
-   for(let j=0;j<f.frames;j+=65536)remember(f,j,signal(f,j,Math.min(65536,f.frames-j)))
+  const source=f.source||f
+  if(mock&&!peakCache.has(source.id)){
+   for(let j=0;j<source.frames;j+=65536)remember(source,j,signal(source,j,Math.min(65536,source.frames-j)))
   }
   const bins=peakCache.get((f.source||f).id),at=f.source?f.start:0
   if(!bins)return
   const edge=contour(bins,start+at,end+at,cols)
   g.lineJoin='round';g.lineCap='round';g.lineWidth=active?2:1.7
-  g.strokeStyle=active?'#00ed95':'#5792a2'
+  g.strokeStyle=active?(f.group==='tape'?'#4d9eff':'#00ed95'):'#5792a2'
   g.beginPath()
   for(let i=0;i<cols;i++){
    if(edge[i]==null)continue
@@ -124,7 +132,7 @@
   }catch(e){if(id===waveID&&f===chosen)note(e.message)}
  }
  function redraw(){if(page)for(const c of $(page).querySelectorAll('canvas'))if(c._wave)wave(c,...c._wave)}
- window.addEventListener('resize',redraw)
+ window.addEventListener('resize',()=>{if(page)$(page)._layout?.()})
  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',redraw)
  function position(){
   if(playing)offset=Math.min(limit,Math.max(offset,ctx.currentTime-origin))
@@ -238,10 +246,79 @@
   button(p,'↤',()=>{focusDeck(deck);seek(0)}).title='return to start'
   el(p,'span',clock(saved[deck]||0)+' / '+clock(deck==='tape'?tapeLength():chosen?sec(chosen):0),'dmTime').id=deck+'Clock'
  }
+ // Store fractions of the usable area. Zero follows the responsive default.
+ let layout=[/*audio-layout*/]
+ if(layout.length!==3)layout=[0,0,0]
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
+ function dimensions(w,h,ratios,anchor=0){
+  const small=h<=720,space=Math.max(334,h-(small?188:224))
+  const minTrack=small?32:36,maxTrack=Math.max(minTrack,(space-(small?206:224))/4)
+  const track=clamp(ratios[2]?space*ratios[2]/4:Math.min(small?48:90,h*(small?.064:.072)),minTrack,maxTrack)
+  const minSide=130,minList=245,minPreview=w<980?270:310
+  let side=ratios[0]?ratios[0]*w:clamp(w*.16,150,265)
+  let preview=ratios[1]?ratios[1]*w:(w-side)/2.1
+  if(anchor===1)preview=clamp(preview,minPreview,w-minSide-minList)
+  side=clamp(side,minSide,w-minList-(anchor===1?preview:minPreview))
+  preview=clamp(preview,minPreview,w-side-minList)
+  return {side,preview,track,space}
+ }
+ function splitters(p,dock){
+  if(!dock.getBoundingClientRect)return
+  const handles=[],names=['folders','preview','tape']
+  let drag=null,frame=0
+  const save=()=>bridge({audioLayout:layout.slice()}).catch(()=>note('layout could not be saved'))
+  function paint(){
+   const w=dock.clientWidth,h=window.innerHeight
+   if(!w)return
+   const d=dimensions(w,h,layout,drag?.i===0?1:0)
+   p.style.setProperty('--dm-track',d.track+'px')
+   dock.style.setProperty('--tree',d.side+'px')
+   dock.style.setProperty('--preview',d.preview+'px')
+   dock.style.height=Math.max(h<=720?206:224,d.space-4*d.track)+'px'
+   const values=[d.side/w,d.preview/w,4*d.track/d.space]
+   handles.forEach((e,i)=>e.setAttribute('aria-valuenow',Math.round(values[i]*100)))
+   if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(p._layout===paint)redraw()})
+   return {w,d,values}
+  }
+  p._layout=paint
+  names.forEach((name,i)=>{
+   const e=el(dock,'div','','dmSplit dmSplit'+i)
+   handles.push(e)
+   e.tabIndex=0;e.title='resize '+name+' · double-click to reset'
+   e.setAttribute('role','separator');e.setAttribute('aria-label','resize '+name)
+   e.setAttribute('aria-orientation',i===2?'horizontal':'vertical')
+   const axis=i===2?'clientY':'clientX'
+   const begin=ev=>{
+    const {w,d,values}=paint()
+    drag={i,start:ev[axis],value:values[i],scale:i===2?d.space:i===1?-w:w,values}
+   }
+   function move(delta){
+    if(i!==2)layout[1-i]=drag.values[1-i]
+    layout[i]=clamp(drag.value+delta/drag.scale,.01,.99)
+    layout[i]=paint().values[i]
+   }
+   e.onpointerdown=ev=>{
+    if(ev.button!==0||drag)return
+    begin(ev);e.setPointerCapture(ev.pointerId)
+   }
+   e.onpointermove=ev=>{if(drag?.i===i&&e.hasPointerCapture(ev.pointerId))move(ev[axis]-drag.start)}
+   e.onlostpointercapture=()=>{if(drag?.i===i){drag=null;save()}}
+   e.ondblclick=()=>{layout[i]=0;paint();save()}
+   e.onkeydown=ev=>{
+    const keys=i===2?['ArrowUp','ArrowDown']:['ArrowLeft','ArrowRight']
+    if(!keys.includes(ev.key)&&ev.key!=='Enter')return
+    ev.stopPropagation();ev.preventDefault()
+    if(ev.key==='Enter')return e.ondblclick()
+    begin(ev);move(ev.key===keys[0]?-12:12);drag=null;save()
+   }
+  })
+  paint()
+ }
  function library(p){
   const files=data.rows.filter(f=>f.group!=='tape')
   if(!data.folders.length)el(p,'p','load library.knl and re-enter disk mode to browse library folders.')
   const dock=el(p,'div','','dmBrowser'),left=el(dock,'div','','dmTree'),middle=el(dock,'div','','dmMiddle'),panel=el(dock,'div','','dmInspect')
+  splitters(p,dock)
   const bar=el(middle,'div','','dmTools')
   const search=el(bar,'input');search.type='search';search.placeholder='search library';search.value=filter
   const picker=el(bar,'input');picker.type='file';picker.hidden=true;picker.multiple=true;picker.accept='.aif,.aiff,.wav'
@@ -251,7 +328,11 @@
   let rows=[]
   function tree(){
    left.replaceChildren()
-   const top=el(left,'div','','dmTools');el(top,'strong','library')
+   const top=el(left,'div','','dmTools');const root=button(top,'library',()=>{group=filter=search.value='';tree();fill()},'dmRoot'+(!group?' on':''))
+   root.title='show all sounds · '+files.length
+   root.setAttribute('aria-pressed',String(!group))
+   if(!group)el(top,'span','all · '+files.length,'dmQuiet dmPush')
+   search.placeholder='search '+(group.split('/').pop()||'library')
    if(group.split('/')[0]==='files')button(top,'+ folder',()=>{
     const field=el(top,'input');field.placeholder='name ↵';field.maxLength=14;field.focus()
     field.onkeydown=e=>{if(e.key==='Escape')field.remove();if(e.key==='Enter'){const name=field.value.trim();field.remove();newFolder(name)}}
@@ -276,6 +357,7 @@
     if(openFolders.has(path))for(const k of kids)branch(k,depth+1)
    }
    for(const k of groups)if(data.folders.includes(k))branch(k,0)
+   add.title=group?'import into '+group:'select a destination folder to import'
    add.disabled=group==='loops'||!data.folders.includes(group)
    if(add.disabled)delete middle.dataset.folder;else middle.dataset.folder=group
   }
@@ -315,15 +397,23 @@
   p._select=select
   function fill(){
    list.replaceChildren()
-   rows=files.filter(f=>filter?f.path.toLowerCase().includes(filter.toLowerCase()):folderOf(f)===group||folderOf(f).startsWith(group+'/')).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))
+   rows=files.filter(f=>(!group||folderOf(f)===group||folderOf(f).startsWith(group+'/'))&&f.path.toLowerCase().includes(filter.trim().toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))
+   const paths=!group||rows.some(f=>folderOf(f)!==group)
+   list.scrollTop=0
    const labels=el(list,'div','','dmLabels')
    for(const t of ['','name','time','size'])el(labels,'span',t)
-   if(!rows.length)el(list,'p',filter?'no matching files':group==='loops'?'no loops yet':'drop wav or aiff here','dmQuiet')
+   if(!rows.length)el(list,'p',filter?'no matching files':!group?'no sounds yet':group==='loops'?'no loops yet':'drop wav or aiff here','dmQuiet')
    for(const f of rows){
     const r=el(list,'div','','dmEntry')
     r.onclick=()=>{select(f);focusDeck('library')};r.title=f.path+' · drag to finder';dragSource(r,f)
     button(r,'▷',e=>{e.stopPropagation();select(f,true)},'dmFlat').setAttribute('aria-label','play '+f.name)
-    el(r,'div',f.name);el(r,'span',clock(sec(f)))
+    const label=el(r,'div',f.name)
+    if(paths){
+     r.dataset.path=folderOf(f)
+     const path=el(label,'span',r.dataset.path,'dmPath')
+     path.title=r.dataset.path
+    }
+    el(r,'span',clock(sec(f)))
     el(r,'span',f.bytes<1048576?Math.ceil(f.bytes/1024)+' kb':(f.bytes/1048576).toFixed(1)+' mb')
    }
    select(rows.find(f=>f.path===lastPath)|| (rows.includes(chosen)?chosen:rows[0]));lastPath=''
@@ -435,7 +525,7 @@
  }
  function draw(){
   if(!page)return
-  const p=$(page);p.replaceChildren();p._move=null;p._select=null
+  const p=$(page);p.replaceChildren();p._move=null;p._select=null;p._layout=null
   const head=el(p,'div','','dmBar');el(head,'h1',page)
   el(head,'span',mock?'demo · tape read only':data.rows?'op-1 / disk · tape read only':'offline')
   if(data.rows)tape(p)
@@ -494,7 +584,7 @@
   try{
    const result=mock?(demo??=simulation()):await call('scan')
    if(id!==epoch)return
-   data=result;if(data.folders&&!data.folders.includes(group))group=data.folders[0]||'clips';draw()
+   data=result;if(data.folders&&!data.folders.includes(group))group='';draw()
    if(!mock&&data.rows)void loadTape(id,force)
   }catch(e){if(id===epoch){data={};draw();note(e.message)}}
  }
@@ -525,7 +615,7 @@
  window.diskActive=()=>page
  window.diskTab=id=>{
   ++epoch;++waveID;stop()
-  if(page)$(page).replaceChildren()
+  if(page){$(page)._layout=null;$(page).replaceChildren()}
   page=id==='audio'?id:''
   data={};offset=0;chosen=null;clip=-1;muted.clear();solo=-1;filter=''
   if(!mock){demo=null;peakCache.clear()}
