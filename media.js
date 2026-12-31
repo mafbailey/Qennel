@@ -297,12 +297,24 @@
     layout[i]=clamp(drag.value+delta/drag.scale,.01,.99)
     layout[i]=paint().values[i]
    }
+   // WebKit can extend a selection across canvases despite pointer capture.
+   e.onmousedown=ev=>ev.preventDefault()
+   e.onselectstart=ev=>ev.preventDefault()
    e.onpointerdown=ev=>{
     if(ev.button!==0||drag)return
+    ev.preventDefault()
+    e.focus({preventScroll:true})
+    window.getSelection()?.removeAllRanges()
     begin(ev);e.setPointerCapture(ev.pointerId)
+    e.dataset.drag='true'
    }
    e.onpointermove=ev=>{if(drag?.i===i&&e.hasPointerCapture(ev.pointerId))move(ev[axis]-drag.start)}
-   e.onlostpointercapture=()=>{if(drag?.i===i){drag=null;save()}}
+   e.onpointerup=e.onpointercancel=e.onlostpointercapture=()=>{
+    if(drag?.i!==i)return
+    delete e.dataset.drag
+    window.getSelection()?.removeAllRanges()
+    drag=null;save()
+   }
    e.ondblclick=()=>{layout[i]=0;paint();save()}
    e.onkeydown=ev=>{
     const keys=i===2?['ArrowUp','ArrowDown']:['ArrowLeft','ArrowRight']

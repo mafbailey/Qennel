@@ -14,7 +14,7 @@ class Element{
 }
 const $=id=>byId[id]??=new Element()
 const context={window,btoa,AudioContext:class{async decodeAudioData(){return {duration:1,numberOfChannels:1,sampleRate:44100,getChannelData:()=>new Float32Array(44100)}}},document:{createElement:()=>new Element(),querySelector:()=>null},$,mock:true,inventory:null,matchMedia:()=>({addEventListener(){}}),getComputedStyle:()=>({color:'black'}),setInterval(){},bridge(){throw Error('demo hit native bridge')},confirmAction:async()=>true}
-vm.runInNewContext(fs.readFileSync('media.js','utf8').replace(' window.diskActive=', ' window.compactClip=compactClip;window.dimensions=dimensions;window.bins=peakCache;window.testContour=contour;window.diskActive='),context)
+vm.runInNewContext(fs.readFileSync('media.js','utf8').replace(' window.diskActive=', ' window.splitters=splitters;window.compactClip=compactClip;window.dimensions=dimensions;window.bins=peakCache;window.testContour=contour;window.diskActive='),context)
 const flatten=e=>[e,...e.children.flatMap(flatten)]
 const find=(name,c)=>flatten($(name)).filter(e=>e.className===c)
 async function test(){
@@ -97,6 +97,28 @@ async function test(){
  release({done:true,bin:0,peaks:'/38='})
  await new Promise(setImmediate)
  assert.equal(window.bins.size,0)
+ let cleared=0,prevented=0,stored=0
+ window.getSelection=()=>({removeAllRanges(){cleared++}})
+ window.innerHeight=850
+ context.requestAnimationFrame=()=>1
+ context.bridge=async msg=>{if(msg.audioLayout.length===3)stored++}
+ const dock=new Element(),pane=new Element()
+ Object.defineProperty(dock,'clientWidth',{value:1080})
+ dock.getBoundingClientRect=()=>({})
+ dock.style.setProperty=pane.style.setProperty=()=>{}
+ window.splitters(pane,dock)
+ for(const [i,handle] of dock.children.entries()){
+  handle.focus=handle.setPointerCapture=()=>{}
+  handle.hasPointerCapture=()=>true
+  handle.onpointerdown({button:0,clientX:40,clientY:45,preventDefault(){prevented++}})
+  assert.equal(handle.dataset.drag,'true')
+  handle.onpointermove({clientX:72,clientY:53})
+  handle[['onpointerup','onpointercancel','onlostpointercapture'][i]]()
+  handle.onlostpointercapture()
+  assert.equal(handle.dataset.drag,undefined)
+ }
+ assert.equal(prevented,3);assert.equal(cleared,6);assert.equal(stored,3)
+ console.log('Resize selection suppression, cancellation and release OK')
  console.log('Progressive four-lane audio, refresh and stale replies OK')
  console.log('Audio timeline, library, nested folders and clip selection OK')
 }

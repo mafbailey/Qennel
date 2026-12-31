@@ -431,3 +431,6 @@ header nav{gap:clamp(13px,calc(5vw - 39px),38px)}
 #audio button.dmClip.compact:hover:enabled{border-color:var(--ink)}
 #audio button.dmClip.compact.on{background:#4d9eff;border-color:var(--paper);box-shadow:inset 0 0 0 2px #fff}
 #audio .dmLane .dmHead{box-shadow:0 0 0 1px #fff,0 0 0 2px #0008}
+#audio:has(.dmSplit[data-drag]),#audio:has(.dmSplit[data-drag]) *{-webkit-user-select:none!important;user-select:none!important}
+#audio:has(.dmSplit[data-drag]) *{cursor:col-resize!important}
+#audio:has(.dmSplit2[data-drag]) *{cursor:row-resize!important}
