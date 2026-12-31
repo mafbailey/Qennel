@@ -1,3 +1,4 @@
+import Accelerate
 import Cocoa
 import AVFoundation
 import SQLite3
@@ -68,6 +69,105 @@ struct DiskAudio {
     }
 }
 
+// Only the serial disk queue touches these files. One replaceable cache per
+// lane, with no PCM or file paths. The OP-1 may reuse FAT modification dates.
+private struct TapeEnvelope: Codable {
+    let version:Int, frames:Int, bytes:Int, modified:Date, layout:[[Int]]
+    let mount:String
+    var peaks:Data
+}
+
+private final class TapePeaks {
+    static let strideFrames=256, block=1024
+    private let url:URL?
+    private let audio:DiskAudio
+    private var record:TapeEnvelope
+    private var ranges=[Range<Int>]()
+    private var next=0
+    private var preview:Data?
+    private(set) var framesRead=0
+    private static let boot:String = {
+        var size=0
+        guard sysctlbyname("kern.bootsessionuuid",nil,&size,nil,0)==0,size>1 else{return UUID().uuidString}
+        var bytes=[CChar](repeating:0,count:size)
+        guard sysctlbyname("kern.bootsessionuuid",&bytes,&size,nil,0)==0 else{return UUID().uuidString}
+        return String(cString:bytes)
+    }()
+    static func folder()->URL? {
+        guard let root=fm.urls(for:.cachesDirectory,in:.userDomainMask).first else{return nil}
+        let dir=root.appendingPathComponent("design.nfp.Qennel/TapePeaks-v1",isDirectory:true)
+        guard !dir.resolvingSymlinksInPath().path.hasPrefix("/Volumes/") else{return nil}
+        do{try fm.createDirectory(at:dir,withIntermediateDirectories:true);return dir}catch{return nil}
+    }
+    init(_ f:DiskAudio,lane:Int,clips:[[Int]]?,mount:UInt64,folder:URL?,force:Bool){
+        audio=f
+        let url=folder?.appendingPathComponent("track-\(lane+1).plist")
+        self.url=url
+        let layout=clips?.filter{$0[1]==lane}.sorted{$0[2]<$1[2]} ?? [[-1,lane,0,f.frames]]
+        let stride=Self.strideFrames
+        let bins=(f.frames+stride-1)/stride
+        record=TapeEnvelope(version:1,frames:f.frames,bytes:f.size,modified:f.date,layout:layout,
+                            mount:"\(Self.boot)-\(mount)",peaks:Data(count:bins*2))
+        // Coalesce adjacent bins, then split long audio into ~6 s reads.
+        var spans=[Range<Int>]()
+        for c in layout {
+            let lo=c[2]/stride,hi=(c[3]+stride-1)/stride
+            if let last=spans.last,lo<=last.upperBound {
+                spans[spans.count-1]=last.lowerBound..<max(hi,last.upperBound)
+            }else{spans.append(lo..<hi)}
+        }
+        for span in spans {
+            var lo=span.lowerBound
+            while lo<span.upperBound {
+                let hi=min(lo+Self.block,span.upperBound)
+                ranges.append(lo..<hi);lo=hi
+            }
+        }
+        guard !force,let url=url,let info=try? url.resourceValues(forKeys:[.fileSizeKey,.isSymbolicLinkKey]),
+              info.isSymbolicLink==false,(info.fileSize ?? Int.max)<2_000_000,
+              let bytes=try? Data(contentsOf:url),let saved=try? PropertyListDecoder().decode(TapeEnvelope.self,from:bytes),
+              saved.version==record.version,saved.layout==layout,saved.frames==f.frames,
+              saved.bytes==f.size,saved.modified==f.date,saved.peaks.count==bins*2 else{return}
+        // A new USB mount must revalidate the audio even if the index is identical.
+        preview=saved.peaks
+        if saved.mount==record.mount {record=saved;next=ranges.count}
+    }
+    func step()throws -> Obj {
+        let lo:Int,part:Data
+        if let old=preview {
+            lo=0;part=old;preview=nil
+        }else if next<ranges.count{
+            let range=ranges[next],stride=Self.strideFrames
+            lo=range.lowerBound
+            let start=lo*stride,count=min(audio.frames,range.upperBound*stride)-start
+            let file=try AVAudioFile(forReading:audio.url)
+            guard let buffer=AVAudioPCMBuffer(pcmFormat:file.processingFormat,frameCapacity:AVAudioFrameCount(count)),
+                  let samples=buffer.floatChannelData?[0] else{throw Problem("invalid tape format")}
+            file.framePosition=AVAudioFramePosition(start)
+            try file.read(into:buffer,frameCount:AVAudioFrameCount(count))
+            try ensure(Int(buffer.frameLength)==count,"incomplete tape read")
+            framesRead+=count
+            var chunk=Data(capacity:range.count*2)
+            for i in 0..<range.count {
+                var peak:Float=0
+                vDSP_maxv(samples+i*stride,1,&peak,vDSP_Length(min(stride,count-i*stride)))
+                let v=peak.isFinite ? Int(max(0,min(1,peak))*32767):0
+                chunk.append(UInt8(v&255));chunk.append(UInt8(v>>8))
+            }
+            part=chunk
+            record.peaks.replaceSubrange((lo*2)..<(range.upperBound*2),with:part)
+            next+=1
+            if next==ranges.count,let url=url {
+                try audio.check()
+                let encoder=PropertyListEncoder();encoder.outputFormat = .binary
+                if let bytes=try? encoder.encode(record){try? bytes.write(to:url,options:.atomic)}
+            }
+        }else{lo=0;part=Data()}
+        return ["bin":lo,"peaks":part.base64EncodedString(),"done":next==ranges.count,
+                "progress":Double(next)/Double(max(1,ranges.count))]
+    }
+}
+
 struct TapeIndex {
     var clips=[[Int]](), markers=[Int]()
     init(_ file:URL,_ lengths:[Int])throws {
@@ -102,9 +202,10 @@ final class DiskMedia {
     static let shared=DiskMedia()
     private let work=DispatchQueue(label:"qennel.disk")
     private var key:UInt64?, items=[String:DiskAudio](), tracks=[String](), index:TapeIndex?
+    private var waves=[String:TapePeaks]()
     private var folders=Set<String>()
     private let types=["clips","loops","recordings","files"]
-    private func clear(){key=nil;folders.removeAll();items.removeAll();tracks=[];index=nil}
+    private func clear(){waves.removeAll();key=nil;folders.removeAll();items.removeAll();tracks=[];index=nil}
     private func drive()->Volume? {
         let all=Volume.all().filter{$0.id.opusCandidate}
         return all.count==1 ? all.first : nil
@@ -198,6 +299,13 @@ final class DiskMedia {
         }
         guard let id=req["id"] as? String,let f=items[id] else{throw Problem("select a file again")}
         try safe(f.url,root);try f.check()
+        if action=="peaks" {
+            guard let lane=tracks.firstIndex(of:id),f.group=="tape" else{throw Problem("select a tape track")}
+            if waves[id]==nil {
+                waves[id]=TapePeaks(f,lane:lane,clips:index?.clips,mount:v.key,folder:TapePeaks.folder(),force:req["force"] as? Bool==true)
+            }
+            return try waves[id]!.step()
+        }
         if action=="pcm" {return try f.pcm(req["start"] as? Int ?? -1,req["count"] as? Int ?? 0).base64EncodedString()}
         if action=="export" {reveal(try archive(root,[f.url],"export"));return true}
         if action=="clip",let i=req["clip"] as? Int,let clips=index?.clips,clips.indices.contains(i),tracks[clips[i][1]]==id {
@@ -293,6 +401,26 @@ extension DiskMedia {
         try f.check()
         let signal=try f.pcm(0,2)
         try ensure(signal==Data([0,32,0,0]),"sowt playback")
+        func peaks(_ mount:UInt64,_ ranges:[[Int]]?,_ force:Bool=false)->TapePeaks{
+            TapePeaks(f,lane:0,clips:ranges,mount:mount,folder:root,force:force)
+        }
+        let first=peaks(1,disk.index?.clips),packet=try first.step()
+        let peakBytes=Data(base64Encoded:packet["peaks"] as! String)!
+        try ensure(first.framesRead==2048 && peakBytes.count==16 && peakBytes[1]==31,"indexed peak read")
+        let hot=peaks(1,disk.index?.clips),cached=try hot.step()
+        try ensure(hot.framesRead==0 && cached["done"] as? Bool==true,"warm cache")
+        let fresh=peaks(2,disk.index?.clips),hint=try fresh.step()
+        try ensure(hint["done"] as? Bool==false && fresh.framesRead==0,"remount preview")
+        _=try fresh.step()
+        try ensure(fresh.framesRead==2048,"remount validated")
+        let forced=peaks(2,disk.index?.clips,true);_=try forced.step()
+        try ensure(forced.framesRead==2048,"forced refresh")
+        let edited=peaks(2,[[2,0,256,512],[3,0,768,1024]])
+        _=try edited.step();_=try edited.step()
+        try ensure(edited.framesRead==512,"updated layout skips gaps")
+        let raw=peaks(2,nil);_=try raw.step()
+        try ensure(raw.framesRead==f.frames,"raw tape fallback")
+        print("Tape peaks, sparse reads, disk cache and remount verification OK")
         let mixed=try disk.items.values.first{$0.loop}?.pcm(4095,2)
         try ensure(mixed==Data([0,0,0,16]),"loop boundary")
         let wav=root.appendingPathComponent("library/files/sub/clip.wav")

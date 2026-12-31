@@ -14,7 +14,7 @@ class Element{
 }
 const $=id=>byId[id]??=new Element()
 const context={window,btoa,AudioContext:class{async decodeAudioData(){return {duration:1,numberOfChannels:1,sampleRate:44100,getChannelData:()=>new Float32Array(44100)}}},document:{createElement:()=>new Element(),querySelector:()=>null},$,mock:true,inventory:null,matchMedia:()=>({addEventListener(){}}),getComputedStyle:()=>({color:'black'}),setInterval(){},bridge(){throw Error('demo hit native bridge')},confirmAction:async()=>true}
-vm.runInNewContext(fs.readFileSync('media.js','utf8').replace(' window.diskActive=', ' window.testContour=contour;window.diskActive='),context)
+vm.runInNewContext(fs.readFileSync('media.js','utf8').replace(' window.diskActive=', ' window.bins=peakCache;window.testContour=contour;window.diskActive='),context)
 const flatten=e=>[e,...e.children.flatMap(flatten)]
 const find=(name,c)=>flatten($(name)).filter(e=>e.className===c)
 async function test(){
@@ -54,6 +54,32 @@ async function test(){
  assert.equal(find('audio','dmEntry').length,3)
  window.diskTab('plugins')
  assert.equal(window.diskActive(),'')
+ context.atob=atob
+ context.mock=false
+ const rows=[1,2,3,4].map(id=>({id:String(id),group:'tape',frames:512,rate:44100}))
+ const calls=[]
+ context.bridge=async msg=>{
+  if(msg.diskMedia==='scan')return {rows,markers:[],indexed:false,folders:[],clips:[]}
+  assert.equal(msg.diskMedia,'peaks')
+  const done=calls.length>=4
+  calls.push(msg)
+  return {done,progress:done?1:.5,bin:done?1:0,peaks:done?'AAA=':'/38='}
+ }
+ $('audio').querySelectorAll=tag=>tag==='canvas'?flatten($('audio')).filter(c=>c._wave):[]
+ window.diskTab('audio')
+ await new Promise(setImmediate)
+ assert.deepEqual(calls.map(c=>c.id),['1','2','3','4','1','2','3','4'])
+ for(const row of rows)assert.deepEqual([...window.bins.get(row.id)],[1,0])
+ assert.equal($('tapeWaveStatus').textContent,'raw tracks')
+ let release
+ const bridge=context.bridge
+ context.bridge=msg=>msg.diskMedia==='scan'?bridge(msg):new Promise(resolve=>{assert.ok(msg.force);release=resolve})
+ await flatten($('audio')).find(e=>e.textContent==='refresh').onclick()
+ window.diskTab('plugins')
+ release({done:true,bin:0,peaks:'/38='})
+ await new Promise(setImmediate)
+ assert.equal(window.bins.size,0)
+ console.log('Progressive four-lane audio, refresh and stale replies OK')
  console.log('Audio timeline, library, nested folders and clip selection OK')
 }
 test().catch(e=>{console.error(e);process.exitCode=1})

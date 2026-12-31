@@ -43,9 +43,14 @@
  }
  // Match Clip Editor's TE_PK positive peaks, 4096 minimum scale and
  // five-column holds. Keep the horizontal density constant across windows.
- function remember(f,start,a){
+ function binsFor(f){
   let bins=peakCache.get(f.id)
   if(!bins){bins=new Float32Array(Math.ceil(f.frames/256));bins.fill(-1);peakCache.set(f.id,bins)}
+  return bins
+ }
+ function remember(f,start,a){
+  if(f.source)return remember(f.source,f.start+start,a)
+  const bins=binsFor(f)
   for(let j=0;j<a.length;){
    const i=Math.floor((start+j)/256),end=Math.min(a.length,(i+1)*256-start)
    let peak=Math.max(0,bins[i])
@@ -82,16 +87,16 @@
   canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
   const g=canvas.getContext('2d'),active=f.group!=='tape'||canvas.parentElement.classList.contains('on')
   g.scale(scale,scale)
-  const marks=active&&w>40,pad=marks?7:2,base=h-8,span=Math.max(1,base-9)
+  const marks=active&&w>40,pad=marks?7:Math.min(2,w/4),base=h-8,span=Math.max(1,base-9)
   const cols=Math.max(2,Math.round(w-2*pad)),x=i=>pad+i*(w-2*pad)/(cols-1),y=v=>base-v*span
   const dim='#265e6e'
   g.fillStyle=dim;g.fillRect(pad,base,w-2*pad,1)
-  if(mock&&!peakCache.has(f.id)){
+  if(mock&&!f.source&&!peakCache.has(f.id)){
    for(let j=0;j<f.frames;j+=65536)remember(f,j,signal(f,j,Math.min(65536,f.frames-j)))
   }
-  const bins=peakCache.get(f.id)
+  const bins=peakCache.get((f.source||f).id),at=f.source?f.start:0
   if(!bins)return
-  const edge=contour(bins,start,end,cols)
+  const edge=contour(bins,start+at,end+at,cols)
   g.lineJoin='round';g.lineCap='round';g.lineWidth=active?2:1.7
   g.strokeStyle=active?'#00ed95':'#5792a2'
   g.beginPath()
@@ -112,7 +117,7 @@
  // Prime the start of the selected sound without delaying the file list.
  async function prime(f){
   const id=++waveID
-  if(mock||peakCache.has(f.id))return
+  if(mock||f.source||peakCache.has(f.id))return
   try{
    const a=await samples(f,0,Math.min(f.frames,Math.round(2*f.rate)))
    if(id===waveID && f===chosen && page){remember(f,0,a);redraw()}
@@ -395,7 +400,7 @@
  function tape(p){
   const length=tapeLength(),bar=p.querySelector('.dmBar')||p
   transport(bar,'tape')
-  el(bar,'span',data.indexed?data.clips.length+' clips':'raw tracks','dmPush')
+  el(bar,'span',tapeLabel(),'dmPush').id='tapeWaveStatus'
   button(bar,'back up tape ↗',()=>action('backup'))
   const ruler=el(p,'div','','dmRuler')
   for(let j=0;j<=10;j++)el(ruler,'span',clock(j*length/10))
@@ -435,7 +440,7 @@
   el(head,'span',mock?'demo · tape read only':data.rows?'op-1 / disk · tape read only':'offline')
   if(data.rows)tape(p)
   if(!mock){
-   button(head,'refresh',()=>scan())
+   button(head,'refresh',()=>scan(true))
    if(data.rows)button(head,'eject ↗',()=>action('eject'))
   }
   if(!data.rows){
@@ -450,7 +455,38 @@
   el(p,'p','','dmNote').id='dmNotice'
   note(!data.rows?'waiting for an original op-1…':(mock?'demo · temporary library':(data.skipped?data.skipped+' files skipped · ':'')+'eject before leaving disk mode')+'   /   drop wav or aiff on a folder · drag a sound or tape clip to finder')
  }
- async function scan(){
+ const tapeLabel=()=>data.indexed?data.clips.length+' clips':'raw tracks'
+ // One native request in flight. Rotate lanes so a long first take cannot
+ // hold up the other tracks. A tab change or refresh retires this scan.
+ async function loadTape(id,force){
+  const queue=tracks().map((f,i)=>({f,i})),progress=queue.map(()=>0)
+  let failed=false
+  while(queue.length&&page&&!mock&&id===epoch){
+   if(working||playing){await new Promise(r=>setTimeout(r,150));continue}
+   const item=queue.shift(),{f,i}=item
+   try{
+    const packet=await call('peaks',{id:f.id,force})
+    if(id!==epoch||mock||!page)return
+    const raw=atob(packet.peaks),bins=binsFor(f)
+    for(let j=0;j<raw.length;j+=2)bins[packet.bin+j/2]=(raw.charCodeAt(j)+256*raw.charCodeAt(j+1))/32767
+    const lo=packet.bin*256,hi=lo+raw.length*128
+    for(const c of $(page).querySelectorAll('canvas')){
+     if(!c._wave)continue
+     const [file,start,end]=c._wave,at=file.source?file.start:0
+     if((file.source||file)===f&&start+at<hi&&end+at>lo)wave(c,...c._wave)
+    }
+    progress[i]=packet.done?1:packet.progress
+    if(!packet.done)queue.push(item)
+   }catch(e){
+    if(id!==epoch||mock||!page)return
+    failed=true
+    note('track '+(i+1)+' · '+e.message+' · refresh to retry')
+   }
+   const percent=Math.floor(100*progress.reduce((a,b)=>a+b,0)/progress.length)
+   $('tapeWaveStatus').textContent=queue.length?'wave '+percent+'%':failed?'partial':tapeLabel()
+  }
+ }
+ async function scan(force=false){
   if(working||!page)return
   const id=++epoch
   stop();chosen=null;clip=-1;offset=0;if(!mock)peakCache.clear();deckNow='tape';saved={tape:0,library:0}
@@ -459,6 +495,7 @@
    const result=mock?(demo??=simulation()):await call('scan')
    if(id!==epoch)return
    data=result;if(data.folders&&!data.folders.includes(group))group=data.folders[0]||'clips';draw()
+   if(!mock&&data.rows)void loadTape(id,force)
   }catch(e){if(id===epoch){data={};draw();note(e.message)}}
  }
  async function action(kind,params={}){
