@@ -13,7 +13,7 @@
 .contents a{grid-template-columns:2.1em minmax(0,1fr);overflow-wrap:anywhere}
 article h3{overflow-wrap:anywhere}
 #expression-keyboard h3,#expression-drum h3,article[id^="library-"] h3{font-size:min(3.65vw,56px)}
-#ux-mods article,#dictate{display:block}
+#ux-mods article,#dictate,#cue,#countin{display:block}
 #notifications .save-notes{display:block;margin:1.5em 0}
 #notifications h4{margin:0 0 .55em;font-size:.9em;color:var(--grey);font-weight:400}
 #notifications .save-notes p{margin:0 0 .65em}
@@ -69,7 +69,7 @@ footer{flex-wrap:wrap;gap:1em}
 <header><nav class="family" aria-label="site navigation"><a href="https://nicolasfpauly.github.io/Qennel/"><svg class="mark" viewBox="0 0 40 26" aria-hidden="true"><circle cx="11" cy="13" r="9"/><circle cx="29" cy="13" r="9"/><path d="M11 22H29"/></svg>qennel</a><a href="#top" aria-current="page">nfp’s knls</a><a href="https://hk-original-guide-nfp-34.nicolasfpauly.chatgpt.site/">field guide</a><span class="space"></span><a class="action" href="https://github.com/nicolasfpauly/hundekraft-mods" aria-label="github" title="github"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg><span>github</span></a><a class="action" href="#plugins" aria-label="index" title="index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14"/></svg><span>index</span></a></nav></header>
 <button hidden id="find" aria-label="search"></button>
 <main>
-<div class="title"><h1>nfp’s knls</h1><p>op-1 original<br><span>11 plugins and 6 ux mods for hundekraft</span></p></div>
+<div class="title"><h1>nfp’s knls</h1><p>op-1 original<br><span>13 plugins and 6 ux mods for hundekraft</span></p></div>
 <img class="hero" width="8283" height="3083" src="../op-1.svg" alt="original op-1">
 <div class="contents" id="plugins">
 <section><h2><span>1.</span>tape</h2>
@@ -78,6 +78,8 @@ footer{flex-wrap:wrap;gap:1em}
 <a href="#library-loops"><span>1.3</span><div>library.knl/<wbr>loops</div></a>
 <a href="#library-sources"><span>1.4</span><div>library.knl/<wbr>sources</div></a>
 <a href="#transfer"><span>1.5</span>transfer.knl</a>
+<a href="#cue"><span>1.6</span>cue.knl</a>
+<a href="#countin"><span>1.7</span>countin.knl</a>
 </section>
 <section><h2><span>2.</span>sound</h2>
 <a href="#ploc"><span>2.1</span>ploc.knl</a>
@@ -174,6 +176,24 @@ footer{flex-wrap:wrap;gap:1em}
 <p class="note">experimental. keep the unedited eight-channel recording at unity gain. check free space in qennel → storage before importing.</p>
 <p class="note"><strong>barbican 128</strong> · three minutes of techno at 128 bpm. four tracks, 96 clips, 12 markers and a loop from 02:00 to 02:15. copy the wav directly to the tp-7 and play all 03:06.944, including the start and end cues.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/transfer.knl/raw/ca13e7f5396dbd1b50cbffb28fc67311994973f8/dist/transfer.knl">download transfer.knl ↓</a><a href="https://github.com/nicolasfpauly/transfer.knl/releases/download/barbican-128/BARBICAN-128.wav">barbican 128 · wav ↓</a><a href="https://github.com/nicolasfpauly/transfer.knl">github ↗</a></div></div></article>
+<article id="cue">
+<div class="byline"><span>1.6</span><span>0.1.4</span><span>hk 3.4 β32</span></div>
+<h3>cue.knl</h3>
+<p class="intro">jump between eight numbered markers on each tape. enable markers and turn off scenes.</p>
+<div class="compare"><div><h4>assign a number</h4><p>hold tape and press a sound key (1–8) for 0.6 seconds. the current section lights up in white. to remove just the number, hold tape and click orange at the marker.</p></div>
+<div><h4>jump or loop</h4><p>hold tape and tap a sound key to jump. double-tap to loop up to the next numbered marker. hold tape alone for one second to see all four tracks. release to return.</p></div></div>
+<p class="note">if holding tape saves a clip, update library to 0.6.5. cue shortcuts pause during recording, count-in and sound detection.</p>
+<div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/5c956d981ebc0efab75212ff5cc302afec5325f7/dist/cue.knl">download cue.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/modules/cue">github ↗</a></div>
+</article>
+<article id="countin">
+<div class="byline"><span>1.7</span><span>0.1.0</span><span>hk 3.4 β32</span></div>
+<h3>countin.knl</h3>
+<p class="intro">start recording after a count-in or when the input reaches a set level. press stop to cancel either mode.</p>
+<div class="compare"><div><h4>count in</h4><p>in settings → tape, set armed rec to count in and choose 4, 8 or 16 beats under count-in. with tape stopped, press shift + rec, release both, then press play. recording starts on the beat after the last click.</p></div>
+<div><h4>start on sound</h4><p>choose an input with shift + mic. on tape, stop playback, hold mic, press rec and release both. the ring pulses until the sound reaches settings → tape → threshold. start at −36 db. there’s no pre-roll.</p></div></div>
+<p class="note">install as a user plugin. leave the factory countin.knl in place so you can restore it by removing the user version and restarting.</p>
+<div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/5c956d981ebc0efab75212ff5cc302afec5325f7/dist/countin.knl">download countin.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/modules/countin">github ↗</a></div>
+</article>
 </section>
 <section id="sound"><div class="chapter"><h2><span>2.</span>sound</h2><a href="#plugins">contents ↑</a></div>
 <article id="ploc">

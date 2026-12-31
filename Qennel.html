@@ -886,7 +886,7 @@ registerCategory(2,'bark gin hits drumplus drum+ drumtrim smartchop humanize')
 registerCategory(3,'tape strip denoise')
 registerCategory(4,'qatsi chordmaster midiseq stepper arp arpeggio endless finger tombola sketch pattern seq sequencer chords euclid c64arp composer dots fluke grids hold meat meat_click oracle peal quant sketchplus trail seqpre')
 registerCategory(5,'flux hvnsg8s heavensgates morph quad pond tilttwist tilt twist matrix jackpot')
-registerCategory(6,'tapeedit tapes reel transfer clipeditor cliplibrary library spool tapewav markers punch chopunch tapechop chopandpunch fasterase countin perform undo tapemidi')
+registerCategory(6,'tapeedit tapes reel transfer cue clipeditor cliplibrary library spool tapewav markers punch chopunch tapechop chopandpunch fasterase countin perform undo tapemidi')
 registerCategory(7,'chord fxpresets keyvel latch midicc naming oblique randomiser sampletools scale scenes expression')
 registerCategory(8,'kbarea settings file sysmon tuner usb mixer capture devices dictate browser gestures notifications trigguard lineclock radio sustain')
 // Missing headers (e.g. a skipped boot) may leave the type as "-".
@@ -1107,6 +1107,7 @@ const descriptions={
  c64arp:"turn a held note into a chip-style arpeggio. set the pitch and length of each step.",
  chopunch:"play tape slices and punch in effects. record your moves into a loop.",
  composer:"choose a style and hold a key to generate a song with several sections.",
+ cue:"hold tape and a sound key to number a marker. hold tape and tap the key to jump.",
  countin:"hear 4, 8 or 16 clicks before tape starts recording.",
  denoise:"reduce steady hiss, hum and fan noise as you record.",
  fasterase:"speed up a full tape erase by clearing only the areas that contain clips.",
@@ -1255,8 +1256,9 @@ function closeInfo(){
  $('inspect').hidden=true
  document.querySelector('.name[aria-expanded=true]')?.setAttribute('aria-expanded','false')
 }
-const knlSections=new Set('carlton clipeditor library library-clips library-loops library-sources transfer ploc shanti qatsi jackpot keyvel expression-keyboard expression-drum capture browser fxpresets gestures scale trigguard notifications dictate'.split(' '))
+const knlSections=new Set('carlton clipeditor library library-clips library-loops library-sources transfer cue countin ploc shanti qatsi jackpot keyvel expression-keyboard expression-drum capture browser fxpresets gestures scale trigguard notifications dictate'.split(' '))
 function knlSection(name,path){
+ if(path?.toLowerCase()==='content/countin.knl')return ''
  for(const raw of [path?.split('/').pop(),name]){
    let key=(raw||'').toLowerCase().replace(/\.knl$/,'').replace(/[ _]/g,'')
    if(key==='expression')return 'expression-keyboard'
