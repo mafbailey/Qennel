@@ -280,6 +280,10 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
                                    width:max(0,floor(rect[1])-left),height:rect[2])
             return reply(nil,nil)
         }
+        if !server, message.name=="midi",let req=message.body as? Obj,req["diskMedia"] != nil {
+            DiskMedia.shared.handle(req,reply)
+            return
+        }
         send(message.body,reply:reply)
     }
     func send(_ body:Any,reply:@escaping (Any?,String?)->Void){
@@ -532,8 +536,10 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
         let faces=try! String(contentsOf:resources.appendingPathComponent("field-guide.css"),encoding:.utf8)
         let guide=try! String(contentsOf:resources.appendingPathComponent("guide-ui.css"),encoding:.utf8)
         let hardware=try! Data(contentsOf:resources.appendingPathComponent("op-1.svg"))
+        let media=try! String(contentsOf:resources.appendingPathComponent("media.js"),encoding:.utf8)
         let artwork=":root{--op1-art:url(data:image/svg+xml;base64,\(hardware.base64EncodedString()))}"
         view.loadHTMLString(html.replacingOccurrences(of:"/*fonts*/",with:css+faces)
+            .replacingOccurrences(of:"/*disk-media*/",with:media)
             .replacingOccurrences(of:"__OPLUG_VIEW__",with:UserDefaults.standard.string(forKey:"oplugView") == "list" ? "list" : "cards")
             .replacingOccurrences(of:"/*guide-ui*/",with:artwork+guide),baseURL:nil)
         if server {return}
@@ -599,6 +605,7 @@ final class App:NSObject,NSApplicationDelegate,NSWindowDelegate,WKUIDelegate,WKS
     func applicationWillTerminate(_ notification:Notification){if client != 0 {MIDIClientDispose(client)}}
 }
 if CommandLine.arguments.contains("--test"){
+    try! DiskMedia.fixtureTest()
     func fakeBoot(_ pid:Int=2,_ product:String="OP-1 TE-BOOT",_ volume:String="TE-BOOT")->Bool{
         BootID(vid:0x2367,pid:pid,product:product,label:volume,model:"OP-1",kind:"msdos",removable:true,external:true,writable:true).eligible
     }
