@@ -1,16 +1,22 @@
-# Qennel 2.5.0 · Developer Preview
+# Qennel 2.5.1 · Developer Preview
 
-Plugins, presets and screen capture for the original OP-1 running Hundekraft. Apple Silicon · macOS 13+
+Plugins, presets, audio and screen capture for the original OP-1 running Hundekraft. Apple Silicon · macOS 13+
 
-[Download Qennel 2.5.0 for Apple Silicon](https://github.com/nicolasfpauly/Qennel/releases/download/v2.5.0/Qennel-2.5.0-macOS-arm64.zip) · [Screenshots and quick start](https://nicolasfpauly.github.io/Qennel/)
+[Download Qennel 2.5.1 for Apple Silicon](https://github.com/nicolasfpauly/Qennel/releases/download/v2.5.1/Qennel-2.5.1-macOS-arm64.zip) · [Screenshots and quick start](https://nicolasfpauly.github.io/Qennel/)
 
 <img src="docs/plugins.png" width="640" alt="Qennel plugin manager">
 
 [Plugin field guide](https://nicolasfpauly.github.io/Qennel/knl/) · [Capture](#capture) · [Local MCP server](#local-mcp-server)
 
-**Build 80** adds [direct AIF import](#import-op-1-presets), Storage 2.0, Shanti presets and LZ4 transfers on compatible firmware. It also includes the Oplug catalogue and Opus mod support.
+**Build 91** adds [Audio](https://nicolasfpauly.github.io/Qennel/#audio). Choose **demo** to try it offline. On the original OP-1, press Shift + COM, then T3 for Disk.
 
-**Storage** reads the HK 3.4 beta 28 inventory. Refresh to check free flash, tape and album sizes, samples, undo and estimated recording capacity across tapes. It does not erase data or change the six-minute tape length.
+- **Tape** plays the four tracks together. Mute or solo tracks, select a clip to preview it or drag it to Finder. Tape is read-only. Qennel loads waveforms progressively and caches peaks on your Mac.
+- **Library** lists sounds from library.knl, including nested Files folders. Choose a destination folder to import WAV or AIFF files. Eject the volume before leaving Disk mode.
+- Drag the dividers to resize the panels. Double-click a divider to reset it.
+
+[![Qennel Audio showing four tracks during playback in demo mode](docs/audio.png)](https://nicolasfpauly.github.io/Qennel/#audio)
+
+**Storage** reads the Hundekraft inventory, including memory reporting on HK 3.4 beta 32. Refresh to check free flash, tape and album sizes, samples, undo and estimated recording capacity across tapes. It does not erase data or change the six-minute tape length.
 
 **Storage 2.0 · Qennel 2.5** (demo data). Compare flash usage, plugin RAM, declarations and cold memory alongside estimated recording time. The free space in the plugin pool is the unused part of its boot reservation.
 
