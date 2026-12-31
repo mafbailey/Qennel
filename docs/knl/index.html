@@ -14,12 +14,6 @@
 article h3{overflow-wrap:anywhere}
 #expression-keyboard h3,#expression-drum h3,article[id^="library-"] h3{font-size:min(3.65vw,56px)}
 #ux-mods article:not(#countin),#dictate{display:block}
-#notifications .save-notes{display:block;margin:1.5em 0}
-#notifications h4{margin:0 0 .55em;font-size:.9em;color:var(--grey);font-weight:400}
-#notifications .save-notes p{margin:0 0 .65em}
-#notifications summary{color:var(--blue);margin:.6em 0}
-#notifications code{overflow-wrap:anywhere}
-#notifications pre{background:rgba(128,128,128,.1);padding:1em;max-width:100%;box-sizing:border-box}
 #ux-mods>.note{max-width:42em;margin:0 0 2em}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:1.3em 0}
 .compare h4{margin:0 0 .55em;font-size:.9em;color:var(--grey);font-weight:400}
@@ -103,13 +97,12 @@ footer{flex-wrap:wrap;gap:1em}
 <a href="#scale"><span>5.4</span>scale.knl</a>
 <a href="#trigguard"><span>5.5</span>trigguard.knl</a>
 <a href="#countin"><span>5.6</span>countin.knl</a>
-<a href="#notifications"><span>5.7</span>notification.h</a>
 </section>
 </div>
 <div class="links"><a href="#qennel">qennel ↓</a><a href="#install">installation ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/blob/main/SOURCES.md">source code for hk ↗</a></div>
 <section id="tape"><div class="chapter"><h2><span>1.</span>tape</h2><a href="#plugins">contents ↑</a></div>
 <article id="clipeditor">
-<figure><img src="screens/clipeditor-overlap.svg?v=motion1" alt="Clip Editor trimming a blue waveform, adding fades and playing the selection" width="320" height="160"></figure>
+<figure><img src="screens/clipeditor-overlap.svg?v=motion2" alt="Clip Editor trimming a blue waveform, adding fades and playing the selection" width="320" height="160"></figure>
 <div class="copy">
 <div class="byline"><span>1.1</span><span>0.3.21</span><span>hk 3.4 β30</span></div>
 <h3>clipeditor.knl</h3><p class="intro">trim, fade and stretch a clip from tape or library. move it on tape to fit a gap.</p>
@@ -164,7 +157,7 @@ footer{flex-wrap:wrap;gap:1em}
 </div>
 <div class="links"><a href="https://github.com/nicolasfpauly/library.knl/raw/255bcc756cf240476299d1cae3a94ee0e4d00908/dist/library.knl">download library.knl ↓</a><a href="https://github.com/nicolasfpauly/library.knl">github ↗</a><a href="#gestures">save &amp; rename ↓</a></div></div></article>
 <article id="transfer">
-<figure><img src="screens/transfer-sending.svg?v=motion1" alt="transfer exporting four tracks to the tp-7" width="640" height="320"></figure>
+<figure><img src="screens/transfer-sending.svg?v=motion2" alt="transfer exporting four tracks to the tp-7" width="640" height="320"></figure>
 <div class="copy">
 <div class="byline"><span>1.5</span><span>3.0.0</span><span>hk 3.4 β30</span></div>
 <h3>transfer.knl</h3><p class="intro">move four tape tracks and their clip boundaries between the op-1 and tp-7. install transfer.knl on standard hk 3.4 β30 with markers enabled. no firmware patch needed.</p>
@@ -190,7 +183,7 @@ footer{flex-wrap:wrap;gap:1em}
 </section>
 <section id="sound"><div class="chapter"><h2><span>2.</span>sound</h2><a href="#plugins">contents ↑</a></div>
 <article id="ploc">
-<figure><img src="screens/ploc.svg?v=motion1" alt="Ploc with drops falling from a tap, spray and expanding ripples" width="640" height="320">
+<figure><img src="screens/ploc.svg?v=motion2" alt="Ploc tap handle turning with the blue flow needle" width="640" height="320">
 </figure>
 <div class="copy">
 <div class="byline"><span>2.1</span><span>0.7.0 rc1</span><span>hk 3.3</span></div>
@@ -227,7 +220,7 @@ footer{flex-wrap:wrap;gap:1em}
 <p class="note">requires the op1_key_velocity export, even with keyvel off.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/qatsi.knl/raw/d573d140ff2e3725fe3de27b281b5a8e481cc27f/qatsi.knl">download qatsi.knl ↓</a><a href="https://github.com/nicolasfpauly/qatsi.knl">github ↗</a></div></div></article>
 <article id="jackpot">
-<figure><img src="screens/jackpot.svg?v=motion1" alt="Jackpot with TAPE routed to the red ENV control at +20" width="320" height="160"></figure>
+<figure><img src="screens/jackpot.svg?v=motion2" alt="Jackpot with TAPE routed to the red ENV control at +20" width="320" height="160"></figure>
 <div class="copy">
 <div class="byline"><span>2.4</span><span>0.1.3</span><span>hk 3.4 β27</span></div>
 <h3>jackpot.knl</h3><p class="intro">use tape position, a tilt or the level of a track to move a parameter. build a route by hand or let the four reels choose.</p>
@@ -241,7 +234,7 @@ footer{flex-wrap:wrap;gap:1em}
 </div>
 </article>
 <article id="carlton">
-<figure><img src="screens/carlton.svg?v=motion1" alt="Carlton with blue and green rails, an orange ring and patterned side panels" width="320" height="160"></figure>
+<figure><img src="screens/carlton.svg?v=motion2" alt="Carlton with the orange control moving the ring and both triangles" width="320" height="160"></figure>
 <div class="copy">
 <div class="byline"><span>2.5</span><span>0.1.7</span><span>hk 3.4 β30</span></div>
 <h3>carlton.knl</h3><p class="intro">shape a bass or lead with a single oscillator and a resonant four-pole filter. try mono on t2 for sliding bass lines.</p>
@@ -284,7 +277,7 @@ footer{flex-wrap:wrap;gap:1em}
 <p class="note">prefer octave shifts on the arrows? set arrows to octave and hold shift while playing to bend. on t2, shift + white click resets the range to 12.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/expression.knl/raw/ac4629a449895697c0077951be674a2a909e113b/dist/expression.knl">download expression.knl ↓</a><a href="https://github.com/nicolasfpauly/expression.knl">github ↗</a></div></div></article>
 <article id="expression-drum">
-<figure><img src="screens/expression.svg?v=motion1" alt="Expression assigns two drum pads to the same green choke group" width="640" height="320"></figure>
+<figure><img src="screens/expression.svg?v=motion2" alt="Expression assigns two drum pads to the same green choke group" width="640" height="320"></figure>
 <div class="copy">
 <div class="byline"><span>3.3</span><span>v7</span><span>hk 3.4 β30</span></div>
 <h3>expression.knl/drum</h3><p class="intro">put two pads in the same choke group so a closed hi-hat cuts off an open one.</p>
@@ -365,7 +358,7 @@ footer{flex-wrap:wrap;gap:1em}
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/d2f4881e9bf307205e87cb18926521f3a2dd17ad/dist/trigguard.knl">download trigguard.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods#trigger-guard">github ↗</a></div>
 </article>
 <article id="countin">
-<figure><img src="screens/countin.svg?v=beat-2" width="320" height="160" alt="tape with a red record dot and beat 2 between the reels"><figcaption class="note">count-in preview · beat 2. version 0.1.0 counts with clicks only.</figcaption></figure>
+<figure><img src="screens/countin.svg?v=motion2" width="320" height="160" alt="Four-beat count-in preview between the tape reels"><figcaption class="note">four-beat design preview at 120 bpm. the 0.1.0 download counts with clicks only.</figcaption></figure>
 <div><div class="byline"><span>5.6</span><span>0.1.0</span><span>hk 3.4 β32</span></div>
 <h3>countin.knl</h3>
 <p class="intro">this mod adds count in to armed rec and a mic + rec shortcut to the factory plugin. press <img class="control" src="controls/stop.svg" alt="stop" title="stop"> to cancel either mode.</p>
@@ -374,44 +367,6 @@ footer{flex-wrap:wrap;gap:1em}
 <p class="note">install as a user plugin. leave the factory countin.knl in place so you can restore it by removing the user version and restarting.</p>
 <div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/5c956d981ebc0efab75212ff5cc302afec5325f7/dist/countin.knl">download countin.knl ↓</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/modules/countin">github ↗</a></div>
 </div></article>
-<article id="notifications">
-<div class="byline"><span>5.7</span><span>work in progress</span><span>hk 3.4 β27</span></div>
-<h3>notification.h</h3>
-<p class="intro">we’re working on reusing the original op-1 firmware’s notification ui in our plugins. the goal is to match the lettering, icon spacing and timing exactly. the demo uses a reconstruction for custom messages.</p>
-<figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="screens/notifications.svg"><img src="notifications.gif" width="320" height="160" style="height:auto" alt="saving, saved, cancelled, replace, deleting, overwriting, review, writing and full on the op-1 display"></picture></figure>
-<div class="compare"><div><h4>centre popup</h4><p>use the centre of the screen when saving a sound, overwriting a preset or replacing a clip. the clock follows the operation. the tick confirms a successful write.</p></div>
-<div><h4>system messages</h4><p>keep hk messages at the bottom of the screen. if a plugin fails to load at startup, the existing message can explain why without covering the controls.</p></div></div>
-<div class="save-notes"><h4>try the demo · notifications.knl 0.1.1</h4>
-<p>hold <img class="control" src="controls/shift.svg" alt="shift"> and press <img class="control" src="controls/help.svg" alt="help">. tap <img class="control" src="controls/t4.svg" alt="t4"> until you see 01 saving. the nine previews cycle automatically. repeat shift + help to exit.</p>
-<p>turn <img class="control" src="controls/blue.svg" alt="blue"> to select a popup. press <img class="control push" src="controls/push-blue.svg" alt="push blue"> to replay it, <img class="control push" src="controls/push-green.svg" alt="push green"> for auto, <img class="control push" src="controls/push-white.svg" alt="push white"> to compare it with the reconstructed r246 saving artwork or <img class="control push" src="controls/push-orange.svg" alt="push orange"> to pause and resume.</p>
-<p class="note">the animation above is rendered from the demo code. the demo is optional. installing it leaves other plugins unchanged.</p>
-</div>
-<div class="save-notes"><h4>for developers · the original op-1 popup</h4>
-<p>for the closest match to the original lettering, spacing and animation, let r246 handle an ordinary sound-key hold. for a custom save gesture, use the native clock through the hundekraft sdk. it draws the sound icon and slot number for you.</p>
-<details><summary style="cursor:pointer">show the c example for hk 3.4 β27</summary>
-<p>include <code>op1_feature.h</code>. check that the shared clock is free before starting. in the main loop, use the same kind (0 synth, 1 drum) and slot (0–7) throughout your gesture.</p>
-<pre style="white-space:pre-wrap;overflow-wrap:anywhere;text-transform:none;font:13px/1.6 monospace"><code>// Start only if no other hold is running.
-int other_kind, other_slot;
-if (op1_save_clock(&amp;other_kind, &amp;other_slot)) return;
-op1_save_clock_word(0);
-op1_save_clock_show(kind, slot, 320);
-
-// On each update of your own active gesture:
-if (cancelled) {
-    op1_save_clock_show(kind, slot, -1);
-} else if (storage_full) {
-    op1_save_clock_show(kind, slot, -3);
-} else if (write_succeeded) {
-    op1_save_clock_show(kind, slot, -2);
-} else {
-    op1_save_clock_word(0);
-    op1_save_clock_show(kind, slot, remaining);
-}</code></pre>
-<p>run the start block once. count down from 320 to 0 in display units and stop updating after a terminal result. keep it at zero while the write is pending. if the user cancels, use <code>-1</code> instead of <code>-2</code>. reserve <code>-3</code> for full storage. these calls only control the display.</p>
-<p>the original popup keeps saving on screen with a tick. for a different word such as replace, use <code>notifications.h</code> to draw the custom version independently. use <code>op1_toast</code> for hk system messages.</p>
-</details></div>
-<div class="links"><a href="https://github.com/nicolasfpauly/hundekraft-mods/blob/main/src/shared/notifications.h">notifications.h ↗</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/tree/main/src/plugins/notifications">controls &amp; api ↗</a><a href="https://github.com/nicolasfpauly/hundekraft-mods/raw/d2f4881e9bf307205e87cb18926521f3a2dd17ad/dist/notifications.knl">download demo ↓</a></div>
-</article>
 </section>
 <section id="qennel">
 <div class="chapter"><h2>qennel</h2><a href="#plugins">contents ↑</a></div>

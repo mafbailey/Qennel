@@ -1,4 +1,18 @@
 <svg width="320" height="160" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+@media (prefers-reduced-motion: no-preference) {
+.beat1{animation:beat1 5s steps(1,end) infinite}
+@keyframes beat1{0%{opacity:0}10%{opacity:1}20%{opacity:0}100%{opacity:0}}
+.beat2{animation:beat2 5s steps(1,end) infinite}
+@keyframes beat2{0%{opacity:0}20%{opacity:1}30%{opacity:0}100%{opacity:0}}
+.beat3{animation:beat3 5s steps(1,end) infinite}
+@keyframes beat3{0%{opacity:0}30%{opacity:1}40%{opacity:0}100%{opacity:0}}
+.beat4{animation:beat4 5s steps(1,end) infinite}
+@keyframes beat4{0%{opacity:0}40%{opacity:1}50%{opacity:0}100%{opacity:0}}
+.counter{animation:counter 5s steps(1,end) infinite}
+@keyframes counter{0%,50%,100%{opacity:0}10%{opacity:1}}
+}
+</style>
 <g clip-path="url(#clip0_767_5548)">
 <rect width="320" height="160" fill="black"/>
 <rect width="320" height="160" fill="black"/>
@@ -112,11 +126,15 @@
 <path d="M286 118L291 124L296 118" stroke-width="1.6" stroke="#00EFAC"/>
 </g>
 <rect x="159.5" y="125" width="1" height="20" fill="white"/>
-<rect x="111" y="39" width="98" height="52" rx="6" fill="black"/>
+<g class="counter"><rect x="111" y="39" width="98" height="52" rx="6" fill="black"/>
 <rect x="114.8" y="42.8" width="90.4" height="44.4" rx="3.2" fill="black" stroke-width="1.6" stroke="white"/>
 <rect x="159" y="43" width="1.6" height="44" fill="white"/>
 <circle cx="137" cy="65" r="9" fill="#FF425A"/>
-<path d="M189.25 77.5H176.75L188.002 62.505C188.784 61.4592 189.25 60.1613 189.25 58.75C189.25 55.2974 186.453 52.5 183 52.5C179.547 52.5 176.75 55.2974 176.75 58.75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<g class="beat1" opacity="0"><path transform="translate(183 52.5) scale(1.26)" d="M0.0 -0.0V19.84" stroke="white" stroke-width="1.43" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g class="beat2" opacity="1"><path transform="translate(176.7504 52.5) scale(1.26)" d="M9.92 19.84H0.0L8.93 7.94C9.55 7.11 9.92 6.08 9.92 4.96C9.92 2.22 7.7 -0.0 4.96 -0.0C2.22 -0.0 0.0 2.22 0.0 4.96" stroke="white" stroke-width="1.43" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g class="beat3" opacity="0"><path transform="translate(176.7504 52.5) scale(1.26)" d="M0.0 -0.0H9.92V0.99L4.96 9.92C7.7 9.92 9.92 12.14 9.92 14.88C9.92 17.62 7.7 19.84 4.96 19.84C2.22 19.84 0.0 17.62 0.0 14.88" stroke="white" stroke-width="1.43" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g class="beat4" opacity="0"><path transform="translate(175.503 52.5) scale(1.26)" d="M11.9 13.89H0.0V12.9L7.94 -0.0H8.93V19.84" stroke="white" stroke-width="1.43" stroke-linejoin="round" stroke-linecap="round"/></g>
+</g>
 </g>
 <defs>
 <clipPath id="clip0_767_5548">

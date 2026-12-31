@@ -1,67 +1,133 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 160" width="320" height="160" fill="none" stroke-linejoin="round" stroke-linecap="round">
 <style>
 @media (prefers-reduced-motion: no-preference) {
-.reel0{animation:reel0 6s cubic-bezier(.32,0,.35,1) infinite}
-@keyframes reel0{0%,10%{transform:translateY(0)}35%{transform:translateY(-166.6px)}38%{transform:translateY(-161.35px)}41%,100%{transform:translateY(-162.6px)}}
-.reel1{animation:reel1 6s cubic-bezier(.32,0,.35,1) infinite}
-@keyframes reel1{0%,10%{transform:translateY(0)}45%{transform:translateY(-166.6px)}48%{transform:translateY(-161.35px)}51%,100%{transform:translateY(-162.6px)}}
-.reel2{animation:reel2 6s cubic-bezier(.32,0,.35,1) infinite}
-@keyframes reel2{0%,10%{transform:translateY(0)}55%{transform:translateY(-134.08px)}58%{transform:translateY(-128.83px)}61%,100%{transform:translateY(-130.08px)}}
-.reel3{animation:reel3 6s cubic-bezier(.32,0,.35,1) infinite}
-@keyframes reel3{0%,10%{transform:translateY(0)}65%{transform:translateY(-166.6px)}68%{transform:translateY(-161.35px)}71%,100%{transform:translateY(-162.6px)}}
+.reel0{animation:reel0 6s linear infinite}
+@keyframes reel0{0%,9.999%{transform:translateY(0)}10%{transform:translateY(-186.448px)}17.2804%{transform:translateY(-23.848px)}17.4014%{transform:translateY(-20.596px)}17.6432%{transform:translateY(-15.176px)}17.8851%{transform:translateY(-10.84px)}18.127%{transform:translateY(-6.504px)}18.3689%{transform:translateY(-3.252px)}18.6107%{transform:translateY(0px)}18.8526%{transform:translateY(3.252px)}19.0945%{transform:translateY(5.42px)}19.3364%{transform:translateY(6.504px)}19.5782%{transform:translateY(8.672px)}19.8201%{transform:translateY(8.672px)}20.062%{transform:translateY(8.672px)}21.8035%{transform:translateY(-3.252px)}23.158%{transform:translateY(1.084px)}23.9562%{transform:translateY(0px)}24.706%{transform:translateY(0px)}100%{transform:translateY(0)}}
+.reel1{animation:reel1 6s linear infinite}
+@keyframes reel1{0%,9.999%{transform:translateY(0)}10%{transform:translateY(-349.048px)}24.5367%{transform:translateY(-23.848px)}24.6576%{transform:translateY(-20.596px)}24.8995%{transform:translateY(-15.176px)}25.1413%{transform:translateY(-10.84px)}25.3832%{transform:translateY(-6.504px)}25.6251%{transform:translateY(-3.252px)}25.867%{transform:translateY(0px)}26.1088%{transform:translateY(3.252px)}26.3507%{transform:translateY(5.42px)}26.5926%{transform:translateY(6.504px)}26.8345%{transform:translateY(8.672px)}27.0763%{transform:translateY(8.672px)}27.3182%{transform:translateY(8.672px)}29.0597%{transform:translateY(-3.252px)}30.4142%{transform:translateY(1.084px)}31.2124%{transform:translateY(0px)}31.9622%{transform:translateY(0px)}100%{transform:translateY(0)}}
+.reel2{animation:reel2 6s linear infinite}
+@keyframes reel2{0%,9.999%{transform:translateY(0)}10%{transform:translateY(-511.648px)}31.7929%{transform:translateY(-23.848px)}31.9138%{transform:translateY(-20.596px)}32.1557%{transform:translateY(-15.176px)}32.3976%{transform:translateY(-10.84px)}32.6395%{transform:translateY(-6.504px)}32.8813%{transform:translateY(-3.252px)}33.1232%{transform:translateY(0px)}33.3651%{transform:translateY(3.252px)}33.607%{transform:translateY(5.42px)}33.8488%{transform:translateY(6.504px)}34.0907%{transform:translateY(8.672px)}34.3326%{transform:translateY(8.672px)}34.5745%{transform:translateY(8.672px)}36.3159%{transform:translateY(-3.252px)}37.6704%{transform:translateY(1.084px)}38.4686%{transform:translateY(0px)}39.2184%{transform:translateY(0px)}100%{transform:translateY(0)}}
+.reel3{animation:reel3 6s linear infinite}
+@keyframes reel3{0%,9.999%{transform:translateY(0)}10%{transform:translateY(-674.248px)}39.0491%{transform:translateY(-23.848px)}39.1701%{transform:translateY(-20.596px)}39.4119%{transform:translateY(-15.176px)}39.6538%{transform:translateY(-10.84px)}39.8957%{transform:translateY(-6.504px)}40.1376%{transform:translateY(-3.252px)}40.3794%{transform:translateY(0px)}40.6213%{transform:translateY(3.252px)}40.8632%{transform:translateY(5.42px)}41.1051%{transform:translateY(6.504px)}41.3469%{transform:translateY(8.672px)}41.5888%{transform:translateY(8.672px)}41.8307%{transform:translateY(8.672px)}43.5722%{transform:translateY(-3.252px)}44.9267%{transform:translateY(1.084px)}45.7249%{transform:translateY(0px)}46.4747%{transform:translateY(0px)}100%{transform:translateY(0)}}
 }
 </style>
-<defs><path id="g77" d="M0.0 19.84V-0.0H0.99L5.46 11.9H6.45L10.91 -0.0H11.9V19.84"/>
-<path id="g73" d="M0.0 -0.0V19.84"/>
-<path id="g88" d="M0.0 -0.0V0.5L10.91 19.35V19.84M0.0 19.84V19.35L10.91 0.5V-0.0"/>
-<path id="g66" d="M0.0 19.84V-0.0H3.97C6.71 -0.0 8.93 2.22 8.93 4.96C8.93 7.7 6.71 9.92 3.97 9.92H0.0M0.0 9.92H3.97C6.71 9.92 8.93 12.14 8.93 14.88C8.93 17.62 6.71 19.84 3.97 19.84H0.0"/>
-<path id="g80" d="M0.0 19.84V-0.0H3.97C6.71 -0.0 8.94 2.22 8.94 4.96C8.94 7.7 6.71 9.92 3.97 9.92H0.0"/>
-<path id="g48" d="M9.93 14.88C9.93 17.62 7.7 19.84 4.97 19.84C2.23 19.84 0.0 17.62 0.0 14.88V4.96C0.0 2.22 2.22 -0.0 4.97 -0.0C7.7 -0.0 9.93 2.22 9.93 4.96V14.88Z"/>
-<path id="g67" d="M9.92 14.88C9.92 17.62 7.7 19.84 4.96 19.84C2.22 19.84 0.0 17.62 0.0 14.88V4.96C0.0 2.22 2.22 -0.0 4.96 -0.0C7.7 -0.0 9.92 2.22 9.92 4.96"/>
-<path id="g83" d="M0.0 14.88C0.0 17.62 2.22 19.84 4.96 19.84C7.7 19.84 9.92 17.62 9.92 14.88C9.92 13.76 9.17 12.25 7.79 11.4C6.6 10.66 3.2 9.24 2.02 8.48C0.56 7.55 0.0 6.08 0.0 4.96C0.0 2.22 2.22 -0.0 4.96 -0.0C7.7 -0.0 9.92 2.22 9.92 4.96"/>
-<path id="g89" d="M0.0 -0.0V0.99L4.96 10.91L9.92 0.99V-0.0M4.96 10.91V19.84"/>
-<path id="g78" d="M0.0 19.84V-0.0H0.99L8.93 19.84H9.92V-0.0"/>
-<path id="g84" d="M0.0 -0.0H12.4M6.45 -0.0V19.84"/>
-<path id="g43" d="M4.96 4.96V14.88M0.0 9.92H9.92"/>
-<path id="g49" d="M0.0 -0.0V19.84"/>
-<path id="g65" d="M0.0 19.84 0.0 19.35 5.46 -0.0H6.45L11.91 19.35V19.84M1.98 12.9H9.92"/>
-<path id="g69" d="M8.93 19.84H0.0V-0.0H8.93M0.0 9.92H7.94"/>
-<path id="g86" d="M0.0 -0.0 0.0 0.5 5.95 19.84H6.95L12.9 0.5L12.9 -0.0"/>
-<path id="g50" d="M9.92 19.84H0.0L8.93 7.94C9.55 7.11 9.92 6.08 9.92 4.96C9.92 2.22 7.7 -0.0 4.96 -0.0C2.22 -0.0 0.0 2.22 0.0 4.96"/>
-<path id="g76" d="M0.0 -0.0V19.84H8.93"/>
-<path id="g79" d="M0.0 5.45V14.39C0.0 17.4 2.44 19.84 5.46 19.84C8.47 19.84 10.92 17.4 10.92 14.39V14.39V14.39V5.45C10.92 2.44 8.47 -0.0 5.46 -0.0C2.44 -0.0 0.0 2.44 0.0 5.45Z"/>
-<path id="g70" d="M0.0 19.84V-0.0H8.93M0.0 9.92H7.94"/>
-<path id="g51" d="M0.0 -0.0H9.92V0.99L4.96 9.92C7.7 9.92 9.92 12.14 9.92 14.88C9.92 17.62 7.7 19.84 4.96 19.84C2.22 19.84 0.0 17.62 0.0 14.88"/>
-<path id="g52" d="M11.9 13.89H0.0V12.9L7.94 -0.0H8.93V19.84"/></defs>
+
+<defs><path id="c77" d="M0.0 19.84V-0.0H0.99L5.46 11.9H6.45L10.91 -0.0H11.9V19.84"/>
+<path id="c73" d="M0.0 -0.0V19.84"/>
+<path id="c88" d="M0.0 -0.0V0.5L10.91 19.35V19.84M0.0 19.84V19.35L10.91 0.5V-0.0"/>
+<path id="c67" d="M9.92 14.88C9.92 17.62 7.7 19.84 4.96 19.84C2.22 19.84 0.0 17.62 0.0 14.88V4.96C0.0 2.22 2.22 -0.0 4.96 -0.0C7.7 -0.0 9.92 2.22 9.92 4.96"/>
+<path id="c84" d="M0.0 -0.0H12.4M6.45 -0.0V19.84"/>
+<path id="c65" d="M0.0 19.84 0.0 19.35 5.46 -0.0H6.45L11.91 19.35V19.84M1.98 12.9H9.92"/>
+<path id="c80" d="M0.0 19.84V-0.0H3.97C6.71 -0.0 8.94 2.22 8.94 4.96C8.94 7.7 6.71 9.92 3.97 9.92H0.0"/>
+<path id="c69" d="M8.93 19.84H0.0V-0.0H8.93M0.0 9.92H7.94"/>
+<path id="c76" d="M0.0 -0.0V19.84H8.93"/>
+<path id="c79" d="M0.0 5.45V14.39C0.0 17.4 2.44 19.84 5.46 19.84C8.47 19.84 10.92 17.4 10.92 14.39V14.39V14.39V5.45C10.92 2.44 8.47 -0.0 5.46 -0.0C2.44 -0.0 0.0 2.44 0.0 5.45Z"/>
+<path id="c66" d="M0.0 19.84V-0.0H3.97C6.71 -0.0 8.93 2.22 8.93 4.96C8.93 7.7 6.71 9.92 3.97 9.92H0.0M0.0 9.92H3.97C6.71 9.92 8.93 12.14 8.93 14.88C8.93 17.62 6.71 19.84 3.97 19.84H0.0"/>
+<path id="c82" d="M0.0 19.84V-0.0H3.97C6.71 -0.0 8.93 2.22 8.93 4.96C8.93 7.7 6.71 9.92 3.97 9.92H0.99L7.94 19.35V19.84"/>
+<path id="c75" d="M0.0 -0.0V19.84M9.92 -0.0 9.92 0.49 0.15 12.69M2.98 9.42 10.91 19.35 10.91 19.84"/>
+<path id="c89" d="M0.0 -0.0V0.99L4.96 10.91L9.92 0.99V-0.0M4.96 10.91V19.84"/>
+<path id="c86" d="M0.0 -0.0 0.0 0.5 5.95 19.84H6.95L12.9 0.5L12.9 -0.0"/>
+<path id="c68" d="M4.96 19.84C7.7 19.84 9.92 17.62 9.92 14.88V4.96C9.92 2.22 7.7 -0.0 4.96 -0.0H0.0V19.84L4.96 19.84Z"/>
+<path id="c83" d="M0.0 14.88C0.0 17.62 2.22 19.84 4.96 19.84C7.7 19.84 9.92 17.62 9.92 14.88C9.92 13.76 9.17 12.25 7.79 11.4C6.6 10.66 3.2 9.24 2.02 8.48C0.56 7.55 0.0 6.08 0.0 4.96C0.0 2.22 2.22 -0.0 4.96 -0.0C7.7 -0.0 9.92 2.22 9.92 4.96"/>
+<path id="c85" d="M0.0 -0.0V14.88C0.0 17.62 2.22 19.84 4.96 19.84C7.7 19.84 9.92 17.62 9.92 14.88V-0.0"/>
+<path id="c78" d="M0.0 19.84V-0.0H0.99L8.93 19.84H9.92V-0.0"/>
+<path id="c70" d="M0.0 19.84V-0.0H8.93M0.0 9.92H7.94"/>
+<path id="c72" d="M0.0 -0.0V19.84M9.92 -0.0V19.84M0.0 9.92H9.92"/>
+<path id="c81" d="M0.0 5.45V14.39C0.0 17.4 2.44 19.84 5.46 19.84C8.47 19.84 10.92 17.4 10.92 14.39V14.39V14.39V5.45C10.92 2.44 8.47 -0.0 5.46 -0.0C2.44 -0.0 0.0 2.44 0.0 5.45ZM6.5 15.5L11 20"/>
+<path id="c48" d="M9.93 14.88C9.93 17.62 7.7 19.84 4.97 19.84C2.23 19.84 0.0 17.62 0.0 14.88V4.96C0.0 2.22 2.22 -0.0 4.97 -0.0C7.7 -0.0 9.93 2.22 9.93 4.96V14.88Z"/>
+<path id="c43" d="M4.96 4.96V14.88M0.0 9.92H9.92"/>
+<path id="c49" d="M0.0 -0.0V19.84"/>
+<path id="c50" d="M9.92 19.84H0.0L8.93 7.94C9.55 7.11 9.92 6.08 9.92 4.96C9.92 2.22 7.7 -0.0 4.96 -0.0C2.22 -0.0 0.0 2.22 0.0 4.96"/>
+<path id="c51" d="M0.0 -0.0H9.92V0.99L4.96 9.92C7.7 9.92 9.92 12.14 9.92 14.88C9.92 17.62 7.7 19.84 4.96 19.84C2.22 19.84 0.0 17.62 0.0 14.88"/>
+<path id="c52" d="M11.9 13.89H0.0V12.9L7.94 -0.0H8.93V19.84"/>
+<path id="c53" d="M9.92 -0.0H0.0V14.88C0.0 12.14 2.22 9.92 4.96 9.92C7.7 9.92 9.92 12.14 9.92 14.88C9.92 17.62 7.7 19.84 4.96 19.84H0.0"/>
+<path id="c54" d="M9.92 4.96C9.92 2.22 7.7 -0.0 4.96 -0.0C2.22 -0.0 0.0 2.22 0.0 4.96V14.88M0.0 14.88C0.0 12.14 2.22 9.92 4.96 9.92C7.7 9.92 9.92 12.14 9.92 14.88C9.92 17.62 7.7 19.84 4.96 19.84C2.22 19.84 0.0 17.62 0.0 14.88"/>
+<path id="c55" d="M0 0H9.92V.99L0 19.84"/>
+<path id="c56" d="M0.0 4.96C0.0 2.22 2.22 -0.0 4.96 -0.0C7.7 -0.0 9.92 2.22 9.92 4.96C9.92 7.7 7.7 9.92 4.96 9.92C2.22 9.92 0.0 7.7 0.0 4.96M0.0 14.88C0.0 12.14 2.22 9.92 4.96 9.92C7.7 9.92 9.92 12.14 9.92 14.88C9.92 17.62 7.7 19.84 4.96 19.84C2.22 19.84 0.0 17.62 0.0 14.88"/>
+<path id="c57" d="M0.0 4.96C0.0 2.22 2.22 -0.0 4.96 -0.0C7.7 -0.0 9.92 2.22 9.92 4.96C9.92 7.7 7.7 9.92 4.96 9.92C2.22 9.92 0.0 7.7 0.0 4.96M8.93 7.94 0.0 19.84"/>
+<path id="c45" d="M0.0 9.92H7.82"/></defs>
 <path fill="#000" d="M0 0h320v160H0Z"/><rect x="4" y="65" width="312" height="30" rx="15" stroke="none" stroke-width="0" fill="#232327"/>
 <defs><linearGradient id="depth" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".3" stop-color="white" stop-opacity=".5"/><stop offset=".48" stop-color="white"/><stop offset=".52" stop-color="white"/><stop offset=".7" stop-color="white" stop-opacity=".5"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="reels" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="160"><rect width="320" height="160" fill="url(#depth)"/></mask></defs>
-<g mask="url(#reels)">
-<g class="reel0">
-<g aria-label="MIX" transform="translate(58.045 6.03) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g77" x="0"/><use xlink:href="#g73" x="16"/><use xlink:href="#g88" x="20.1"/></g>
-<g aria-label="CC" transform="translate(61.227 38.55) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g67" x="0"/><use xlink:href="#g67" x="14.02"/></g>
-<g aria-label="TAPE" transform="translate(47.484 71.07) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g84" x="0"/><use xlink:href="#g65" x="16.5"/><use xlink:href="#g80" x="32.51"/><use xlink:href="#g69" x="45.55"/></g>
-<g aria-label="LOOP" transform="translate(48.596 103.59) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g76" x="0"/><use xlink:href="#g79" x="13.03"/><use xlink:href="#g79" x="28.05"/><use xlink:href="#g80" x="43.07"/></g>
-<g aria-label="CLIP" transform="translate(53.959 136.11) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g67" x="0"/><use xlink:href="#g76" x="14.02"/><use xlink:href="#g73" x="27.05"/><use xlink:href="#g80" x="31.15"/></g>
-<g transform="translate(0 162.6)"><g aria-label="MIX" transform="translate(58.045 6.03) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g77" x="0"/><use xlink:href="#g73" x="16"/><use xlink:href="#g88" x="20.1"/></g><g aria-label="CC" transform="translate(61.227 38.55) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g67" x="0"/><use xlink:href="#g67" x="14.02"/></g><g aria-label="TAPE" transform="translate(47.484 71.07) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g84" x="0"/><use xlink:href="#g65" x="16.5"/><use xlink:href="#g80" x="32.51"/><use xlink:href="#g69" x="45.55"/></g><g aria-label="LOOP" transform="translate(48.596 103.59) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g76" x="0"/><use xlink:href="#g79" x="13.03"/><use xlink:href="#g79" x="28.05"/><use xlink:href="#g80" x="43.07"/></g><g aria-label="CLIP" transform="translate(53.959 136.11) scale(0.9 0.9)" fill="none" stroke="#58adff" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g67" x="0"/><use xlink:href="#g76" x="14.02"/><use xlink:href="#g73" x="27.05"/><use xlink:href="#g80" x="31.15"/></g></g></g>
-<g class="reel1">
-<g aria-label="BPM" transform="translate(128.913 6.03) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g66" x="0"/><use xlink:href="#g80" x="13.03"/><use xlink:href="#g77" x="26.07"/></g>
-<g aria-label="SYNT" transform="translate(121.493 38.55) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g83" x="0"/><use xlink:href="#g89" x="14.02"/><use xlink:href="#g78" x="28.04"/><use xlink:href="#g84" x="42.06"/></g>
-<g aria-label="ENV" transform="translate(128.023 71.07) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g69" x="0"/><use xlink:href="#g78" x="13.03"/><use xlink:href="#g86" x="27.05"/></g>
-<g aria-label="FX" transform="translate(135.227 103.59) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g70" x="0"/><use xlink:href="#g88" x="13.03"/></g>
-<g aria-label="VOL" transform="translate(127.572 136.11) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g86" x="0"/><use xlink:href="#g79" x="17"/><use xlink:href="#g76" x="32.02"/></g>
-<g transform="translate(0 162.6)"><g aria-label="BPM" transform="translate(128.913 6.03) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g66" x="0"/><use xlink:href="#g80" x="13.03"/><use xlink:href="#g77" x="26.07"/></g><g aria-label="SYNT" transform="translate(121.493 38.55) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g83" x="0"/><use xlink:href="#g89" x="14.02"/><use xlink:href="#g78" x="28.04"/><use xlink:href="#g84" x="42.06"/></g><g aria-label="ENV" transform="translate(128.023 71.07) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g69" x="0"/><use xlink:href="#g78" x="13.03"/><use xlink:href="#g86" x="27.05"/></g><g aria-label="FX" transform="translate(135.227 103.59) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g70" x="0"/><use xlink:href="#g88" x="13.03"/></g><g aria-label="VOL" transform="translate(127.572 136.11) scale(0.9 0.9)" fill="none" stroke="#53e397" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g86" x="0"/><use xlink:href="#g79" x="17"/><use xlink:href="#g76" x="32.02"/></g></g></g>
-<g class="reel2">
-<ellipse cx="211" cy="14.96" rx="8" ry="8" stroke="#53e397" stroke-width="2" fill="none"/>
-<ellipse cx="211" cy="47.48" rx="8" ry="8" stroke="#f2f2f2" stroke-width="2" fill="none"/>
-<ellipse cx="211" cy="80" rx="8" ry="8" stroke="#ff604c" stroke-width="2" fill="none"/>
-<ellipse cx="211" cy="112.52" rx="8" ry="8" stroke="#58adff" stroke-width="2" fill="none"/>
-<ellipse cx="211" cy="145.04" rx="8" ry="8" stroke="#53e397" stroke-width="2" fill="none"/>
-<g transform="translate(0 130.08)"><ellipse cx="211" cy="47.48" rx="8" ry="8" stroke="#f2f2f2" stroke-width="2" fill="none"/><ellipse cx="211" cy="80" rx="8" ry="8" stroke="#ff604c" stroke-width="2" fill="none"/><ellipse cx="211" cy="112.52" rx="8" ry="8" stroke="#58adff" stroke-width="2" fill="none"/><ellipse cx="211" cy="145.04" rx="8" ry="8" stroke="#53e397" stroke-width="2" fill="none"/></g></g>
-<g class="reel3">
-<g aria-label="0" transform="translate(269.531 6.03) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g48" x="0"/></g>
-<g aria-label="+10" transform="translate(261.377 38.55) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g43" x="0"/><use xlink:href="#g49" x="14.02"/><use xlink:href="#g48" x="18.12"/></g>
-<g aria-label="+20" transform="translate(256.913 71.07) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g43" x="0"/><use xlink:href="#g50" x="14.02"/><use xlink:href="#g48" x="28.04"/></g>
-<g aria-label="+30" transform="translate(256.913 103.59) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g43" x="0"/><use xlink:href="#g51" x="14.02"/><use xlink:href="#g48" x="28.04"/></g>
-<g aria-label="+40" transform="translate(256.022 136.11) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g43" x="0"/><use xlink:href="#g52" x="14.02"/><use xlink:href="#g48" x="30.02"/></g>
-<g transform="translate(0 162.6)"><g aria-label="0" transform="translate(269.531 6.03) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g48" x="0"/></g><g aria-label="+10" transform="translate(261.377 38.55) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g43" x="0"/><use xlink:href="#g49" x="14.02"/><use xlink:href="#g48" x="18.12"/></g><g aria-label="+20" transform="translate(256.913 71.07) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g43" x="0"/><use xlink:href="#g50" x="14.02"/><use xlink:href="#g48" x="28.04"/></g><g aria-label="+30" transform="translate(256.913 103.59) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g43" x="0"/><use xlink:href="#g51" x="14.02"/><use xlink:href="#g48" x="28.04"/></g><g aria-label="+40" transform="translate(256.022 136.11) scale(0.9 0.9)" fill="none" stroke="#ff604c" stroke-linecap="square" stroke-width="1.5"><use xlink:href="#g43" x="0"/><use xlink:href="#g52" x="14.02"/><use xlink:href="#g48" x="30.02"/></g></g></g>
+<g mask="url(#reels)"><g class="reel0"><g transform="translate(72 6.032) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c77" x="-15.01"/><use xlink:href="#c73" x="0"/><use xlink:href="#c88" x="4.1"/></g>
+<g transform="translate(72 38.552) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c67" x="-11.97"/><use xlink:href="#c67" x="2.05"/></g>
+<g transform="translate(72 71.072) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c84" x="-27.725"/><use xlink:href="#c65" x="-11.225"/><use xlink:href="#c80" x="4.775"/><use xlink:href="#c69" x="18.795"/></g>
+<g transform="translate(72 103.592) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c76" x="-26.495"/><use xlink:href="#c79" x="-13.465"/><use xlink:href="#c79" x="1.555"/><use xlink:href="#c80" x="16.575"/></g>
+<g transform="translate(72 136.112) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c67" x="-20.535"/><use xlink:href="#c76" x="-6.515"/><use xlink:href="#c73" x="6.515"/><use xlink:href="#c80" x="10.615"/></g>
+<g transform="translate(72 168.632) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c66" x="-19.475"/><use xlink:href="#c80" x="-5.455"/><use xlink:href="#c77" x="8.565"/></g>
+<g transform="translate(72 201.152) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c66" x="-27.725"/><use xlink:href="#c69" x="-13.705"/><use xlink:href="#c65" x="-0.675"/><use xlink:href="#c84" x="15.325"/></g>
+<g transform="translate(72 233.672) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c66" x="-19.97"/><use xlink:href="#c65" x="-5.95"/><use xlink:href="#c82" x="10.05"/></g>
+<g transform="translate(72 266.192) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c75" x="-18.485"/><use xlink:href="#c69" x="-4.465"/><use xlink:href="#c89" x="8.565"/></g>
+<g transform="translate(72 298.712) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c86" x="-26.49"/><use xlink:href="#c69" x="-10.49"/><use xlink:href="#c76" x="2.54"/><use xlink:href="#c79" x="15.57"/></g>
+<g transform="translate(72 331.232) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c65" x="-22.45"/><use xlink:href="#c84" x="-6.45"/><use xlink:href="#c84" x="10.05"/></g>
+<g transform="translate(72 363.752) scale(.9)" stroke="#58adff" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c68" x="-26.98"/><use xlink:href="#c67" x="-12.96"/><use xlink:href="#c65" x="1.06"/><use xlink:href="#c89" x="17.06"/></g>
+</g>
+<g class="reel1"><g transform="translate(146 6.032) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c66" x="-19.475"/><use xlink:href="#c80" x="-5.455"/><use xlink:href="#c77" x="8.565"/></g>
+<g transform="translate(146 38.552) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c83" x="-27.23"/><use xlink:href="#c89" x="-13.21"/><use xlink:href="#c78" x="0.81"/><use xlink:href="#c84" x="14.83"/></g>
+<g transform="translate(146 71.072) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c69" x="-19.475"/><use xlink:href="#c78" x="-6.445"/><use xlink:href="#c86" x="7.575"/></g>
+<g transform="translate(146 103.592) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c70" x="-11.97"/><use xlink:href="#c88" x="1.06"/></g>
+<g transform="translate(146 136.112) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c86" x="-19.975"/><use xlink:href="#c79" x="-3.975"/><use xlink:href="#c76" x="11.045"/></g>
+<g transform="translate(146 168.632) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c80" x="-27.23"/><use xlink:href="#c84" x="-13.21"/><use xlink:href="#c67" x="3.29"/><use xlink:href="#c72" x="17.31"/></g>
+<g transform="translate(146 201.152) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c83" x="-27.23"/><use xlink:href="#c84" x="-13.21"/><use xlink:href="#c82" x="3.29"/><use xlink:href="#c80" x="17.31"/></g>
+<g transform="translate(146 233.672) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c83" x="-18.485"/><use xlink:href="#c69" x="-4.465"/><use xlink:href="#c81" x="8.565"/></g>
+<g transform="translate(146 266.192) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c67" x="-11.97"/><use xlink:href="#c67" x="2.05"/></g>
+<g transform="translate(146 298.712) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c84" x="-27.725"/><use xlink:href="#c65" x="-11.225"/><use xlink:href="#c80" x="4.775"/><use xlink:href="#c69" x="18.795"/></g>
+<g transform="translate(146 331.232) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c66" x="-19.475"/><use xlink:href="#c80" x="-5.455"/><use xlink:href="#c77" x="8.565"/></g>
+<g transform="translate(146 363.752) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c83" x="-27.23"/><use xlink:href="#c89" x="-13.21"/><use xlink:href="#c78" x="0.81"/><use xlink:href="#c84" x="14.83"/></g>
+<g transform="translate(146 396.272) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c69" x="-19.475"/><use xlink:href="#c78" x="-6.445"/><use xlink:href="#c86" x="7.575"/></g>
+<g transform="translate(146 428.792) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c70" x="-11.97"/><use xlink:href="#c88" x="1.06"/></g>
+<g transform="translate(146 461.312) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c86" x="-19.975"/><use xlink:href="#c79" x="-3.975"/><use xlink:href="#c76" x="11.045"/></g>
+<g transform="translate(146 493.832) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c80" x="-27.23"/><use xlink:href="#c84" x="-13.21"/><use xlink:href="#c67" x="3.29"/><use xlink:href="#c72" x="17.31"/></g>
+<g transform="translate(146 526.352) scale(.9)" stroke="#53e397" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c83" x="-27.23"/><use xlink:href="#c84" x="-13.21"/><use xlink:href="#c82" x="3.29"/><use xlink:href="#c80" x="17.31"/></g>
+</g>
+<g class="reel2"><circle cx="211" cy="14.96" r="8" stroke="#53e397" stroke-width="2"/>
+<circle cx="211" cy="47.48" r="8" stroke="#f2f2f2" stroke-width="2"/>
+<circle cx="211" cy="80" r="8" stroke="#ff604c" stroke-width="2"/>
+<circle cx="211" cy="112.52" r="8" stroke="#58adff" stroke-width="2"/>
+<circle cx="211" cy="145.04" r="8" stroke="#53e397" stroke-width="2"/>
+<circle cx="211" cy="177.56" r="8" stroke="#f2f2f2" stroke-width="2"/>
+<circle cx="211" cy="210.08" r="8" stroke="#ff604c" stroke-width="2"/>
+<circle cx="211" cy="242.6" r="8" stroke="#58adff" stroke-width="2"/>
+<circle cx="211" cy="275.12" r="8" stroke="#53e397" stroke-width="2"/>
+<circle cx="211" cy="307.64" r="8" stroke="#f2f2f2" stroke-width="2"/>
+<circle cx="211" cy="340.16" r="8" stroke="#ff604c" stroke-width="2"/>
+<circle cx="211" cy="372.68" r="8" stroke="#58adff" stroke-width="2"/>
+<circle cx="211" cy="405.2" r="8" stroke="#53e397" stroke-width="2"/>
+<circle cx="211" cy="437.72" r="8" stroke="#f2f2f2" stroke-width="2"/>
+<circle cx="211" cy="470.24" r="8" stroke="#ff604c" stroke-width="2"/>
+<circle cx="211" cy="502.76" r="8" stroke="#58adff" stroke-width="2"/>
+<circle cx="211" cy="535.28" r="8" stroke="#53e397" stroke-width="2"/>
+<circle cx="211" cy="567.8" r="8" stroke="#f2f2f2" stroke-width="2"/>
+<circle cx="211" cy="600.32" r="8" stroke="#ff604c" stroke-width="2"/>
+<circle cx="211" cy="632.84" r="8" stroke="#58adff" stroke-width="2"/>
+<circle cx="211" cy="665.36" r="8" stroke="#53e397" stroke-width="2"/>
+<circle cx="211" cy="697.88" r="8" stroke="#f2f2f2" stroke-width="2"/>
+</g>
+<g class="reel3"><g transform="translate(274 6.032) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c48" x="-4.96"/></g>
+<g transform="translate(274 38.552) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-14.02"/><use xlink:href="#c49" x="0"/><use xlink:href="#c48" x="4.1"/></g>
+<g transform="translate(274 71.072) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c50" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 103.592) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c51" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 136.112) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-19.97"/><use xlink:href="#c52" x="-5.95"/><use xlink:href="#c48" x="10.05"/></g>
+<g transform="translate(274 168.632) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c53" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 201.152) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c54" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 233.672) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c55" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 266.192) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c56" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 298.712) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c57" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 331.232) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-21.03"/><use xlink:href="#c49" x="-7.01"/><use xlink:href="#c48" x="-2.91"/><use xlink:href="#c48" x="11.11"/></g>
+<g transform="translate(274 363.752) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-21.03"/><use xlink:href="#c49" x="-7.01"/><use xlink:href="#c48" x="-2.91"/><use xlink:href="#c48" x="11.11"/></g>
+<g transform="translate(274 396.272) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-18.98"/><use xlink:href="#c57" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 428.792) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-18.98"/><use xlink:href="#c56" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 461.312) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-18.98"/><use xlink:href="#c55" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 493.832) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-18.98"/><use xlink:href="#c54" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 526.352) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-18.98"/><use xlink:href="#c53" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 558.872) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-19.97"/><use xlink:href="#c52" x="-5.95"/><use xlink:href="#c48" x="10.05"/></g>
+<g transform="translate(274 591.392) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-18.98"/><use xlink:href="#c51" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 623.912) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-18.98"/><use xlink:href="#c50" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 656.432) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c45" x="-14.02"/><use xlink:href="#c49" x="0"/><use xlink:href="#c48" x="4.1"/></g>
+<g transform="translate(274 688.952) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c48" x="-4.96"/></g>
+<g transform="translate(274 721.472) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-14.02"/><use xlink:href="#c49" x="0"/><use xlink:href="#c48" x="4.1"/></g>
+<g transform="translate(274 753.992) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c50" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 786.512) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c51" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+<g transform="translate(274 819.032) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-19.97"/><use xlink:href="#c52" x="-5.95"/><use xlink:href="#c48" x="10.05"/></g>
+<g transform="translate(274 851.552) scale(.9)" stroke="#ff604c" stroke-width="1.5" stroke-linecap="square"><use xlink:href="#c43" x="-18.98"/><use xlink:href="#c53" x="-4.96"/><use xlink:href="#c48" x="9.06"/></g>
+</g>
 </g></svg>

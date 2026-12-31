@@ -19,8 +19,9 @@ console.log('Guide switching, deep links and menu order OK')
 const knls=fs.readFileSync('docs/knl/index.html','utf8')
  .replace(/((?:src|srcset)="[^"?]+)\?v=[a-z0-9._-]+"/gi,'$1"')
 const screens=[...knls.matchAll(/(?:src|srcset)="(screens\/[^"]+\.svg)"/g)].map(m=>m[1])
+assert.doesNotMatch(knls,/notification[.]h|#notifications|id="notifications"/)
 assert(screens.includes('screens/shanti.svg') && screens.includes('screens/capture.svg'))
-for(const id of ['jackpot','carlton','clipeditor','expression-drum','ploc','transfer']){
+for(const id of ['jackpot','carlton','clipeditor','expression-drum','ploc','transfer','countin']){
  const figure=knls.split('<article id="'+id+'">')[1].split('</figure>')[0]
  const src=figure.match(/<figure><img src="(screens\/[^"]+\.svg)"/)?.[1]
  assert(src,id+' needs a direct SVG preview')

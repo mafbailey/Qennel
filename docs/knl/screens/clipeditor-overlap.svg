@@ -1,14 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 160" width="320" height="160" stroke-linejoin="round" fill="none">
 <style>
 @media (prefers-reduced-motion: no-preference) {
-.end{animation:end 6s ease-in-out infinite}
+.end{animation:end 6s steps(33,end) infinite}
 @keyframes end{0%,8%,89%,100%{transform:translateX(0)}24%,76%{transform:translateX(-33px)}}
-.fade{animation:fade 6s ease-in-out infinite}
-@keyframes fade{0%,22%,87%,100%{stroke-dasharray:120;stroke-dashoffset:120;opacity:0}39%,75%{stroke-dasharray:120;stroke-dashoffset:0;opacity:1}}
+.fade{animation:fade 6s steps(1,end) infinite}
+@keyframes fade{0%,40%,100%{opacity:0}25%,79%{opacity:1}86%{opacity:0}}
 .head{animation:head 6s linear infinite}
-@keyframes head{0%,38%,79%,100%{opacity:0}39%,77%{opacity:1}0%,39%{transform:translateX(0)}77%,100%{transform:translateX(223px)}}
+@keyframes head{0%,39%{transform:translateX(0);opacity:1}77%{transform:translateX(223px);opacity:1}77.01%,100%{opacity:0}}
 }
 </style>
+
 <rect width="320" height="160" fill="black"/>
 <defs>
  <path id="peak" d="M0 125.5V54h3v7l3 2v23l3 2v14l3 1v6l3 2v4l3 2v2l3 2v1l4 2 5 1 3 .5"/>
@@ -42,7 +43,7 @@
 <circle cx="15.5" cy="151.5" r="4" stroke="#4a9dff" stroke-width="1.5" fill="black"/>
 <path d="M13.5 151.5H17.5" stroke="#4a9dff" stroke-width="2"/>
 <g stroke-width="1.3">
-<path class="fade" d="M2 125C24 119 34 60 63 48" stroke="#00ee94"/>
-<g class="end"><path class="fade" d="M257 125C234 113 227 58 197 48" stroke="white"/></g>
-<path class="head" opacity="0" d="M2 43V130" stroke="#4a9dff"/>
+<path class="fade" stroke="#59586a" stroke-dasharray="2 3" d="M62 58V126"/><path class="fade" d="M2 126C22 126 42 47 62 47" stroke="#00ee94"/>
+<g class="end"><path class="fade" stroke="#59586a" stroke-dasharray="2 3" d="M199 58V126"/><path class="fade" d="M259 126C239 126 219 47 199 47" stroke="white"/></g>
+<path class="head" opacity="0" d="M2 42V134" stroke="#4a9dff"/>
 </g></svg>
