@@ -35,28 +35,72 @@
   for(let i=0;i<a.length;i++)a[i]=((raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8))<<16>>16)/32768
   return a
  }
+ // Match Clip Editor's TE_PK positive peaks, 4096 minimum scale and
+ // five-column holds. Keep the horizontal density constant across windows.
  function remember(f,start,a){
   let bins=peakCache.get(f.id)
-  if(!bins){bins=new Float32Array(Math.min(24000,Math.ceil(sec(f)*160)));peakCache.set(f.id,bins)}
-  const scale=bins.length/f.frames
-  for(let j=0;j<a.length;j+=3){let i=Math.floor((start+j)*scale);bins[i]=Math.max(bins[i],Math.abs(a[j]))}
+  if(!bins){bins=new Float32Array(Math.ceil(f.frames/256));bins.fill(-1);peakCache.set(f.id,bins)}
+  for(let j=0;j<a.length;){
+   const i=Math.floor((start+j)/256),end=Math.min(a.length,(i+1)*256-start)
+   let peak=Math.max(0,bins[i])
+   while(j<end)peak=Math.max(peak,a[j++])
+   bins[i]=peak
+  }
+ }
+ function contour(bins,start,end,cols){
+  const step=end-start>cols*128?5:1,levels=[]
+  let peak=.125
+  for(let x=0;x<cols;x+=step){
+   const lo=Math.floor((start+(end-start)*x/cols)/256)
+   const hi=Math.ceil((start+(end-start)*Math.min(cols,x+step)/cols)/256)
+   let v=-1
+   for(let i=lo;i<hi&&i<bins.length;i++)v=Math.max(v,bins[i])
+   levels.push(v);peak=Math.max(peak,v)
+  }
+  const edge=[]
+  for(let j=0;j<levels.length;j++){
+   const v=levels[j],prev=j&&levels[j-1]>=0?levels[j-1]:v
+   if(step===1){edge.push(v<0?null:v/peak);continue}
+   for(const weight of [0,12,244,256,256]){
+    if(edge.length===cols)break
+    edge.push(v<0?null:(prev+(v-prev)*weight/256)/peak)
+   }
+  }
+  return edge
  }
  function wave(canvas,f,start,end){
   canvas._wave=[f,start,end]
-  const w=canvas.width=Math.max(1,Math.round(canvas.clientWidth*2)),h=canvas.height=160,g=canvas.getContext('2d')
-  g.fillStyle=getComputedStyle(canvas).color
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h)return
+  const scale=window.devicePixelRatio||1
+  canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)
+  const g=canvas.getContext('2d'),active=f.group!=='tape'||canvas.parentElement.classList.contains('on')
+  g.scale(scale,scale)
+  const marks=active&&w>40,pad=marks?7:2,base=h-8,span=Math.max(1,base-9)
+  const cols=Math.max(2,Math.round(w-2*pad)),x=i=>pad+i*(w-2*pad)/(cols-1),y=v=>base-v*span
+  const dim='#265e6e'
+  g.fillStyle=dim;g.fillRect(pad,base,w-2*pad,1)
+  if(mock&&!peakCache.has(f.id)){
+   for(let j=0;j<f.frames;j+=65536)remember(f,j,signal(f,j,Math.min(65536,f.frames-j)))
+  }
   const bins=peakCache.get(f.id)
-  for(let x=0;x<w;x+=3){
-   let amp=0
-   const at=start+(end-start)*x/w
-   if(mock){
-    const k=Number(f.id.slice(1)),c=k%4,t=at/f.rate
-    amp=.54*Math.exp(-(t%[.5,.25,.75,1][c])*(8+7*c))*(.65+.35*Math.abs(Math.sin(73*t)))
-   }else if(bins){
-    let i=Math.floor(at/f.frames*bins.length),stop=Math.min(bins.length,i+1+Math.floor(3*(end-start)*bins.length/(w*f.frames)))
-    for(;i<stop;i++)amp=Math.max(amp,bins[i])
-   }
-   const v=Math.max(1,Math.min(76,amp*115));g.fillRect(x,80-v,3,2*v)
+  if(!bins)return
+  const edge=contour(bins,start,end,cols)
+  g.lineJoin='round';g.lineCap='round';g.lineWidth=active?2:1.7
+  g.strokeStyle=active?'#00ed95':'#5792a2'
+  g.beginPath()
+  for(let i=0;i<cols;i++){
+   if(edge[i]==null)continue
+   if(!i||edge[i-1]==null)g.moveTo(x(i),y(edge[i]))
+   else g.lineTo(x(i),y(edge[i]))
+  }
+  g.stroke()
+  if(marks)for(const i of [0,cols-1]){
+   g.fillStyle=dim
+   for(let j=3;j<base;j+=5)g.fillRect(x(i),j,1,3)
+   if(edge[i]==null)continue
+   g.beginPath();g.arc(x(i),y(edge[i]),4,0,Math.PI*2)
+   g.fillStyle='#010101';g.fill();g.strokeStyle=i?'#fff':'#4d9eff';g.stroke()
   }
  }
  // Prime the start of the selected sound without delaying the file list.
@@ -163,7 +207,7 @@
    const cuts=data.indexed?data.clips:[[0,i,0,f.frames]]
    cuts.forEach(([id,ch,start,end],j)=>{
     if(ch!==i)return
-    const b=button(lane,'',e=>{if(data.indexed){e.stopPropagation();clip=j;selection();seek(start/rate)}},'dmClip')
+    const b=button(lane,'',e=>{if(data.indexed){e.stopPropagation();clip=j;selection();redraw();seek(start/rate)}},'dmClip')
     b.dataset.cut=data.indexed?j:-1;b.title='track '+(i+1)+' · '+(data.indexed?'clip '+id+' · ':'')+clock(start/rate)+' – '+clock(end/rate)
     b.style.left=start/rate/length*100+'%';b.style.width=(end-start)/rate/length*100+'%'
     wave(el(b,'canvas'),f,start,end)

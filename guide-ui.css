@@ -346,11 +346,11 @@ header nav{gap:clamp(13px,calc(5vw - 39px),38px)}
 .dmControls button{width:28px;padding:0}
 .dmControls strong{font-size:24px;font-weight:400;width:38px}
 .dmLane{position:relative;height:85%;cursor:crosshair;background:repeating-linear-gradient(to right,var(--fine) 0 1px,transparent 1px 10%)}
-.diskPage button.dmClip{position:absolute;top:5%;height:90%;padding:0;border-radius:2px;background:var(--focus);border:1px solid var(--line);overflow:hidden;min-width:2px}
-.diskPage .dmClip.on{border:2px solid var(--blue);color:var(--blue);z-index:1}
+.diskPage button.dmClip{position:absolute;top:5%;height:90%;padding:0;border-radius:4px;background:#010101;border:1px solid var(--paper);overflow:hidden;min-width:2px}
+.diskPage .dmClip.on,.diskPage .dmClip:hover:enabled{border-color:#4d9eff;z-index:1}
 .dmLane canvas,.dmWave canvas{height:100%;width:100%;display:block}
 .dmLane.dim{opacity:.36}
-.dmHead{position:absolute;top:-10%;height:120%;border-left:2px solid var(--blue);pointer-events:none;z-index:2}
+.dmHead{position:absolute;top:-10%;height:120%;border-left:2px solid #ff3a5d;box-shadow:0 0 0 1px #fff9;pointer-events:none;z-index:2}
 .diskPage .dmRuler{margin:12px 0 6px 134px;display:flex!important;justify-content:space-between;position:relative;cursor:pointer;font:12px plex,monospace;color:var(--grey)}
 .dmLoop{position:absolute;top:-6px;border-top:2px solid var(--blue)}
 .dmList{max-height:43vh;overflow:auto}
@@ -358,5 +358,5 @@ header nav{gap:clamp(13px,calc(5vw - 39px),38px)}
 .dmList .dmEntry.on,.dmList .dmEntry:hover{background:var(--focus)}
 .dmEntry div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .dmEntry span{font-size:14px;color:var(--grey)}
-.dmWave{height:clamp(70px,12vh,140px);position:relative;background:var(--focus);color:var(--blue);cursor:crosshair;margin:18px 0;overflow:hidden}
+.dmWave{height:clamp(70px,12vh,140px);position:relative;background:#010101;border-radius:5px;cursor:crosshair;margin:18px 0;overflow:hidden}
 .diskPage input{font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);width:170px}
