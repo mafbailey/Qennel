@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+archs="${QENNEL_ARCHS:-arm64 x86_64}"
+export QENNEL_ARCHS="$archs"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 app="$stage/Qennel.app"
@@ -10,7 +12,17 @@ python3 host/build.py
 mkdir -p "$app/Contents/Helpers"
 while read -r engine; do cp -X "build/synth/$engine" "$app/Contents/Helpers/"; done < build/engines.txt
 cp -X build/engines.txt "$app/Contents/Resources/"
-swiftc -import-objc-header Preview.h build/Preview.o Preview.swift -target arm64-apple-macosx13.0 -module-cache-path "$PWD/build/cache" main.swift Reader.swift Firmware.swift Opus.swift Oplug.swift DiskMedia.swift -lsqlite3 -o "$app/Contents/MacOS/Qennel"
+set --
+for arch in $archs; do
+  bin="$stage/Qennel-$arch"
+  swiftc -import-objc-header Preview.h "build/Preview-$arch.o" Preview.swift -target "$arch-apple-macosx13.0" -module-cache-path "$PWD/build/cache" main.swift Reader.swift Firmware.swift Opus.swift Oplug.swift DiskMedia.swift -lsqlite3 -o "$bin"
+  set -- "$@" "$bin"
+done
+if [ "$#" -eq 1 ]; then
+  cp -X "$1" "$app/Contents/MacOS/Qennel"
+else
+  lipo -create "$@" -output "$app/Contents/MacOS/Qennel"
+fi
 cp -X Info.plist "$app/Contents/"
 python3 bundle-guide.py "$app/Contents/Resources/knls.html"
 cp -X Reader.css field-guide.css guide-ui.css media.js op-1.svg profile.json pipeline.py headless.js Qennel.html Qennel.icns KNL.icns OPMOD.icns KNLBadge.png capture.knl "$app/Contents/Resources/"
